@@ -1,0 +1,21 @@
+{
+  "title": "The Arrival Fallacy",
+  "voice": "ryan",
+  "speed": 1.0,
+  "source": {
+    "url": "https://www.reddit.com/r/YouShouldKnow/comments/1udkjut/ysk_about_the_arrival_fallacy_the_psychological/",
+    "author": "u/Electrical-Candy7252",
+    "note": "Term coined by Tal Ben-Shahar; dopamine & anticipation (Schultz); hedonic adaptation (Brickman & Campbell)"
+  },
+  "beats": [
+    {"text": "Why does finally getting the thing you wanted so badly feel so empty?", "visual": {"type": "title", "text": "THE ARRIVAL FALLACY"}, "gesture": "think"},
+    {"text": "Psychologist Tal Ben-Shahar calls it the arrival fallacy: the belief that once you arrive, at the promotion, the house, the perfect relationship, you'll be happy for good.", "visual": {"type": "list", "title": "Once I get...", "items": ["the promotion", "the house", "the relationship"]}},
+    {"text": "Here's the catch. Dopamine, your brain's motivation chemical, isn't really about having things. It's about wanting them.", "visual": {"type": "icon", "icon": "dopamine", "label": "Dopamine = wanting, not having"}},
+    {"text": "It fires during the chase: the planning, the progress, the almost there.", "visual": {"type": "icon", "icon": "chartUp", "label": "The chase feels amazing"}},
+    {"text": "So when you finally cross the finish line, the chase is over, and that buzz fades fast.", "visual": {"type": "icon", "icon": "chartDown", "label": "The finish line... meh"}, "sfx": "scratch"},
+    {"text": "Then hedonic adaptation kicks in, and the shiny new thing quietly becomes your new normal.", "visual": {"type": "icon", "icon": "clock", "label": "New normal — in weeks"}},
+    {"text": "That's why the day after a big win can feel weirdly flat. It isn't ingratitude. It's your brain asking: okay, what's next?", "visual": {"type": "myth", "text": "Feeling empty means I'm ungrateful"}},
+    {"text": "So don't bet your happiness on arriving. Enjoy the climb, celebrate the small wins, and pick your next mountain before you reach the top.", "visual": {"type": "icons", "icons": ["target", "star", "flame"], "caption": "Enjoy the climb"}, "gesture": "openArms"},
+    {"text": "Follow for more psychology that explains you.", "visual": {"type": "icon", "icon": "brain", "label": "Follow for more"}, "sfx": "sparkle"}
+  ]
+}

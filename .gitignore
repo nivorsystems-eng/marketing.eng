@@ -1,0 +1,14 @@
+node_modules
+out
+voices/*.onnx
+.venv
+
+# Creator Lab: rendered media and per-run scratch stay out of git (metadata is in lab/lab.db backups)
+lab/runs/**/*.mp4
+lab/runs/**/*.wav
+lab/runs/**/public/
+lab/lab.db
+lab/.cache/
+__pycache__/
+.pytest_cache/
+voices/kokoro/

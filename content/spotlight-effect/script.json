@@ -1,0 +1,16 @@
+{
+  "title": "The Spotlight Effect",
+  "voice": "ryan",
+  "speed": 1.05,
+  "source": {"note": "Gilovich, Medvec & Savitsky (2000), J. Personality & Social Psychology — the Barry Manilow T-shirt study"},
+  "beats": [
+    {"text": "You think everyone noticed. They didn't.", "visual": {"type": "title", "text": "THE SPOTLIGHT EFFECT"}},
+    {"text": "Psychologists call it the spotlight effect: we massively overestimate how much other people notice us.", "visual": {"type": "icon", "icon": "spotlight", "label": "We overestimate how much we're noticed"}},
+    {"text": "In a famous Cornell study, students walked into a room wearing an embarrassing Barry Manilow T-shirt.", "visual": {"type": "icon", "icon": "person", "label": "The embarrassing T-shirt study"}},
+    {"text": "They guessed about half the room would notice the shirt.", "visual": {"type": "stat", "value": "50%", "label": "predicted people would notice"}},
+    {"text": "In reality? Fewer than one in four did.", "visual": {"type": "stat", "value": "23%", "label": "actually noticed"}, "sfx": "scratch"},
+    {"text": "Why? Because everyone else is busy starring in their own movie, worrying about their own hair, their own words, their own mistakes.", "visual": {"type": "icons", "icons": ["person", "thought", "people"], "caption": "Everyone's the main character"}},
+    {"text": "That awkward thing you said yesterday? Nobody is replaying it but you.", "visual": {"type": "myth", "text": "Everyone remembers your awkward moment"}},
+    {"text": "So next time you feel watched, remember: the spotlight is mostly in your head. Now go do the thing.", "visual": {"type": "icon", "icon": "lightbulb", "label": "The spotlight is in your head"}}
+  ]
+}

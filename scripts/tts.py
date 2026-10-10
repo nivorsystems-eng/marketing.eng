@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""
+Narrate a script with a local Piper voice and emit a word-level timeline for the video.
+
+  .venv/bin/python scripts/tts.py <slug>            # reads content/<slug>/script.json
+  .venv/bin/python scripts/tts.py --voices          # list the voice library
+  .venv/bin/python scripts/tts.py --samples         # write a short sample of every voice to out/voice-samples/
+
+Writes public/content/<slug>/voice.wav and public/content/<slug>/timeline.json.
+
+script.json shape:
+  {"title": "...", "voice": "ryan", "speed": 1.05,
+   "beats": [{"text": "One or more sentences.", "visual": {...}, "sfx": "pop"}, ...]}
+
+Kokoro voices (default) return phoneme timings, so every word's start/end is exact — the board writing is
+cued from these. Piper voices are a fallback: sentence timing is exact, word timing is estimated by length.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import wave
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+VOICE_DIR = ROOT / "voices"
+
+# The voice library.
+#  kokoro: Kokoro-82M (Apache-2.0), a top-ranked open-weights voice that runs on CPU; gives PHONEME timings,
+#          so word timing is exact. 54 voices in voices-v1.0.bin — register more ids below.
+#  piper:  older/faster fallback (huggingface.co/rhasspy/piper-voices); word timing is estimated.
+KOKORO_MODEL = VOICE_DIR / "kokoro" / "kokoro-v1.0.timed.int8.onnx"  # v1.1 re-export: has the duration output
+KOKORO_VOICES = VOICE_DIR / "kokoro" / "voices-v1.0.bin"
+VOICES = {
+    "heart": {"engine": "kokoro", "id": "af_heart", "desc": "US female, warm & expressive (Kokoro's best-rated)"},
+    "bella": {"engine": "kokoro", "id": "af_bella", "desc": "US female, energetic"},
+    "michael": {"engine": "kokoro", "id": "am_michael", "desc": "US male, calm explainer"},
+    "fenrir": {"engine": "kokoro", "id": "am_fenrir", "desc": "US male, deeper, more dramatic"},
+    "puck": {"engine": "kokoro", "id": "am_puck", "desc": "US male, upbeat"},
+    "george": {"engine": "kokoro", "id": "bm_george", "desc": "UK male, documentary"},
+    "emma": {"engine": "kokoro", "id": "bf_emma", "desc": "UK female, clear"},
+    "ryan": {"engine": "piper", "model": "en_US-ryan-high.onnx", "desc": "[piper] US male"},
+    "amy": {"engine": "piper", "model": "en_US-amy-medium.onnx", "desc": "[piper] US female"},
+    "alan": {"engine": "piper", "model": "en_GB-alan-medium.onnx", "desc": "[piper] UK male"},
+}
+DEFAULT_VOICE = "michael"
+
+SENTENCE_GAP = 0.14  # seconds of silence between sentences inside a beat
+BEAT_GAP = 0.32  # between beats (a breath — gives visuals room to land)
+SILENCE_THRESHOLD = 0.02
+FPS = 30  # must match the Remotion composition
+
+
+def sentences(text: str) -> list[str]:
+    parts = re.split(r"(?<=[.!?])\s+", text.strip())
+    return [p for p in parts if p]
+
+
+def voiced_span(audio: np.ndarray, sr: int) -> tuple[float, float]:
+    """(start, end) seconds of the voiced region — Piper pads sentences with a little silence."""
+    loud = np.flatnonzero(np.abs(audio) > SILENCE_THRESHOLD)
+    if not len(loud):
+        return 0.0, len(audio) / sr
+    return loud[0] / sr, loud[-1] / sr
+
+
+def mouth_envelope(audio: np.ndarray, sr: int) -> list[float]:
+    """Per-video-frame loudness 0..1 (drives the narrator's mouth), lightly smoothed."""
+    hop = sr // FPS
+    n = len(audio) // hop
+    rms = np.sqrt(np.mean(audio[: n * hop].reshape(n, hop) ** 2, axis=1))
+    rms = rms / (np.percentile(rms[rms > 0.005], 95) if np.any(rms > 0.005) else 1)
+    rms = np.clip(rms, 0, 1)
+    sm = np.convolve(rms, [0.25, 0.5, 0.25], mode="same")
+    return [round(float(x), 2) for x in sm]
+
+
+def word_times(sentence: str, start: float, end: float) -> list[dict]:
+    words = sentence.split()
+    # weight ≈ spoken length: characters + a pause bump after punctuation
+    weights = [len(re.sub(r"[^\w]", "", w)) + 1.5 + (2.5 if re.search(r"[,;:—]$", w) else 0) for w in words]
+    total = sum(weights) or 1
+    out, t = [], start
+    for w, wt in zip(words, weights):
+        d = (end - start) * wt / total
+        out.append({"w": w, "start": round(t, 3), "end": round(t + d, 3)})
+        t += d
+    return out
+
+
+def kokoro_words(kok, text: str, timings, offset: float) -> list[dict]:
+    """Map Kokoro's phoneme timings back to the script's words.
+
+    Spaces in the phoneme stream separate spoken words; a written word can expand to several
+    ("23%" -> "twenty three percent"), so each word is phonemized alone to count its groups.
+    Falls back to an even spread over the voiced span if the counts disagree.
+    """
+    groups: list[list] = [[]]
+    for t in timings:
+        if t.phoneme == " ":
+            if groups[-1]:
+                groups.append([])
+        elif t.phoneme not in ",.!?;:\u2014-" or groups[-1]:
+            groups[-1].append(t)
+    groups = [[t for t in g if t.phoneme not in ",.!?;:"] or g for g in groups if g]
+    words = text.split()
+    need = [max(1, len([g for g in kok.tokenizer.phonemize(w, "en-us").split(" ") if g.strip(",.!?;:")])) for w in words]
+    out = []
+    if sum(need) == len(groups):
+        gi = 0
+        for w, n in zip(words, need):
+            gs = groups[gi: gi + n]
+            gi += n
+            out.append({"w": w, "start": round(offset + gs[0][0].start, 3), "end": round(offset + gs[-1][-1].end, 3)})
+        return out
+    print(f"    (word/phoneme mismatch {sum(need)} vs {len(groups)} — estimating: {text[:50]!r})")
+    s0 = groups[0][0].start if groups and groups[0] else 0
+    s1 = groups[-1][-1].end if groups and groups[-1] else 0
+    return word_times(text, offset + s0, offset + s1)
+
+
+def synth_beats(script: dict, vname: str):
+    """Yields (audio float32, words) per beat, plus the sample rate."""
+    v = VOICES[vname]
+    speed = float(script.get("speed", 1.0))
+    if v["engine"] == "kokoro":
+        from kokoro_onnx import Kokoro
+        kok = Kokoro(str(KOKORO_MODEL), str(KOKORO_VOICES))
+        sr = 24000
+
+        def gen(text: str, cursor: float):
+            audio, sr_, timings = kok.create_timed(text, voice=v["id"], speed=speed, lang="en-us")
+            return audio.astype(np.float32), kokoro_words(kok, text, timings, cursor)
+        return gen, sr
+
+    from piper import PiperVoice, SynthesisConfig
+    voice = PiperVoice.load(str(VOICE_DIR / v["model"]))
+    cfg = SynthesisConfig(length_scale=1 / speed)
+    sr = voice.config.sample_rate
+
+    def gen(text: str, cursor: float):
+        chunks, words, c = [], [], cursor
+        sents = sentences(text)
+        for j, sent in enumerate(sents):
+            audio = np.concatenate([np.frombuffer(ch.audio_int16_bytes, dtype=np.int16) for ch in voice.synthesize(sent, cfg)]).astype(np.float32) / 32768
+            v0, v1 = voiced_span(audio, sr)
+            words += word_times(sent, c + v0, c + v1)
+            chunks.append(audio)
+            c += len(audio) / sr
+            if j < len(sents) - 1:
+                chunks.append(np.zeros(int(sr * SENTENCE_GAP), dtype=np.float32))
+                c += SENTENCE_GAP
+        return np.concatenate(chunks), words
+    return gen, sr
+
+
+def main(slug: str) -> None:
+    src = ROOT / "content" / slug / "script.json"
+    script = json.loads(src.read_text())
+    vname = script.get("voice", DEFAULT_VOICE)
+    if vname not in VOICES:
+        sys.exit(f"unknown voice {vname!r}; choose from {', '.join(VOICES)}")
+    gen, sr = synth_beats(script, vname)
+
+    chunks: list[np.ndarray] = []
+    beats_out = []
+    cursor = 0.0
+    for i, beat in enumerate(script["beats"]):
+        beat_start = cursor
+        audio, words = gen(beat["text"], cursor)
+        chunks.append(audio)
+        cursor += len(audio) / sr
+        print(f"  beat {i + 1}/{len(script['beats'])}: {len(audio) / sr:.1f}s", flush=True)
+        beats_out.append({**beat, "start": round(beat_start, 3), "end": round(cursor, 3), "words": words})
+        chunks.append(np.zeros(int(sr * BEAT_GAP), dtype=np.float32))
+        cursor += BEAT_GAP
+
+    audio = np.concatenate(chunks)
+    out_dir = ROOT / "public" / "content" / slug
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(out_dir / "voice.wav"), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes((np.clip(audio, -1, 1) * 32767).astype("<i2").tobytes())
+    timeline = {
+        "slug": slug, "title": script.get("title", slug), "voice": vname,
+        "duration": round(cursor + 0.6, 3), "beats": beats_out,
+        "mouth": mouth_envelope(audio, sr),
+        "source": script.get("source"),
+    }
+    (out_dir / "timeline.json").write_text(json.dumps(timeline, indent=1))
+    n_words = sum(len(b["words"]) for b in beats_out)
+    print(f"{slug}: {len(beats_out)} beats, {n_words} words, {timeline['duration']:.1f}s "
+          f"({n_words / cursor * 60:.0f} wpm) with voice '{vname}'")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    if sys.argv[1] == "--samples":
+        sample = {"beats": [{"text": "Why does finally getting the thing you wanted so badly feel so empty? Psychologists have a name for it."}]}
+        d = ROOT / "out" / "voice-samples"
+        d.mkdir(parents=True, exist_ok=True)
+        for name, v in VOICES.items():
+            if v["engine"] != "kokoro":
+                continue
+            gen, sr = synth_beats(sample, name)
+            audio, _ = gen(sample["beats"][0]["text"], 0.0)
+            with wave.open(str(d / f"{name}.wav"), "wb") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+                w.writeframes((np.clip(audio, -1, 1) * 32767).astype("<i2").tobytes())
+            print(f"  {name}: {d / (name + '.wav')}", flush=True)
+    elif sys.argv[1] == "--voices":
+        for k, v in VOICES.items():
+            print(f"  {k:8s} {v['desc']}{'  (default)' if k == DEFAULT_VOICE else ''}")
+    else:
+        main(sys.argv[1])
