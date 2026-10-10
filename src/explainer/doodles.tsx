@@ -125,6 +125,42 @@ export const ICONS: Record<string, Stroke[]> = {
     {d: 'M0,-90 L24,-30 L88,-28 L38,12 L56,76 L0,40 L-56,76 L-38,12 L-88,-28 L-24,-30 Z', c: Y, fill: '#ffe066'},
   ],
   arrowRight: [{d: 'M-90,0 L80,0 M45,-35 L85,0 L45,35', c: K, w: 12}],
+  // ── scene doodles (added in Creator Lab training: critics asked for concrete scenes, not only charts) ──
+  patient: [
+    {d: 'M-95,25 L95,25 L95,40 L-95,40 Z', c: K, fill: '#dfe8f2'}, // exam table
+    {d: 'M-80,40 L-80,85 M80,40 L80,85', c: K},                      // legs
+    {d: 'M-62,2 a18,18 0 1 1 0.1,0 Z', c: K, fill: '#ffe1c7'},       // head
+    {d: 'M-42,8 L50,8', c: K, w: 9},                                 // body lying down
+    {d: 'M-25,8 L-5,-8 L15,8', c: K},                                // arm resting
+    {d: 'M50,8 L78,4 M50,8 L76,16', c: K},                           // legs
+    {d: 'M-20,-25 Q20,-45 60,-22 L60,20 L-20,20 Z', c: B, fill: '#bfe0ff'}, // blanket
+    {d: 'M40,-95 L95,-95 L95,-55 L40,-55 Z', c: K, fill: '#eef7ee'},  // monitor
+    {d: 'M45,-75 L58,-75 L63,-88 L70,-62 L76,-75 L90,-75', c: G, w: 5}, // heartbeat
+  ],
+  hourglass: [
+    {d: 'M-55,-90 L55,-90 M-55,90 L55,90', c: K, w: 10},
+    {d: 'M-45,-90 C-45,-30 -8,-15 -8,0 C-8,15 -45,30 -45,90 M45,-90 C45,-30 8,-15 8,0 C8,15 45,30 45,90', c: K},
+    {d: 'M-30,-50 L30,-50 C20,-30 8,-18 0,-10 C-8,-18 -20,-30 -30,-50 Z', c: Y, fill: '#ffd36b'},
+    {d: 'M-34,85 C-25,55 -10,45 0,40 C10,45 25,55 34,85 Z', c: Y, fill: '#ffd36b'},
+    {d: 'M0,-10 L0,40', c: Y, w: 4},
+  ],
+  icewater: [
+    {d: 'M-90,-10 L90,-10 L72,90 L-72,90 Z', c: K, fill: '#ffffff'},  // tub
+    {d: 'M-86,15 q22,-12 43,0 q22,12 43,0 q22,-12 43,0 q22,12 43,0', c: B, w: 6}, // water line
+    {d: 'M-84,22 L84,22 L72,88 L-72,88 Z', c: B, fill: '#a9d2ff'},    // water
+    {d: 'M-60,30 l26,0 l0,24 l-26,0 Z M30,40 l24,0 l0,22 l-24,0 Z', c: '#5aa7e6', fill: '#e8f6ff'}, // ice cubes
+    {d: 'M-20,-95 C-15,-60 -10,-30 -8,30 M22,-95 C18,-60 16,-30 14,30', c: K, w: 8}, // arm going in
+    {d: 'M-8,30 C-10,48 14,48 14,30', c: K},                         // hand under water
+    {d: 'M-75,-60 l10,10 M-65,-60 l-10,10 M-70,-65 l0,20 M70,-70 l10,10 M80,-70 l-10,10 M75,-75 l0,20', c: B, w: 5}, // cold sparkles
+  ],
+  snapshots: [
+    {d: 'M-95,-70 L-10,-82 L2,30 L-83,42 Z', c: K, fill: '#ffffff'},   // photo 1 (tilted)
+    {d: 'M-86,-60 L-18,-70 L-10,0 L-78,10 Z', c: R, fill: '#ffd6da'},  // its picture: the peak
+    {d: 'M-72,-5 L-56,-40 L-44,-20 L-30,-50', c: R, w: 6},
+    {d: 'M10,-60 L95,-70 L104,42 L19,52 Z', c: K, fill: '#ffffff'},    // photo 2
+    {d: 'M18,-50 L87,-58 L93,10 L24,18 Z', c: B, fill: '#cfe6ff'},     // its picture: the end
+    {d: 'M30,0 L50,-20 L65,-10 L82,-40 M74,-42 L84,-42 L84,-32', c: B, w: 6},
+  ],
 };
 
 /**

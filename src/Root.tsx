@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {BANANA_FRAMES, BananaSkit} from './skits/BananaSkit';
 import {PoseSheet} from './skits/PoseSheet';
+import {DoodleSheet} from './skits/DoodleSheet';
 import {calculateExplainerMetadata, Explainer, FPS, type ExplainerProps} from './explainer/Explainer';
 import {Whiteboard} from './explainer/Whiteboard';
 
@@ -32,5 +33,7 @@ export const Root: React.FC = () => (
     />
     {/* static reference sheet of every library pose — handy when tuning the rig */}
     <Composition id="PoseSheet" component={PoseSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
+    {/* every board doodle on one sheet: check new drawings before training uses them */}
+    <Composition id="DoodleSheet" component={DoodleSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
   </>
 );

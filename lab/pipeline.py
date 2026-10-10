@@ -8,7 +8,7 @@ from pathlib import Path
 
 from . import config, core, evidence, qa
 
-VISUAL_TYPES = {"title", "icon", "stat", "compare", "list", "myth", "icons", "keep"}
+VISUAL_TYPES = {"title", "icon", "stat", "compare", "list", "myth", "icons", "curve", "keep"}
 
 
 def _words(text: str) -> int:

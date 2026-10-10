@@ -18,7 +18,7 @@ if (typeof document !== 'undefined') {
     face
       .load()
       .then(() => {
-        document.fonts.add(face);
+        (document.fonts as unknown as {add: (f: FontFace) => void}).add(face); // in Chrome; missing from this TS lib
         continueRender(handle);
       })
       .catch((err) => cancelRender(err)); // a missing font must fail the render, not silently fall back

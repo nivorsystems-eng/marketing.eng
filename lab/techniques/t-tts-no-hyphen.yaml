@@ -1,0 +1,7 @@
+id: tts-no-hyphenated-terms
+skill: narration_pacing
+context: "Key terms with hyphens in narration text (Kokoro voice 'heart')."
+problem: "Kokoro merges hyphenated compounds: 'peak-end' was heard as 'Peacend'/'pecan' by speech-to-text and flagged by 3 critics."
+change: "Write the spoken form with a space ('peak end rule'); keep the hyphenated spelling on the board/title."
+evidence: []   # isolated drill 2026-10-10: hyphen→'Peacend', spaced→'peak end' (whisper base.en, beam 5)
+limitations: "Tested on one voice and one term; validate across voices before promoting."

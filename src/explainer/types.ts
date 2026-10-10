@@ -8,7 +8,17 @@ export type Visual =
   | {type: 'list'; title?: string; items: string[]}
   | {type: 'myth'; text: string; cue?: string} // cue = the word where it gets crossed out
   | {type: 'icons'; icons: string[]; caption?: string; cues?: string[]} // cues[i] = phrase that triggers icon i
-  | {type: 'keep'}; // leave the previous visual on the board
+  | {
+      // A value-over-time graph drawn in marker: the picture of an idea (e.g. pain over a procedure).
+      // series draw one after another (each optionally cued to a phrase); marks circle a point when their cue is said.
+      type: 'curve';
+      title?: string;
+      yLabel?: string;
+      xLabel?: string;
+      series: {points: number[]; label?: string; color?: string; cue?: string}[]; // points: 0..1, evenly spaced in time
+      marks?: {series?: number; at: number; label: string; cue?: string}[]; // at = point index (negative = from the end)
+    }
+  | {type: 'keep'}; // leave the previous visual on the board (it keeps drawing cued elements)
 
 export type Word = {w: string; start: number; end: number};
 

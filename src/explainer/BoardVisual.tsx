@@ -38,9 +38,10 @@ const MarkerText: React.FC<{
   color?: string;
   maxChars?: number;
   id: string;
-  anchor?: 'middle' | 'start';
+  anchor?: 'middle' | 'start' | 'end';
   pen?: PenRef;
-}> = ({text, x, y, size, progress, color = INK, maxChars = 30, id, anchor = 'middle', pen}) => {
+  halo?: boolean;
+}> = ({text, x, y, size, progress, color = INK, maxChars = 30, id, anchor = 'middle', pen, halo = false}) => {
   const lines = wrap(text, maxChars);
   const lh = size * 1.15;
   const y0 = y - ((lines.length - 1) * lh) / 2;
@@ -50,7 +51,7 @@ const MarkerText: React.FC<{
         // each line reveals in turn
         const lp = Math.min(1, Math.max(0, progress * lines.length - i));
         const width = line.length * size * 0.62;
-        const left = (anchor === 'start' ? x : x - width / 2) - 20;
+        const left = (anchor === 'start' ? x : anchor === 'end' ? x - width : x - width / 2) - 20;
         if (pen && lp > 0 && lp < 1) {
           // pen rides the reveal edge with a little up/down handwriting motion
           pen.pt = {x: left + (width + 40) * lp, y: y0 + i * lh + Math.sin(lp * 46) * size * 0.16, color};
@@ -70,6 +71,7 @@ const MarkerText: React.FC<{
               fontSize={size}
               fill={color}
               clipPath={`url(#${id}-${i})`}
+              {...(halo ? {stroke: '#f7f6f1', strokeWidth: size * 0.28, paintOrder: 'stroke', strokeLinejoin: 'round' as const} : {})}
             >
               {line}
             </text>
@@ -152,9 +154,44 @@ export const plan = (visual: Visual, dur: number, words: CueWord[] = []) => {
       });
       return {icons, caption: [prevEnd, prevEnd + 18] as W};
     }
+    case 'curve': {
+      const title: W = visual.title ? [0, 18] : [0, 0];
+      const axes: W = [title[1], title[1] + 14];
+      let prev = axes[1];
+      const series = visual.series.map((s) => {
+        const c = s.cue ? findPhrase(words, s.cue) : null;
+        const start = c ? Math.max(prev, c.f0 - 4) : prev;
+        const w: W = [start, start + Math.min(60, Math.max(24, s.points.length * 6))];
+        prev = w[1];
+        return {draw: w, label: [w[1], w[1] + 14] as W};
+      });
+      const marks = (visual.marks ?? []).map((m) => {
+        const sEnd = series[m.series ?? 0]?.draw[1] ?? prev;
+        const c = m.cue ? findPhrase(words, m.cue) : null;
+        const at = c ? Math.max(sEnd, c.f0 - 2) : sEnd + 6;
+        return {ring: [at, at + 10] as W, label: [at + 6, at + 22] as W};
+      });
+      return {title, axes, series, marks};
+    }
     default:
       return {};
   }
+};
+
+/** Smooth path through points (Catmull-Rom → cubic Bézier). */
+const smooth = (pts: {x: number; y: number}[]) => {
+  if (pts.length < 2) return '';
+  let d = `M${pts[0].x},${pts[0].y}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const c1 = {x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6};
+    const c2 = {x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6};
+    d += ` C${c1.x},${c1.y} ${c2.x},${c2.y} ${p2.x},${p2.y}`;
+  }
+  return d;
 };
 
 const prog = (t: number, w: W, easing?: (x: number) => number) => interpolate(t, w, [0, 1], easing ? {...clamp, easing} : clamp);
@@ -291,6 +328,70 @@ export const BoardVisual: React.FC<{visual: Visual; t: number; dur: number; id: 
           </g>
         );
       }
+      case 'curve': {
+        const L = BOARD.x + 140;
+        const R = BOARD.x + BOARD.w - 90;
+        const T = BOARD.y + (visual.title ? 150 : 80);
+        const B = BOARD.y + BOARD.h - 95;
+        const maxLen = Math.max(...visual.series.map((s) => s.points.length)) - 1 || 1;
+        const pt = (i: number, v: number) => ({x: L + ((R - L) * i) / maxLen, y: B - (B - T) * v});
+        const COLORS = ['#e63946', '#1d7ed6'];
+        const axesD = `M${L},${T - 20} L${L},${B} L${R + 30},${B}`;
+        const a = prog(t, P.axes);
+        if (pen && a > 0 && a < 1) pen.pt = {...pathPoint(axesD, a), color: INK};
+        return (
+          <g>
+            {visual.title && (
+              <MarkerText pen={pen} id={`${id}t`} text={visual.title} x={CX} y={BOARD.y + 70} size={56} progress={prog(t, P.title)} color="#e63946" maxChars={30} />
+            )}
+            <path d={axesD} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - a} stroke={INK} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            {visual.yLabel && (
+              <g transform={`translate(${L - 45},${(T + B) / 2}) rotate(-90)`}>
+                <MarkerText id={`${id}y`} text={visual.yLabel} x={0} y={0} size={40} progress={a} maxChars={20} />
+              </g>
+            )}
+            {visual.xLabel && <MarkerText id={`${id}x`} text={visual.xLabel} x={R - 40} y={B + 48} size={40} progress={a} maxChars={20} />}
+            {visual.series.map((s, k) => {
+              const pts = s.points.map((v, i) => pt(i, v));
+              const d = smooth(pts);
+              const sp = prog(t, P.series[k].draw);
+              const color = s.color ?? COLORS[k % COLORS.length];
+              if (pen && sp > 0 && sp < 1) pen.pt = {...pathPoint(d, sp), color};
+              // Label at the series end, unless a mark circles that point: then slide it back along the line.
+              const endMarked = (visual.marks ?? []).some((m) => (m.series ?? 0) === k && (m.at === -1 || m.at === s.points.length - 1));
+              const end = pts[endMarked ? Math.max(0, pts.length - 4) : pts.length - 1];
+              return (
+                <g key={k}>
+                  <path d={d} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - sp} stroke={color} strokeWidth={11} fill="none" strokeLinecap="round" />
+                  {s.label && (() => {
+                    const nearEdge = end.x > R - 200;
+                    return (
+                      <MarkerText id={`${id}s${k}`} text={s.label} x={nearEdge ? end.x - 18 : end.x + 18} y={end.y + (k ? 50 : -44)}
+                        size={36} progress={prog(t, P.series[k].label)} color={color} maxChars={18} anchor={nearEdge ? 'end' : 'start'} halo />
+                    );
+                  })()}
+                </g>
+              );
+            })}
+            {(visual.marks ?? []).map((m, j) => {
+              const s = visual.series[m.series ?? 0];
+              const idx = m.at < 0 ? s.points.length + m.at : m.at;
+              const c = pt(idx, s.points[idx]);
+              const ring = prog(t, P.marks[j].ring);
+              const rd = `M${c.x + 38},${c.y} a38,38 0 1,1 -1,-6`;
+              if (pen && ring > 0 && ring < 1) pen.pt = {...pathPoint(rd, ring), color: '#e63946'};
+              const above = c.y - T > B - c.y; // more room above the point than below
+              const ly = above ? Math.max(T - 10, c.y - 90) : Math.min(B - 40, c.y + 92);
+              return (
+                <g key={j}>
+                  <path d={rd} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ring} stroke="#e63946" strokeWidth={7} fill="none" strokeLinecap="round" />
+                  <MarkerText pen={pen} id={`${id}m${j}`} text={m.label} x={Math.max(L + 170, Math.min(c.x, R - 170))} y={ly} size={40} progress={prog(t, P.marks[j].label)} color={INK} maxChars={18} halo />
+                </g>
+              );
+            })}
+          </g>
+        );
+      }
       default:
         return null;
     }
@@ -319,6 +420,14 @@ export const sfxFor = (visual: Visual | undefined, dur: number, words: CueWord[]
       return [[0, 'pencil', 0.2], [at(P.strike), 'wrong', 0.35], ...base];
     case 'icons':
       return [...P.icons.map((w: W) => [Math.round(w[1]) - 2, 'pop', 0.4] as [number, string, number]), ...base];
+    case 'curve':
+      return [
+        ...(visual.title ? [[0, 'swoosh_up', 0.45] as [number, string, number]] : []),
+        [at(P.axes), 'pencil', 0.25],
+        ...P.series.map((s: {draw: W}) => [at(s.draw), 'pencil', 0.3] as [number, string, number]),
+        ...P.marks.map((m: {ring: W}) => [Math.round(m.ring[1]), 'pop', 0.45] as [number, string, number]),
+        ...base,
+      ];
     default:
       return base;
   }

@@ -10,7 +10,8 @@ Writes public/content/<slug>/voice.wav and public/content/<slug>/timeline.json.
 
 script.json shape:
   {"title": "...", "voice": "ryan", "speed": 1.05,
-   "beats": [{"text": "One or more sentences.", "visual": {...}, "sfx": "pop"}, ...]}
+   "beats": [{"text": "One or more sentences.", "visual": {...}, "sfx": "pop", "pause": 0.8}, ...]}
+  ("pause" = seconds of silence after the beat; default 0.32, clamped to 0.1–2.0)
 
 Kokoro voices (default) return phoneme timings, so every word's start/end is exact — the board writing is
 cued from these. Piper voices are a fallback: sentence timing is exact, word timing is estimated by length.
@@ -195,8 +196,10 @@ def main(slug: str, script_path: Path | None = None, out_dir: Path | None = None
         cursor += len(audio) / sr
         print(f"  beat {i + 1}/{len(script['beats'])}: {len(audio) / sr:.1f}s", flush=True)
         beats_out.append({**beat, "start": round(beat_start, 3), "end": round(cursor, 3), "words": words})
-        chunks.append(np.zeros(int(sr * BEAT_GAP), dtype=np.float32))
-        cursor += BEAT_GAP
+        gap = float(beat.get("pause", BEAT_GAP))  # optional per-beat pause: let a payoff land before moving on
+        gap = min(max(gap, 0.1), 2.0)
+        chunks.append(np.zeros(int(sr * gap), dtype=np.float32))
+        cursor += gap
 
     audio = normalize_loudness(np.concatenate(chunks), sr)
     out_dir = out_dir or (ROOT / "public" / "content" / slug)
