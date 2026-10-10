@@ -152,7 +152,9 @@ export const plan = (visual: Visual, dur: number, words: CueWord[] = []) => {
         prevEnd = w[1];
         return w;
       });
-      return {icons, caption: [prevEnd, prevEnd + 18] as W};
+      const cc = visual.captionCue ? findPhrase(words, visual.captionCue) : null;
+      const capStart = cc ? Math.max(prevEnd, cc.f0 - 3) : prevEnd;
+      return {icons, caption: [capStart, capStart + 18] as W};
     }
     case 'curve': {
       const title: W = visual.title ? [0, 18] : [0, 0];
@@ -350,7 +352,16 @@ export const BoardVisual: React.FC<{visual: Visual; t: number; dur: number; id: 
                 <MarkerText id={`${id}y`} text={visual.yLabel} x={0} y={0} size={40} progress={a} maxChars={20} />
               </g>
             )}
-            {visual.xLabel && <MarkerText id={`${id}x`} text={visual.xLabel} x={R - 40} y={B + 48} size={40} progress={a} maxChars={20} />}
+            {visual.xLabel && <MarkerText id={`${id}x`} text={visual.xLabel} x={R - 40} y={visual.xTicks?.length ? B + 92 : B + 48} size={40} progress={a} maxChars={20} />}
+            {(visual.xTicks ?? []).map((tk, i) => {
+              const tx = L + ((R - L) * tk.at) / maxLen;
+              return (
+                <g key={`tk${i}`} opacity={a}>
+                  <path d={`M${tx},${B - 10} L${tx},${B + 10}`} stroke={INK} strokeWidth={5} strokeLinecap="round" />
+                  <MarkerText id={`${id}tk${i}`} text={tk.label} x={tx} y={B + 46} size={36} progress={a} maxChars={10} halo />
+                </g>
+              );
+            })}
             {visual.series.map((s, k) => {
               const pts = s.points.map((v, i) => pt(i, v));
               const d = smooth(pts);
@@ -381,11 +392,15 @@ export const BoardVisual: React.FC<{visual: Visual; t: number; dur: number; id: 
               const rd = `M${c.x + 38},${c.y} a38,38 0 1,1 -1,-6`;
               if (pen && ring > 0 && ring < 1) pen.pt = {...pathPoint(rd, ring), color: '#e63946'};
               const above = c.y - T > B - c.y; // more room above the point than below
-              const ly = above ? Math.max(T - 10, c.y - 90) : Math.min(B - 40, c.y + 92);
+              const ly = m.pos ? B - (B - T) * m.pos[1] : above ? Math.max(T - 10, c.y - 90) : Math.min(B - 40, c.y + 92);
+              const lx = m.pos ? L + (R - L) * m.pos[0] : null;
               return (
                 <g key={j}>
                   <path d={rd} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ring} stroke="#e63946" strokeWidth={7} fill="none" strokeLinecap="round" />
-                  <MarkerText pen={pen} id={`${id}m${j}`} text={m.label} x={Math.max(L + 170, Math.min(c.x, R - 170))} y={ly} size={40} progress={prog(t, P.marks[j].label)} color={INK} maxChars={18} halo />
+                  <MarkerText pen={pen} id={`${id}m${j}`} text={m.label}
+                    // near the right edge: right-align so the label sits above ITS point, not over earlier bumps
+                    x={lx ?? (c.x > R - 170 ? Math.min(c.x + 50, R + 60) : Math.max(L + 170, c.x))} anchor={lx !== null || c.x <= R - 170 ? 'middle' : 'end'}
+                    y={ly} size={40} progress={prog(t, P.marks[j].label)} color={INK} maxChars={18} halo />
                 </g>
               );
             })}

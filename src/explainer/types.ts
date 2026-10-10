@@ -7,7 +7,7 @@ export type Visual =
   | {type: 'compare'; left: {icon: string; label: string}; right: {icon: string; label: string}}
   | {type: 'list'; title?: string; items: string[]}
   | {type: 'myth'; text: string; cue?: string} // cue = the word where it gets crossed out
-  | {type: 'icons'; icons: string[]; caption?: string; cues?: string[]} // cues[i] = phrase that triggers icon i
+  | {type: 'icons'; icons: string[]; caption?: string; cues?: string[]; captionCue?: string} // cues[i] = phrase that triggers icon i; captionCue holds the caption back until that phrase (don't spoil a payoff)
   | {
       // A value-over-time graph drawn in marker: the picture of an idea (e.g. pain over a procedure).
       // series draw one after another (each optionally cued to a phrase); marks circle a point when their cue is said.
@@ -16,7 +16,8 @@ export type Visual =
       yLabel?: string;
       xLabel?: string;
       series: {points: number[]; label?: string; color?: string; cue?: string}[]; // points: 0..1, evenly spaced in time
-      marks?: {series?: number; at: number; label: string; cue?: string}[]; // at = point index (negative = from the end)
+      marks?: {series?: number; at: number; label: string; cue?: string; pos?: [number, number]}[]; // at = point index (negative = from the end); pos = label centre as chart fraction [x, y]
+      xTicks?: {at: number; label: string}[]; // tick labels under the x axis at point indexes (e.g. 60 s / 90 s)
     }
   | {type: 'keep'}; // leave the previous visual on the board (it keeps drawing cued elements)
 

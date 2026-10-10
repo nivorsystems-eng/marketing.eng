@@ -95,7 +95,8 @@ def get_run(conn, run_id: str):
     return r
 
 
-def new_attempt(conn, run_id: str, parent_n: int | None = None, focus: str | None = None) -> int:
+def new_attempt(conn, run_id: str, parent_n: int | None = None, focus: str | None = None,
+                seed: tuple[str, int] | None = None) -> int:
     run = get_run(conn, run_id)
     if run["status"] != "active":
         raise Forbidden(f"run {run_id} is {run['status']}")
@@ -115,9 +116,20 @@ def new_attempt(conn, run_id: str, parent_n: int | None = None, focus: str | Non
             if src.exists():
                 shutil.copy(src, d / name)
                 os.chmod(d / name, 0o644)
+    if seed is not None:  # continue from another run's attempt (e.g. a run that hit its budget)
+        if not focus:
+            raise LabError("a seeded attempt must name the weakness it targets (--focus)")
+        src_dir = attempt_dir(*seed)
+        if not src_dir.exists():
+            raise LabError(f"no attempt {seed[1]} in run {seed[0]}")
+        for name in AUTHORED:
+            if (src_dir / name).exists():
+                shutil.copy(src_dir / name, d / name)
+                os.chmod(d / name, 0o644)
     now = time.time()
     conn.execute("INSERT INTO attempts VALUES (?,?,?,?,?,?,?)", (run_id, n, parent_n, "drafting", focus, now, now))
-    db.audit(conn, "agent", "new_attempt", {"run": run_id, "n": n, "parent": parent_n, "focus": focus})
+    db.audit(conn, "agent", "new_attempt", {"run": run_id, "n": n, "parent": parent_n, "focus": focus,
+                                            "seeded_from": list(seed) if seed else None})
     return n
 
 

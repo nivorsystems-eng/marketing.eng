@@ -30,7 +30,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("exercises")
     s = sub.add_parser("start"); s.add_argument("exercise"); s.add_argument("--max-attempts", type=int); s.add_argument("--cpu-seconds", type=int)
-    s = sub.add_parser("attempt"); s.add_argument("run"); s.add_argument("--parent", type=int); s.add_argument("--focus")
+    s = sub.add_parser("attempt"); s.add_argument("run"); s.add_argument("--parent", type=int); s.add_argument("--focus"); s.add_argument("--seed", help="RUN:N to start from another run's attempt")
     s = sub.add_parser("build"); s.add_argument("run"); s.add_argument("n", type=int); s.add_argument("--final", action="store_true")
     s = sub.add_parser("pack"); s.add_argument("run"); s.add_argument("n", type=int); s.add_argument("critic", choices=["script-critic", "video-critic"])
     s = sub.add_parser("eval"); s.add_argument("run"); s.add_argument("n", type=int); s.add_argument("result")
@@ -57,7 +57,8 @@ def main(argv=None):
             b = {k: v for k, v in (("max_attempts", a.max_attempts), ("cpu_seconds", a.cpu_seconds)) if v}
             print(core.start_run(conn, a.exercise, budget=b))
         elif a.cmd == "attempt":
-            n = core.new_attempt(conn, a.run, a.parent, a.focus)
+            seed = (a.seed.rsplit(":", 1)[0], int(a.seed.rsplit(":", 1)[1])) if a.seed else None
+            n = core.new_attempt(conn, a.run, a.parent, a.focus, seed)
             print(f"attempt {n}: {core.attempt_dir(a.run, n)}")
         elif a.cmd == "build":
             t = time.monotonic()
