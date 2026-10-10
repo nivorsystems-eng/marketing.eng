@@ -1,0 +1,19 @@
+id: ex001-peak-end
+version: 1
+level: 9
+target_skills: [hook, clarity, example, visual_match, pacing]
+title: "Baseline: the peak-end rule in one minute"
+brief: >
+  Explain the peak-end rule to a general audience in 55–65 seconds, in the Whiteboard format.
+  People judge an experience mostly by its most intense moment and how it ended, not by its
+  average or its length. Use the real research (Redelmeier & Kahneman colonoscopy study;
+  Kahneman et al. cold-water study) accurately, and finish with a practical takeaway.
+constraints:
+  duration_s: [55, 65]
+  words: [150, 185]
+  beats: [7, 11]
+  format: Whiteboard          # composition id; 1920x1080 @ 30 fps
+  voice_choices: [heart, michael, emma, george]
+deliverables: [brief.md, ideas.md, research.md, outline.md, script.json]
+notes: >
+  Baseline exercise: the first attempt sets the bar every revision is compared against.

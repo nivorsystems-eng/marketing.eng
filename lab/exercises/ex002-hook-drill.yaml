@@ -1,0 +1,14 @@
+id: ex002-hook-drill
+version: 1
+level: 2
+target_skills: [hook]
+title: "Hook drill: three-second tension"
+brief: >
+  Write five different hooks for a given concept, pick the strongest with reasons, and render only
+  the hook plus the next beat (8–14 s) so the opening can be judged in isolation.
+constraints:
+  duration_s: [8, 14]
+  words: [20, 45]
+  beats: [2, 3]
+  format: Whiteboard
+deliverables: [brief.md, ideas.md, script.json]

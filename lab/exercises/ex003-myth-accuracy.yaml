@@ -1,0 +1,15 @@
+id: ex003-myth-accuracy
+version: 1
+level: 7
+target_skills: [accuracy, clarity]
+title: "Accuracy drill: decision fatigue / ego depletion"
+brief: >
+  Popular videos say willpower is a battery that runs out. Explain what the research actually
+  shows, including the large failed replications (e.g., Hagger et al. 2016 multi-lab study), without
+  overclaiming in either direction. 45–60 s.
+constraints:
+  duration_s: [45, 60]
+  words: [125, 170]
+  beats: [6, 10]
+  format: Whiteboard
+deliverables: [brief.md, ideas.md, research.md, outline.md, script.json]

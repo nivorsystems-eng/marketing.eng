@@ -1,0 +1,69 @@
+# Reference library v1. Benchmarks for ~1-minute psychology whiteboard explainers.
+# RULES (spec: Reference-Driven Quality Parity + Final addendum §3):
+#  - Facts (metrics) carry a source and retrieval date; they change over time.
+#  - Craft notes are INTERPRETATIONS from public knowledge of these channels, not frame analysis.
+#    Evidence level is marked. Videos are NOT downloaded or copied (rights/terms).
+#  - Learn principles, never copy scripts, characters, drawing style or distinctive identity.
+#  - Popularity does not prove a technique caused success.
+version: 1
+retrieved: 2026-10-10
+tiers:
+  A: craft references (exceptional explanation, visuals, narration)
+  B: format/topic-matched references (similar audience, topic, or whiteboard look)
+  C: our own published videos + real analytics (empty until the channel publishes)
+
+channels:
+  - name: After Skool
+    url: https://www.youtube.com/@afterskool
+    tier: B   # whiteboard look, narrated ideas; longer (8–12 min) than our 1-min format
+    facts:
+      - {claim: "≈3.8M subscribers, ≈286M total views", source: "https://outlierkit.com/channel/afterskool", observed: 2026-10-10, note: "third-party tracker; figures vary by source"}
+      - {claim: "drawings are hand-drawn on a physical whiteboard; founded 2016 by Mark Wooding", source: "https://news.ucsc.edu/2021/01/mark-wooding-magazine.html", observed: 2026-10-10}
+    craft_notes:   # interpretation; evidence level: general knowledge, not frame-analysed
+      - "The drawing appears in sync with the idea being spoken; the viewer watches meaning form."
+      - "Visual metaphors over literal labels: an idea becomes a picture, not a word on a board."
+      - "Calm, unhurried narration; trust in a single idea per segment."
+    do_not_copy: "Hand-drawn colourful whiteboard illustration style and channel identity."
+    teaches: [visual_match, clarity]
+
+  - name: Psych2Go
+    url: https://www.youtube.com/@Psych2go
+    tier: B   # same topic space (popular psychology), short listicle formats
+    facts:
+      - {claim: "≈13.1M subscribers, ≈2.13B views", source: "https://creatordb.app/creatorstats/psych2go/ ; https://vidiq.com/youtube-stats/channel/@psych2go/", observed: 2026-10-10, note: "CreatorDB snapshot dated 2026-06-17"}
+    craft_notes:
+      - "Relatable second-person framing ('you') and self-recognition hooks drive the topic's appeal."
+      - "Emotional, everyday examples over study details."
+    caution: "Popular-psychology channels are often criticised for oversimplifying; our accuracy bar is higher. Learn the relatability, not the overclaiming."
+    teaches: [hook, retention]
+
+  - name: Sprouts
+    url: https://www.youtube.com/@SproutsSchools
+    tier: A   # researched animated psychology/social-science explainers
+    facts:
+      - {claim: "≈1.94M subscribers (main English channel)", source: "https://creatordb.app/creatorstats/sprouts/", observed: 2026-10-10, note: "CreatorDB snapshot dated 2026-08-12"}
+      - {claim: "3–8 minute videos, 'thoroughly researched', up to three months per video", source: "https://www.patreon.com/sprouts/about", observed: 2026-10-10}
+    craft_notes:
+      - "Names the study or experiment and walks through it as a mini-story: setup, what happened, why it matters."
+      - "Ends with what the viewer can do differently."
+    teaches: [example, accuracy, structure]
+
+  - name: Kurzgesagt – In a Nutshell
+    url: https://www.youtube.com/@kurzgesagt
+    tier: A
+    facts: []   # not retrieved this session; add with a dated source before relying on metrics
+    craft_notes:
+      - "Opens on a vivid, concrete question or image within seconds; no channel intro."
+      - "Every line has a matching animated visual; constant purposeful motion; publishes its sources."
+    do_not_copy: "Flat vector art style, bird mascot, colour palette, narration voice."
+    teaches: [hook, visual_match, accuracy]
+
+  - name: TED-Ed
+    url: https://www.youtube.com/@TEDEd
+    tier: A
+    facts: []
+    craft_notes:
+      - "Frames a lesson around a puzzle or story, delays the answer (open loop), resolves cleanly."
+    teaches: [structure, open_loop]
+
+observations: []   # per-video, timestamped notes go here (ideally from the owner's viewing notes)

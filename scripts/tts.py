@@ -50,6 +50,26 @@ DEFAULT_VOICE = "michael"
 
 SENTENCE_GAP = 0.14  # seconds of silence between sentences inside a beat
 BEAT_GAP = 0.32  # between beats (a breath — gives visuals room to land)
+
+# Loudness: voices come out at very different levels (one measured −25 LUFS, another peaked over 0 dBFS).
+# Normalise every narration to a fixed target so videos sound consistent and sit near YouTube's −14 LUFS
+# once SFX are mixed in, with a soft limiter so peaks never clip.
+NARRATION_LUFS = -16.0
+PEAK_CEILING = 10 ** (-1.0 / 20)  # −1 dBFS
+
+
+def normalize_loudness(audio: np.ndarray, sr: int) -> np.ndarray:
+    import pyloudnorm as pyln
+
+    loud = pyln.Meter(sr).integrated_loudness(audio.astype(np.float64))
+    if np.isfinite(loud):
+        audio = audio * 10 ** ((NARRATION_LUFS - loud) / 20)
+    # Soft knee above 70 % of the ceiling: transparent for normal speech, rounds off rare spikes.
+    knee = 0.7 * PEAK_CEILING
+    mag = np.abs(audio)
+    over = mag > knee
+    mag[over] = knee + (PEAK_CEILING - knee) * np.tanh((mag[over] - knee) / (PEAK_CEILING - knee))
+    return (np.sign(audio) * mag).astype(np.float32)
 SILENCE_THRESHOLD = 0.02
 FPS = 30  # must match the Remotion composition
 
@@ -157,8 +177,8 @@ def synth_beats(script: dict, vname: str):
     return gen, sr
 
 
-def main(slug: str) -> None:
-    src = ROOT / "content" / slug / "script.json"
+def main(slug: str, script_path: Path | None = None, out_dir: Path | None = None) -> None:
+    src = script_path or (ROOT / "content" / slug / "script.json")
     script = json.loads(src.read_text())
     vname = script.get("voice", DEFAULT_VOICE)
     if vname not in VOICES:
@@ -178,8 +198,8 @@ def main(slug: str) -> None:
         chunks.append(np.zeros(int(sr * BEAT_GAP), dtype=np.float32))
         cursor += BEAT_GAP
 
-    audio = np.concatenate(chunks)
-    out_dir = ROOT / "public" / "content" / slug
+    audio = normalize_loudness(np.concatenate(chunks), sr)
+    out_dir = out_dir or (ROOT / "public" / "content" / slug)
     out_dir.mkdir(parents=True, exist_ok=True)
     with wave.open(str(out_dir / "voice.wav"), "wb") as w:
         w.setnchannels(1)
@@ -217,5 +237,11 @@ if __name__ == "__main__":
     elif sys.argv[1] == "--voices":
         for k, v in VOICES.items():
             print(f"  {k:8s} {v['desc']}{'  (default)' if k == DEFAULT_VOICE else ''}")
+    elif "--script" in sys.argv or "--out" in sys.argv:
+        # Creator Lab: explicit paths so the sandboxed lab never writes into public/content/.
+        #   tts.py <slug> --script <path/to/script.json> --out <dir>
+        args = sys.argv[1:]
+        opt = lambda name: Path(args[args.index(name) + 1]) if name in args else None
+        main(args[0], script_path=opt("--script"), out_dir=opt("--out"))
     else:
         main(sys.argv[1])

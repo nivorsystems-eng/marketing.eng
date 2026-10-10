@@ -1,0 +1,13 @@
+# Skill ladder for psychology explainers (adapted from the spec's 10-level curriculum).
+version: 1
+levels:
+  1: {skill: one_idea,        goal: "One concept, stated plainly, in under 40 s. Nothing extra."}
+  2: {skill: hook,            goal: "First 3 s create a specific, relatable tension (not 'Have you ever…' filler)."}
+  3: {skill: example,         goal: "A concrete, vivid example or study that makes the idea click."}
+  4: {skill: visual_match,    goal: "Every visual depicts the exact claim being spoken; nothing decorative."}
+  5: {skill: pacing,          goal: "150–180 wpm, beats of 4–8 s, a pause where the insight lands."}
+  6: {skill: open_loop,       goal: "Open a question early, pay it off late; end on the strongest beat."}
+  7: {skill: accuracy,        goal: "Myth-busting with evidence; represent replication status honestly."}
+  8: {skill: argument,        goal: "Multi-step reasoning across 6–9 beats without losing the viewer."}
+  9: {skill: polish,          goal: "Complete 60 s explainer meeting every category at >= 4."}
+  10: {skill: repeatability,  goal: "Three consecutive originals graduate on first or second attempt."}

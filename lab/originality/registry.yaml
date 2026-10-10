@@ -1,0 +1,7 @@
+# Topics/premises already produced for the channel. Critics flag repeats; new videos should differ.
+version: 1
+produced:
+  - {slug: spotlight-effect, topic: "spotlight effect (people notice us less than we think)", status: test}
+  - {slug: arrival-fallacy, topic: "arrival fallacy (reaching a goal doesn't bring lasting happiness)", source: "r/YouShouldKnow"}
+lab_exercises:
+  - {exercise: ex001-peak-end, topic: "peak-end rule"}

@@ -3,10 +3,8 @@ out
 voices/*.onnx
 .venv
 
-# Creator Lab: rendered media and per-run scratch stay out of git (metadata is in lab/lab.db backups)
-lab/runs/**/*.mp4
-lab/runs/**/*.wav
-lab/runs/**/public/
+# Creator Lab: run outputs live on disk, tracked by checksum in lab/lab.db (not in git)
+lab/runs/
 lab/lab.db
 lab/.cache/
 __pycache__/
