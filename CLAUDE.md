@@ -33,8 +33,11 @@ independent critic sub-agents review them; you (the engineer) build. Never publi
 - Check work with stills first: `npx remotion still ... --frame=N --scale=0.3` and read the PNGs.
 - Small machines: /tmp may be RAM — always set TMPDIR to disk; concurrency 1.
 
+## Cloud / fresh machine
+Run `scripts/cloud-setup.sh` once (it is also the cloud environment's setup script): installs ffmpeg + Chrome libs,
+npm deps, `.venv`, rejoins the local Kokoro voice from `voices/kokoro-parts/` (split to fit GitHub's 100 MB limit)
+into `voices/kokoro/`, and downloads Rhubarb Lip Sync into `tools/`.
+
 ## Not in git (download/regenerate)
-- `voices/kokoro/` (local TTS): kokoro-onnx model files (`kokoro-v1.0.timed.int8.onnx`, `voices-v1.0.bin`).
-- `tools/` Rhubarb Lip Sync 1.13.0 (github.com/DanielSWolf/rhubarb-lip-sync/releases).
 - Secrets: `.env` (POLLINATIONS_KEY for scripts/genimg.py). ElevenLabs via `elevenlabs auth login` (voice "kurk" = Ryan Kurk).
 - Raw image-model outputs (`assets/*/*-raw.*`), renders (`out/`), lab runs (`lab/runs/`).
