@@ -113,7 +113,8 @@ const frameFor = (expr: string, kind: string, host: HostId = 'tinker') => {
 
 // Head layer (Vance): the head is cut from each pose image along a box above the chin and moved on its own (nods, tilts,
 // drift) around a neck pivot, while the body layer has the same box cut out. Canvas px; face = pose's face centre.
-const HEAD_LAYER: Partial<Record<HostId, {halfW: number; chin: number}>> = {vance: {halfW: 118, chin: 74}};
+// owner (2026-10-12): the separate head layer showed a visible cut at the neck — off for every host
+const HEAD_LAYER: Partial<Record<HostId, {halfW: number; chin: number}>> = {};
 const svgMask = (x0: number, y0: number, x1: number, y1: number, hole: boolean) => {
   const d = hole ? `M0,0H768V1024H0Z M${x0},${y0}H${x1}V${y1}H${x0}Z` : `M${x0},${y0}H${x1}V${y1}H${x0}Z`;
   const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 768 1024' preserveAspectRatio='none'><path fill='white' fill-rule='evenodd' d='${d}'/></svg>`;
@@ -141,6 +142,12 @@ export const Presenter: React.FC<{win: PresenterWindow; frame: number; fps: numb
   const midName = next ? `${next.expr}_mid` : '';
   const useMid = toNext > 0 && toNext <= 3 && !!HOSTS[host].poses[midName];
   if (useMid) cur = midName;
+  // HARVESTED SWEEP (frames pulled from an animated clip, aligned to the bank canvas): when a gesture with a sweep is next,
+  // play the sweep's frames over the last 10 frames before the swap, so the arm travels the whole path.
+  const SWEEPS: Partial<Record<HostId, Record<string, number>>> = {vance: {point: 15}};
+  const sweepN = next ? SWEEPS[host]?.[next.expr] : undefined;
+  const sweepT = sweepN && toNext > 0 && toNext <= 10 ? 10 - toNext : -1;
+  const sweepSrc = sweepN && sweepT >= 0 ? `assets/${host}/sweep-${next!.expr}/al${String(Math.min(sweepN, 1 + Math.round((sweepT / 9) * (sweepN - 1)))).padStart(2, '0')}.png` : null;
   // mirrored poses: '<name>left' uses '<name>right' flipped (e.g. turnleft); walking overrides the pose
   let flip = false;
   if (cur.endsWith('left') && !HOSTS[host].poses[cur] && HOSTS[host].poses[cur.replace(/left$/, 'right')]) {
@@ -231,7 +238,9 @@ export const Presenter: React.FC<{win: PresenterWindow; frame: number; fps: numb
     <div style={{position: 'absolute', left: cx - w / 2 + m0.dx + (walk ? 0 : hipX * k), top: feetY - FEET * k + dy - (walk?.bob ?? 0) * k, width: w, height: CANVAS.h * k, opacity: op,
       transform: `rotate(${bodyRot + m0.rot}deg) scale(${(flip ? -1 : 1) * breathe * pop * m0.sx}, ${(breathe / pop) * m0.sy * chest})`, transformOrigin: `50% ${(FEET / CANVAS.h) * 100}%`}}>
       {smear > 0 && prev && layer(prev, 0.5 * smear, {filter: `blur(${3 * smear}px)`})}
-      {layer(cur, 1, smear > 0 ? {filter: `blur(${1.6 * smear}px)`} : {})}
+      {sweepSrc
+        ? <Img src={staticFile(sweepSrc)} style={{position: 'absolute', inset: 0, width: w, height: CANVAS.h * k}} />
+        : layer(cur, 1, smear > 0 ? {filter: `blur(${1.6 * smear}px)`} : {})}
     </div>
   );
 };

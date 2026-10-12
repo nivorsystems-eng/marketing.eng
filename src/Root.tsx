@@ -10,9 +10,23 @@ import {MotionTest} from './skits/MotionTest';
 import {calculateExplainerMetadata, FPS, type ExplainerProps} from './explainer/Explainer';
 import {Whiteboard, WhiteboardVertical} from './explainer/Whiteboard';
 import {MoneyShort} from './explainer/MoneyShort';
+import {LaunchFilm} from './launch/LaunchFilm';
+import {ELEMENTS} from './nivora/Elements';
+import {NivoraTenK} from './nivora/TenK';
 
 export const Root: React.FC = () => (
   <>
+    {/* Nivora entertainment #1: What $10K a month actually looks like */}
+    <Composition id="NivoraTenK" component={NivoraTenK} durationInFrames={FPS * 60} fps={FPS} width={1080} height={1920}
+      defaultProps={{slug: 'nivora-10k'} as ExplainerProps} calculateMetadata={calculateExplainerMetadata} />
+    {/* Nivora template-pack elements (1080x1920, chroma green or transparent) */}
+    {Object.entries(ELEMENTS).map(([id, e]) => (
+      <Composition key={id} id={`NV-${id}`} component={e.component} durationInFrames={e.frames} fps={30} width={1080} height={1920}
+        defaultProps={{variant: e.variants[0], bg: 'green' as const}} />
+    ))}
+    {/* SaaS launch-film Short (kit/BLUEPRINT-MAX.md, 2026-10-12) */}
+    <Composition id="LaunchFilm" component={LaunchFilm} durationInFrames={FPS * 60} fps={FPS} width={1080} height={1920}
+      defaultProps={{slug: 'launch-ai'} as ExplainerProps} calculateMetadata={calculateExplainerMetadata} />
     {/* Stick man, Hormozi-style money Shorts (owner, 2026-10-11): the Tinkerer on screen the whole video */}
     <Composition
       id="MoneyShort"

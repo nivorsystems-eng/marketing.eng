@@ -1,5 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {MotionHost, type MotionClip} from './MotionHost';
 import {findPhrase, norm, type CueWord} from './cues';
 import {HEADER_FONT} from './fonts';
 import {artSize} from './Art';
@@ -526,6 +527,9 @@ export const MoneyShort: React.FC<ExplainerProps> = ({timeline}) => {
     if (frame < at) break;
     if (b.stand !== undefined) cx = b.stand;
   }
+  // AI motion clips (timeline.motion): keyed frame sequences of the host that replace the pose-swap presenter while they cover the frame
+  const motionClips = ((timeline as unknown as {motion?: MotionClip[]}).motion) ?? [];
+  const motionClip = motionClips.find((c) => frame >= c.from && frame < c.from + c.frames) ?? null;
   const curBg = pops.filter((p) => p.kind === 'bg' && frame >= p.from && frame < p.until).sort((a, b) => b.from - a.from)[0];
   const heroOn = !!curBg?.hero && frame - curBg.from >= 4;
   // WALK: act {move: 'walk', to: x, cue} → he travels to x with the walk cycle (mirrored when heading left), then stays
@@ -570,7 +574,8 @@ export const MoneyShort: React.FC<ExplainerProps> = ({timeline}) => {
           <div style={{position: 'absolute', left: cx - shot.height * 0.16, top: shot.feetY - shot.height * 0.018, width: shot.height * 0.32,
             height: shot.height * 0.036, borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0) 70%)'}} />
         )}
-        {!heroOn && <Presenter win={win} frame={frame} fps={fps} mouth={timeline.mouth} place={{height: shot.height, feetY: shot.feetY, cx}} motion={motion} host={host} visemes={(timeline as unknown as {visemes?: string | null}).visemes ?? null} walk={walk} />}
+        {!heroOn && motionClip && <MotionHost clip={motionClip} frame={frame} place={{height: shot.height, feetY: shot.feetY, cx}} motion={motion} />}
+        {!heroOn && !motionClip && <Presenter win={win} frame={frame} fps={fps} mouth={timeline.mouth} place={{height: shot.height, feetY: shot.feetY, cx}} motion={motion} host={host} visemes={(timeline as unknown as {visemes?: string | null}).visemes ?? null} walk={walk} />}
       </AbsoluteFill>
       <AbsoluteFill style={{transform: `translate(${sx}px,${sy}px)`}}>
         {/* a cut to a close shot clears earlier image pops (they would sit on his face) */}

@@ -1,0 +1,20 @@
+NIVORA — MONEY MOTION v1
+37 motion elements for vertical videos (1080x1920, 30fps)
+
+FOLDERS
+  green/   green-screen MP4s. Works in every editor (CapCut, Canva, InShot, VN, Premiere...).
+  alpha/   transparent MOV files (if included) for Premiere, Final Cut, DaVinci, After Effects.
+
+CAPCUT (phone or desktop), 30 seconds:
+  1. Open your video. Tap Overlay > Add overlay > pick an element from the green/ folder.
+  2. Tap the overlay > Remove BG > Chroma key > pick the green > set Intensity to about 40.
+  3. Line the element up with the word you say. Done.
+
+CANVA:
+  Canva Pro: upload the green MP4, select it, Edit video > BG Remover (removes the green).
+  Free Canva has no green-screen tool: edit in free CapCut instead, then finish in Canva.
+
+TIPS
+  - Land every element ON the word it matches (the number lands on "million", the stamp on "sold").
+  - One element at a time. Let it breathe 1-2 seconds.
+  - Transitions (flash, portal) go exactly on your cut.

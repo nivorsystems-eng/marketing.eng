@@ -49,6 +49,14 @@ VOICES = {
     # ElevenLabs (network, paid): runs through the official `elevenlabs` CLI and the owner's CLI login.
     "josh": {"engine": "eleven", "id": "TxGEqnHWrfWFTfGW9XjX", "desc": "[elevenlabs] Josh, young US male, deep & casual"},
     # owner: "it feels dead" → lower stability + higher style = more varied, expressive delivery for the Tinkerer
+    # Nivor launch-film narrator (owner picked by brief: confident, polished, trustworthy — playbook: stability ~0.5, style low)
+    "eric": {"engine": "eleven", "id": "cjVigY5qzO86Huf0OWal", "desc": "[elevenlabs] Eric, smooth trustworthy US male (SaaS ads)",
+             "settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.25}},
+    # Nivora (Gen-Z entertainment): premade voice, allowed on the free API tier
+    "liam": {"engine": "eleven", "id": "TX3LPaxmHKxFdv7VOQHJ", "desc": "[elevenlabs] Liam, young articulate US male (Nivora)",
+             "settings": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.45}},
+    "brian": {"engine": "eleven", "id": "nPczCjzI2devNBz1zQrb", "desc": "[elevenlabs] Brian, deep resonant US male narrator",
+              "settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.2}},
     "kurk": {"engine": "eleven", "id": "rU18Fk3uSDhmg5Xh41o4", "desc": "[elevenlabs] Ryan Kurk, pleasant & smooth young US male (Tinkerer host)",
              "settings": {"stability": 0.28, "similarity_boost": 0.8, "style": 0.62}},
 }
@@ -172,11 +180,33 @@ def eleven_words(text: str, al: dict, offset: float) -> list[dict]:
     return [{"w": w, "start": round(offset + o["start"], 3), "end": round(offset + o["end"], 3)} for w, o in zip(text.split(), out)]
 
 
+def eleven_key() -> str | None:
+    env = ROOT / ".env"
+    for line in env.read_text().splitlines() if env.exists() else []:
+        if line.startswith("ELEVENLABS_API_KEY="):
+            return line.split("=", 1)[1].strip() or None
+    return None
+
+
+def eleven_api(voice_id: str, body: dict, key: str) -> dict:
+    """ElevenLabs REST (API key in .env): text-to-speech with character timestamps, raw 24 kHz PCM."""
+    import urllib.request, urllib.error
+    req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps?output_format=pcm_24000",
+                                 data=json.dumps(body).encode(), method="POST",
+                                 headers={"xi-api-key": key, "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        sys.exit(f"elevenlabs API {e.code}: {e.read()[:400].decode(errors='replace')}")
+
+
 def eleven_gen(v: dict, speed: float):
     import base64, hashlib, shutil, subprocess
+    api_key = eleven_key()
     cli = shutil.which("elevenlabs")
-    if not cli:
-        sys.exit("ElevenLabs CLI not found: npm install -g @elevenlabs/cli")
+    if not api_key and not cli:
+        sys.exit("ElevenLabs: add ELEVENLABS_API_KEY to .env, or install the CLI: npm install -g @elevenlabs/cli")
     ELEVEN_CACHE.mkdir(parents=True, exist_ok=True)
 
     def gen(text: str, cursor: float):
@@ -187,6 +217,11 @@ def eleven_gen(v: dict, speed: float):
         f = ELEVEN_CACHE / f"{key}.json"
         if f.exists():
             data = json.loads(f.read_text())
+        elif api_key:
+            data = eleven_api(v["id"], body, api_key)
+            if "audio_base64" not in data:
+                sys.exit(f"elevenlabs returned no audio: {str(data)[:400]}")
+            f.write_text(json.dumps(data))
         else:
             r = subprocess.run([cli, "text-to-speech", "convert_with_timestamps", "--voice-id", v["id"], "--output-format", "pcm_24000",
                                 "--format", "json", "--no-extract", "--json", "-"],
