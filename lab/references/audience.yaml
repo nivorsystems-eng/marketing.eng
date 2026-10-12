@@ -1,0 +1,45 @@
+# Audience insights: what Gen-Z (and general) viewers say they like. Retrieved 2026-10-10.
+# Evidence levels: strong (peer-reviewed / large rigorous survey) · moderate (named survey, clear method) ·
+# weak (marketing blog, unsourced numbers, small sample) · reasoning (an author's argument, untested).
+# Use as hypotheses to test in training, never as proven rules.
+version: 1
+findings:
+  - claim: "Emotional authenticity and narrative coherence matter more to Gen-Z than novelty in AI-made short video; undisclosed AI authorship caused discomfort."
+    evidence: strong
+    source: "ScienceDirect, Int. J. Human-Computer Studies (2025), 'How do young users perceive and respond to AI-generated short-form videos?' https://www.sciencedirect.com/science/article/abs/pii/S1071581925002174"
+    apply: "Tell one coherent story; let it carry emotion. Disclose AI narration in the description/channel."
+  - claim: "Personal testimony and storytelling landed harder with Gen-Z than formal educational videos (mental-health content)."
+    evidence: weak
+    source: "RSIS Int. J. (short-form content & help-seeking among Gen Z) https://rsisinternational.org/journals/ijrsi/articles/role-of-short-form-social-media-content-in-shaping-mental-health-awareness-and-help-seeking-behavior-among-gen-zs/"
+    apply: "Frame through a relatable person/'you' moment, not a lecture."
+  - claim: "Relatability was the strongest predictor (of purchase intent) among Gen-Z; authentic, less-polished storytelling outperforms overt polish."
+    evidence: weak
+    source: "ResearchGate 392280240; IJMSSSR https://www.ijmsssr.org/paper/68d2ff73b4e42.pdf"
+    apply: "Everyday situations the viewer recognises themselves in."
+  - claim: "67% of US 18–27s enjoy comedy/memes; 44% watch educational/how-to; 63% use YouTube daily (n=1,000, Feb 2026)."
+    evidence: moderate
+    source: "Attest, Gen Z media consumption 2026 https://www.askattest.com/blog/research/gen-z-media-consumption"
+    apply: "Educational is popular but trails entertainment: add light humour / a wry beat."
+  - claim: "Strong hooks, text overlays and relatable humour in the opening seconds raise engagement; intro cards/logo/'hey guys' openers cause the early drop."
+    evidence: weak
+    source: "ResearchGate 397478973 (20 Reels, small survey); Aibrify retention playbook https://aibrify.com/en/blog/youtube-shorts-retention-curve-playbook"
+    apply: "Something happens in second 1; on-screen words reinforce the hook."
+  - claim: "Gen-Z engages more with on-screen text (66%) than narration-only (22%); 42% speed up explainers."
+    evidence: weak
+    source: "Zebracat compilation (no methodology) https://www.zebracat.ai/post/gen-z-marketing-statistics"
+    apply: "Keep captions + board text; keep pace brisk."
+  - claim: "Short-form preferred (≈61% prefer <60 s, secondhand from Morning Consult 2023); many high-performing Shorts cluster at 25–35 s."
+    evidence: weak
+    source: "ContentGrip https://www.contentgrip.com/gen-z-wants-vs-millennials-content-formats/ ; Toptal https://www.toptal.com/creator/post/youtube-shorts-length"
+    apply: "Test a 30–45 s cut of every 60 s explainer."
+  - claim: "Animated explainers hold viewers through visual novelty every ~10–15 s and a payoff per section; structure hook → escalation → cliffhanger → payoff; psychology works because the viewer is the subject."
+    evidence: weak
+    source: "Autonolab / faceless.my / chillframe (vendor blogs) https://blog.autonolab.com/niches/2026-01-23-faceless-youtube-psychology/"
+    apply: "Make the viewer the protagonist; each beat pays something off."
+  - claim: "Kurzgesagt: rounded shapes, vibrant colour, music and story; publicly acknowledges simplification."
+    evidence: moderate
+    source: "https://en.wikipedia.org/wiki/Kurzgesagt ; https://artsatmichigan.umich.edu/ink/tag/youtube"
+    apply: "Story first; be open about simplifying."
+
+open_questions:
+  - "No public study measures what keeps Gen-Z watching EDUCATIONAL shorts specifically; our own channel analytics (Tier C) will be the real evidence."

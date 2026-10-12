@@ -1,4 +1,5 @@
 import React from 'react';
+import {useBoardStyle} from './style';
 
 /**
  * The marker pen that follows whatever is being written. Visuals report the current tip position into a
@@ -41,8 +42,9 @@ export const PenCursor: React.FC<{pen: PenRef; frame: number}> = ({pen, frame}) 
   if (!pen.pt) return null;
   const {x, y, color} = pen.pt;
   // tiny hand jitter so it feels held, not mechanical
-  const jx = Math.sin(frame * 1.7) * 1.5;
-  const jy = Math.cos(frame * 2.3) * 1.5;
+  const smooth = useBoardStyle() === 'smooth'; // smooth: a steady hand
+  const jx = smooth ? 0 : Math.sin(frame * 1.7) * 1.5;
+  const jy = smooth ? 0 : Math.cos(frame * 2.3) * 1.5;
   return (
     <g transform={`translate(${x + jx},${y + jy}) rotate(-38)`}>
       {/* soft shadow */}

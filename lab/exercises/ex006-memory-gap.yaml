@@ -1,0 +1,19 @@
+id: ex006-memory-gap
+version: 1
+level: 11
+target_skills: [hook, retention, visual_explanation, presenter]
+title: "The Memory Gap: Tinkerer hook → whiteboard machine → Tinkerer outro"
+brief: >
+  Owner blueprint ("Video Script & Production Blueprint: The Memory Gap", 2026-10-10), with the script AS WRITTEN (owner decision).
+  New format, Phase 1: the Tinkerer presenter (code-composited expression bank) is the scroll-stopper hook and the outro;
+  generated whiteboard art carries the middle. Voice: ElevenLabs Ryan Kurk. Lofi bed plus marker-scratch SFX.
+constraints:
+  duration_s: [35, 62]
+  words: [70, 110]
+  beats: [4, 8]
+  format: WhiteboardVertical
+  voice_choices: [kurk]
+deliverables: [brief.md, research.md, outline.md, script.json]
+notes: >
+  Critics: judge the presenter's hook (does he stop the scroll?), the hand-offs between presenter and board, and the board scenes
+  against the style guide. The script is owner-fixed: flag accuracy issues, but the engineer will not rewrite the narration.

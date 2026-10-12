@@ -1,0 +1,13 @@
+{
+ "name": "lx-partner",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "768x1024",
+ "seed": 3,
+ "subject": "Edit this image. Replace the man with a young woman drawn in the EXACT same art style: the same smooth charcoal outlines, the same white round face with simple dot eyes and a small smile, the same thin black stick-figure arms and legs. She has long dark wavy hair and wears a stylish red dress with small gold earrings, a confident friendly smile, standing relaxed. Same plain cream background, same size, same position, same line weight.",
+ "prompt": "Edit this image. Replace the man with a young woman drawn in the EXACT same art style: the same smooth charcoal outlines, the same white round face with simple dot eyes and a small smile, the same thin black stick-figure arms and legs. She has long dark wavy hair and wears a stylish red dress with small gold earrings, a confident friendly smile, standing relaxed. Same plain cream background, same size, same position, same line weight.",
+ "refs": [
+  "assets/gen/tinker-idle.png"
+ ],
+ "seconds": 10.4,
+ "created": "2026-10-11 15:50:33"
+}

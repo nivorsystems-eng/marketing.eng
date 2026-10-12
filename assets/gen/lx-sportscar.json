@@ -1,0 +1,11 @@
+{
+ "name": "lx-sportscar",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "1536x1536",
+ "seed": null,
+ "subject": "a sleek shiny red sports car, side view, low and fast looking",
+ "prompt": "Bold cartoon illustration for a vertical phone video: very thick, uniform, smooth black outlines (#1f1f1f) on every shape, flat bright saturated colour fills with one simple shadow tone, chunky simple shapes, minimal interior detail, high contrast, crisp clean edges (no sketchy or doubled lines, no texture, no gradients). a sleek shiny red sports car, side view, low and fast looking Single subject only, centred, fully visible with a margin around it, on a perfectly plain flat solid cream background (#f6f1e3); no scenery, no ground shadow beyond a faint contact shadow, no frame, no border, no paper texture, no UI. Absolutely no text, letters, numbers, labels or symbols that look like writing anywhere.",
+ "refs": [],
+ "seconds": 18.1,
+ "created": "2026-10-11 15:45:53"
+}

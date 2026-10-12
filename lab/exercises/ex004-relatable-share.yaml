@@ -1,0 +1,22 @@
+id: ex004-relatable-share
+version: 1
+level: 9
+target_skills: [hook, relatability, comedy, accuracy, shareability]
+title: "Relatable → psychology → share: 'Is he a man-child?'"
+brief: >
+  Owner's format (2026-10-10). Open on a relatable situation Gen-Z talks about with friends
+  ("Does your best friend's boyfriend act like a man-child?"), make it funny, then deliver the real
+  psychology/biology, then a comedic callback, and end on a line people want to SEND to someone
+  ("send this to him"). Structure: comedy → smart → comedy → share. Whiteboard format, no stick figures.
+  Accuracy still gates: "Peter Pan syndrome" is a pop-psychology label (Kiley 1983), NOT a diagnosis,
+  and the script must say so; the laugh comes from framing, never from a false claim.
+  Twist available: neoteny (adult humans retain juvenile-ape traits) makes "he's technically a baby ape" true.
+constraints:
+  duration_s: [55, 65]
+  words: [140, 185]
+  beats: [7, 11]
+  format: Whiteboard
+  voice_choices: [heart, michael, emma, george]
+deliverables: [brief.md, ideas.md, research.md, outline.md, script.json]
+notes: >
+  Critics should also judge: would a viewer send this to a friend? Is the callback funny without being mean?

@@ -1,0 +1,11 @@
+{
+ "name": "lx-bg-rooftop",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "1024x1792",
+ "seed": null,
+ "subject": "Bold cartoon illustration for a vertical phone video background: thick uniform smooth black outlines, flat bright saturated colours with one simple shadow tone, chunky simple shapes, minimal detail, crisp clean edges, luxurious and aspirational mood, no people, no characters, no text, no letters, no numbers. The floor is a simple flat area across the bottom third so a character can stand in front. Scene: a rooftop restaurant at sunset: warm string lights, a city skyline, an elegant table set for two with candles.",
+ "prompt": "Bold cartoon illustration for a vertical phone video background: thick uniform smooth black outlines, flat bright saturated colours with one simple shadow tone, chunky simple shapes, minimal detail, crisp clean edges, luxurious and aspirational mood, no people, no characters, no text, no letters, no numbers. The floor is a simple flat area across the bottom third so a character can stand in front. Scene: a rooftop restaurant at sunset: warm string lights, a city skyline, an elegant table set for two with candles.",
+ "refs": [],
+ "seconds": 22.7,
+ "created": "2026-10-11 15:44:43"
+}

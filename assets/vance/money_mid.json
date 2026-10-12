@@ -1,0 +1,13 @@
+{
+ "name": "money_mid",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "768x1024",
+ "seed": 3,
+ "subject": "Edit this image. Keep the EXACT same man and comic-book art style: same face, black slicked-back hair, thick black mustache, same black suit and burgundy turtleneck, silver watch, burgundy loafers, same bold outlines and cel shading, same plain cream background, same size and same position in the frame. Only change: his right hand at chest height holding a small fan of green dollar bills, mid-motion as he lifts it.",
+ "prompt": "Edit this image. Keep the EXACT same man and comic-book art style: same face, black slicked-back hair, thick black mustache, same black suit and burgundy turtleneck, silver watch, burgundy loafers, same bold outlines and cel shading, same plain cream background, same size and same position in the frame. Only change: his right hand at chest height holding a small fan of green dollar bills, mid-motion as he lifts it.",
+ "refs": [
+  "assets/gen/vance-idle.png"
+ ],
+ "seconds": 8.3,
+ "created": "2026-10-12 00:21:24"
+}

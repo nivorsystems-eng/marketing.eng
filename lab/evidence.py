@@ -31,29 +31,41 @@ def extract_frames(video: Path, timeline: dict, out_dir: Path, workdir: Path) ->
     for i, (t, label) in enumerate(frame_times(timeline)):
         png = out_dir / f"f{i:02d}_{t:06.2f}s.png"
         r = sandbox.run([FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{t}", "-i", str(video),
-                         "-frames:v", "1", "-vf", "scale=960:-2", str(png)], workdir, 120)
+                         "-frames:v", "1", "-vf", "scale='if(gt(iw,ih),960,540)':-2", str(png)], workdir, 120)
         if r.returncode == 0 and png.exists():
             frames.append({"t": t, "label": label, "file": png.name})
     (out_dir / "frames.json").write_text(json.dumps(frames, indent=1))
     return frames
 
 
-def contact_sheet(frames_dir: Path, frames: list[dict], out: Path, workdir: Path, cols: int = 4) -> Path | None:
+def png_size(p: Path) -> tuple[int, int]:
+    """(width, height) from a PNG header: no image library needed."""
+    b = p.read_bytes()[16:24]
+    return int.from_bytes(b[:4], "big"), int.from_bytes(b[4:], "big")
+
+
+def contact_sheet(frames_dir: Path, frames: list[dict], out: Path, workdir: Path, cols: int | None = None) -> Path | None:
     """Tiles frames with a burned-in timestamp label so critiques can cite exact moments."""
     if not frames:
         return None
+    # tile size follows the video's shape: 16:9 → 4 columns of 480×270; 9:16 Shorts → 6 columns of 270×480
+    w, h = png_size(frames_dir / frames[0]["file"])
+    portrait = h > w
+    tw = 270 if portrait else 480
+    th = round(tw * h / w / 2) * 2
+    cols = cols or (6 if portrait else 4)
     rows = (len(frames) + cols - 1) // cols
     inputs: list[str] = []
     for f in frames:
         inputs += ["-i", str(frames_dir / f["file"])]
     label = lambda i, f: (
-        f"[{i}:v]scale=480:-2,drawtext=fontfile={FONT}:text='{f['t']:.1f}s {f['label']}':"
-        f"x=8:y=8:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6:boxborderw=5[v{i}]"
+        f"[{i}:v]scale={tw}:{th},drawtext=fontfile={FONT}:text='{f['t']:.1f}s {f['label']}':"
+        f"x=8:y=8:fontsize={14 if portrait else 18}:fontcolor=white:box=1:boxcolor=black@0.6:boxborderw=5[v{i}]"
     )
     pads = ";".join(label(i, f) for i, f in enumerate(frames))
     # Pad the grid with black tiles so tile= gets a full rectangle.
     blanks = rows * cols - len(frames)
-    blank_chain = "".join(f";color=c=black:s=480x270:d=1[b{j}]" for j in range(blanks))
+    blank_chain = "".join(f";color=c=black:s={tw}x{th}:d=1[b{j}]" for j in range(blanks))
     chain = "".join(f"[v{i}]" for i in range(len(frames))) + "".join(f"[b{j}]" for j in range(blanks))
     fc = f"{pads}{blank_chain};{chain}concat=n={rows * cols}:v=1:a=0,tile={cols}x{rows}:padding=4:color=white"
     r = sandbox.run([FFMPEG, "-hide_banner", "-loglevel", "error", "-y", *inputs, "-filter_complex", fc,
@@ -136,3 +148,25 @@ def transcribe(wav: Path, out_json: Path, workdir: Path) -> dict | None:
     if r.returncode != 0 or not out_json.exists():
         return {"error": r.stderr[-400:]}
     return json.loads(out_json.read_text())
+
+
+def motion_strips(video: Path, timeline: dict, out_dir: Path, workdir: Path, fps: float = 30.0) -> list[dict]:
+    """Animation is motion: stills at beat mid/end can't show draw-on, pop-ups, bursts or wipes.
+    For each new visual, tile 6 frames across its first 1.6 s into one timestamped strip, so a critic
+    can judge HOW things appear, not just what is on the board afterwards."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    strips = []
+    starts = [b["start"] for b in timeline["beats"] if (b.get("visual") or {}).get("type") not in (None, "keep")]
+    offsets = [0.0, 0.2, 0.45, 0.75, 1.1, 1.6]
+    for i, t0 in enumerate(starts):
+        png = out_dir / f"motion_{i:02d}_{t0:06.2f}s.png"
+        times = [round(t0 + o, 2) for o in offsets if t0 + o < timeline["duration"] - 0.05]
+        sel = "+".join(f"eq(n\\,{int(t * fps)})" for t in times)
+        vf = (f"select='{sel}',scale=320:-2,drawtext=fontfile={FONT}:text='%{{pts\\:hms}}':x=6:y=6:"
+              f"fontsize=14:fontcolor=white:box=1:boxcolor=black@0.6,tile={len(times)}x1:padding=3:color=white")
+        r = sandbox.run([FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-i", str(video), "-vf", vf,
+                         "-vsync", "vfr", "-frames:v", "1", str(png)], workdir, 180)
+        if r.returncode == 0 and png.exists():
+            strips.append({"start": t0, "times": times, "file": png.name})
+    (out_dir / "motion.json").write_text(json.dumps(strips, indent=1))
+    return strips

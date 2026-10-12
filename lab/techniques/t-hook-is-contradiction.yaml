@@ -1,0 +1,7 @@
+id: hook-is-contradiction
+skill: hook
+context: "Relatable relationship explainers."
+problem: "ex004 a3: hook 3. The opener was a label question; the best contradiction was buried in beat 4 (script critic)."
+change: "The first sentence IS the behavioural contradiction ('remembers 2009 stats, not what you said 5 minutes ago'). The second sentence names what the video delivers, in order."
+evidence: []   # ex004 a3 script-critic; first use ex005 a1
+limitations: "Untested until ex005 is scored."

@@ -1,0 +1,13 @@
+{
+ "name": "vp-stopwatch",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "1024x1024",
+ "seed": 7,
+ "subject": "Use this reference ONLY for its art style (bold clean comic outlines, cel shading, rich colours, slight glow). Draw ONE single object, centred, fully visible with a margin, on a perfectly plain flat solid cream background (#f6f1e3), no scene, no people, no text, no letters, no numbers, no logos. Object: a shiny chrome stopwatch with a red button, motion lines around it.",
+ "prompt": "Use this reference ONLY for its art style (bold clean comic outlines, cel shading, rich colours, slight glow). Draw ONE single object, centred, fully visible with a margin, on a perfectly plain flat solid cream background (#f6f1e3), no scene, no people, no text, no letters, no numbers, no logos. Object: a shiny chrome stopwatch with a red button, motion lines around it.",
+ "refs": [
+  "assets/vance/ref-p0-0.png"
+ ],
+ "seconds": 12.1,
+ "created": "2026-10-11 22:44:53"
+}

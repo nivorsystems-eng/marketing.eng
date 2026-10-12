@@ -10,3 +10,17 @@ lab/.cache/
 __pycache__/
 .pytest_cache/
 voices/kokoro/
+
+# secrets
+.env
+.env.*
+The Whiteboard Content Producer/Pollen.pdf
+**/Pollen.pdf
+*.secret
+.render-tmp/
+dist/
+tools/
+
+# raw image-model outputs (finals live in public/assets; raws are regenerable)
+assets/vance/*-raw.*
+assets/tinker/*-raw.*

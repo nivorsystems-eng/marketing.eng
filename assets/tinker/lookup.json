@@ -1,0 +1,13 @@
+{
+ "name": "lookup",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "768x1024",
+ "seed": 3,
+ "subject": "Edit this image. Keep the EXACT same character: same face shape, same white face, same dark swoopy hair, same light-grey shirt with rolled cuffs, same thin black stick legs, same smooth charcoal line style, same plain cream background, same size and same position in the frame. Only change: head tilted up and eyes looking up at something just above his head, one finger pointing up at it, mouth slightly open in interest.",
+ "prompt": "Edit this image. Keep the EXACT same character: same face shape, same white face, same dark swoopy hair, same light-grey shirt with rolled cuffs, same thin black stick legs, same smooth charcoal line style, same plain cream background, same size and same position in the frame. Only change: head tilted up and eyes looking up at something just above his head, one finger pointing up at it, mouth slightly open in interest.",
+ "refs": [
+  "assets/gen/tinker-idle.png"
+ ],
+ "seconds": 34.6,
+ "created": "2026-10-11 13:03:50"
+}

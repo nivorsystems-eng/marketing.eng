@@ -1,0 +1,13 @@
+{
+ "name": "lx-partner-cheers",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "768x1024",
+ "seed": 3,
+ "subject": "Edit this image. Keep the EXACT same woman: same face, same long dark wavy hair, same red dress, same gold earrings, same smooth charcoal line style, same plain cream background, same size and same position. Only change: raising a champagne glass in a toast with one hand, laughing happily.",
+ "prompt": "Edit this image. Keep the EXACT same woman: same face, same long dark wavy hair, same red dress, same gold earrings, same smooth charcoal line style, same plain cream background, same size and same position. Only change: raising a champagne glass in a toast with one hand, laughing happily.",
+ "refs": [
+  "assets/gen/lx-partner.png"
+ ],
+ "seconds": 11.3,
+ "created": "2026-10-11 15:50:56"
+}

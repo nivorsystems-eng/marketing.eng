@@ -1,0 +1,53 @@
+# Owner's Visual Placeholder Idea Bank (40 reusable doodles), 2026-10-10, adapted to the NO-STICK-FIGURE rule.
+# status: have = already in src/explainer/doodles.tsx · object = draw as an object doodle (no figure needed)
+#         adapt = the PDF uses a stick figure/character; use a face-only doodle or an object instead
+# Each video picks ONE anchor doodle that returns and mutates (retention rule R2).
+version: 1
+source: "The Whiteboard Content Producer/Visual Placeholder Idea Bank (Reusable Doodle ideas).pdf"
+doodles:
+  # Character & behavioural mechanics
+  - {name: overloaded backpack, status: adapt, how: "backpack stuffed with labelled tasks next to a single balloon; no walkers"}
+  - {name: under-maintenance sign, status: object, how: "yellow A-frame sign over the brain doodle"}
+  - {name: remote control, status: object, how: "remote with buttons Mute / Nag / Change / Pause"}
+  - {name: puppet strings, status: adapt, how: "strings from a hand to a face doodle, or to a to-do list"}
+  - {name: shield & sword, status: object, how: "shield deflecting arrows labelled Critique / Feedback"}
+  # Systems, loops & rules
+  - {name: vicious cycle wheel, status: object, how: "circle of 3–4 arrows; the loop can redraw itself (accumulation)"}
+  - {name: boundary line, status: object, how: "thick dotted red line + STOP sign"}
+  - {name: seesaw / scale, status: object, how: "tips as effort labels drop onto each side — ideal anchor doodle"}
+  - {name: funnel, status: object, how: "Requests in, one drop of Action out"}
+  - {name: roadblock / detour, status: object, how: "arrow hits a brick wall, detours around (procrastination)"}
+  # Mind, psychology & emotion
+  - {name: iceberg, status: object, how: "tip 'Laziness', underwater 'Anxiety / fear of failure'"}
+  - {name: battery gauge, status: have, how: "battery exists; add 5% red flash"}
+  - {name: child/adult mode switch, status: object, how: "toggle on the brain doodle — perfect for the man-child video"}
+  - {name: magnifying glass, status: object, how: "zoom on one dirty cup in a clean kitchen"}
+  - {name: pressure kettle, status: object, how: "gauge needle rising into red"}
+  # Everyday objects
+  - {name: rubber stamp, status: object, how: "APPROVED / DENIED stamp slam (burst + bounce)"}
+  - {name: price tag, status: object, how: "'long-term cost' tag on a habit"}
+  - {name: crossroads signpost, status: object, how: "Easy way / Hard way"}
+  - {name: shredder, status: object, how: "'Excuses' document into a shredder"}
+  - {name: gold star chart, status: object, how: "gold stars for 'made bed' — comedy for bare-minimum effort"}
+  # 20 universal relationship doodles
+  - {name: emotional wall, status: adapt, how: "bricks labelled Silence / Defensiveness stacking up between two face doodles"}
+  - {name: validation sponge, status: object, how: "dry sponge, bucket 'External praise' vs 'Self-worth'"}
+  - {name: echo chamber, status: object, how: "two megaphones facing, sound waves trapped in a box"}
+  - {name: emotional bank account, status: object, how: "piggy bank 'Trust': coins in, hammer 'Broken promises'"}
+  - {name: projection mirror, status: adapt, how: "mirror reflecting a younger face doodle"}
+  - {name: attachment elastic band, status: adapt, how: "rubber band stretched between two face doodles: Anxious pulls, Avoidant runs"}
+  - {name: mind-reader trap, status: object, how: "crystal ball next to a closed door"}
+  - {name: scoreboard, status: object, how: "LED scoreboard 'Her mistakes 14 / His 12' — counts tick up"}
+  - {name: triangulation, status: object, how: "triangle You / Partner / Gaming"}
+  - {name: emotional gas tank, status: object, how: "fuel dial dropping to E"}
+  - {name: moving goalposts, status: object, how: "ball 'Effort', goalposts sliding away"}
+  - {name: trauma armour, status: adapt, how: "helmet/armour on a face doodle holding a feather 'Vulnerability'"}
+  - {name: micromanagement joystick, status: object, how: "joystick with antenna over a maze"}
+  - {name: mask swap, status: adapt, how: "smiling mask held over a worried face doodle"}
+  - {name: cognitive-load tabs, status: object, how: "laptop with 40 tabs 'Groceries, Vet, Bills' → 'System overheat'"}
+  - {name: rescue ring, status: object, how: "life ring thrown into 2 inches of water"}
+  - {name: trigger landmines, status: object, how: "field of mines 'Money, Exes, Chores'"}
+  - {name: parent-child high chair, status: adapt, how: "high chair with the cap-and-pacifier face — man-child anchor"}
+  - {name: silent-treatment fortress, status: adapt, how: "headphones + padlock over a face doodle's mouth"}
+  - {name: reset button, status: object, how: "big red RESET turns tangled yarn into a straight line"}
+summary: "40 ideas: 1 already drawn, 29 pure object doodles, 10 need a face-only adaptation (no stick figures)."

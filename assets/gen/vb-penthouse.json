@@ -1,0 +1,13 @@
+{
+ "name": "vb-penthouse",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "1024x1792",
+ "seed": 3,
+ "subject": "Draw a NEW empty scene in the EXACT same comic-book art style as this reference image (bold clean outlines, cel shading, warm cinematic lighting, rich colours), vertical phone-video background, NO people, no characters, no text, no letters, no logos. Leave a clear open floor area across the bottom third where a man can stand. Scene: a luxury penthouse office at night, floor-to-ceiling windows with a glowing city skyline, a sleek desk with a laptop, warm accent lights.",
+ "prompt": "Draw a NEW empty scene in the EXACT same comic-book art style as this reference image (bold clean outlines, cel shading, warm cinematic lighting, rich colours), vertical phone-video background, NO people, no characters, no text, no letters, no logos. Leave a clear open floor area across the bottom third where a man can stand. Scene: a luxury penthouse office at night, floor-to-ceiling windows with a glowing city skyline, a sleek desk with a laptop, warm accent lights.",
+ "refs": [
+  "assets/vance/ref-p0-0.png"
+ ],
+ "seconds": 27.0,
+ "created": "2026-10-11 22:29:04"
+}

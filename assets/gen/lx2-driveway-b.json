@@ -1,0 +1,11 @@
+{
+ "name": "lx2-driveway-b",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "1024x1792",
+ "seed": 9,
+ "subject": "Premium cartoon illustration for a vertical phone video background, a visual masterpiece but clearly cartoon: bold smooth black outlines, vibrant rich saturated colours, glowing warm lighting, soft glows, gleaming highlights and little sparkles on shiny surfaces, polished and luxurious, clean shapes with tasteful detail, depth and atmosphere, no people, no characters, no text, no letters, no numbers, no logos. Leave a clear open floor area across the bottom third for a character to stand. Scene: a modern luxury mansion driveway at golden hour with a big detailed glossy red supercar parked in the driveway, sharp curves, gleaming paint with sparkling reflections, chrome rims, the car fills the middle of the image, a glowing modern house with warm lit windows behind it, palm trees, a pink-orange sunset sky.",
+ "prompt": "Premium cartoon illustration for a vertical phone video background, a visual masterpiece but clearly cartoon: bold smooth black outlines, vibrant rich saturated colours, glowing warm lighting, soft glows, gleaming highlights and little sparkles on shiny surfaces, polished and luxurious, clean shapes with tasteful detail, depth and atmosphere, no people, no characters, no text, no letters, no numbers, no logos. Leave a clear open floor area across the bottom third for a character to stand. Scene: a modern luxury mansion driveway at golden hour with a big detailed glossy red supercar parked in the driveway, sharp curves, gleaming paint with sparkling reflections, chrome rims, the car fills the middle of the image, a glowing modern house with warm lit windows behind it, palm trees, a pink-orange sunset sky.",
+ "refs": [],
+ "seconds": 31.7,
+ "created": "2026-10-11 20:45:00"
+}

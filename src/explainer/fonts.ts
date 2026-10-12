@@ -5,10 +5,13 @@ import {cancelRender, continueRender, delayRender, staticFile} from 'remotion';
 // Captions: round, friendly, very legible on phones. Board: marker handwriting.
 export const CAPTION_FONT = 'Fredoka';
 export const MARKER_FONT = 'Permanent Marker';
+// Boxed headers (headline, stage/end-state boxes, table headers): bold condensed sans (owner choice 2026-10-10).
+export const HEADER_FONT = 'Oswald';
 
 const FACES: {family: string; file: string; weight: string}[] = [
   {family: CAPTION_FONT, file: 'fonts/Fredoka-latin.woff2', weight: '300 700'}, // variable font
   {family: MARKER_FONT, file: 'fonts/PermanentMarker-latin.woff2', weight: '400'},
+  {family: HEADER_FONT, file: 'fonts/Oswald-latin.woff2', weight: '200 700'}, // variable font (OFL)
 ];
 
 if (typeof document !== 'undefined') {

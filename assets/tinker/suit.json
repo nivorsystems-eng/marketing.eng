@@ -1,0 +1,13 @@
+{
+ "name": "suit",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "768x1024",
+ "seed": 3,
+ "subject": "Edit this image. Keep the EXACT same character: same face shape, same white face, same dark swoopy hair, same light-grey shirt with rolled cuffs, same thin black stick legs, same smooth charcoal line style, same plain cream background, same size and same position in the frame. Only change: his outfit changes to a sharp dark navy suit with a white shirt and a tie (same face, hair and stick legs), a confident smile, hands adjusting his tie.",
+ "prompt": "Edit this image. Keep the EXACT same character: same face shape, same white face, same dark swoopy hair, same light-grey shirt with rolled cuffs, same thin black stick legs, same smooth charcoal line style, same plain cream background, same size and same position in the frame. Only change: his outfit changes to a sharp dark navy suit with a white shirt and a tie (same face, hair and stick legs), a confident smile, hands adjusting his tie.",
+ "refs": [
+  "assets/gen/tinker-idle.png"
+ ],
+ "seconds": 20.4,
+ "created": "2026-10-11 15:49:51"
+}

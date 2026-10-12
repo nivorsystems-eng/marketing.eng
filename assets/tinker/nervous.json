@@ -1,0 +1,13 @@
+{
+ "name": "nervous",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "768x1024",
+ "seed": 3,
+ "subject": "Edit this image. Keep the EXACT same character: same face shape, same white face, same dark swoopy hair, same light-grey shirt with rolled cuffs, same thin black stick legs, same smooth charcoal line style, same plain cream background, same size and same position in the frame. Only change: nervous: an awkward tight smile, a cartoon blue sweat drop beside his head, hands clasped in front.",
+ "prompt": "Edit this image. Keep the EXACT same character: same face shape, same white face, same dark swoopy hair, same light-grey shirt with rolled cuffs, same thin black stick legs, same smooth charcoal line style, same plain cream background, same size and same position in the frame. Only change: nervous: an awkward tight smile, a cartoon blue sweat drop beside his head, hands clasped in front.",
+ "refs": [
+  "assets/gen/tinker-idle.png"
+ ],
+ "seconds": 11.7,
+ "created": "2026-10-10 23:39:39"
+}

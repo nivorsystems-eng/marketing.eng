@@ -1,0 +1,13 @@
+{
+ "name": "leanin",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "768x1024",
+ "seed": 3,
+ "subject": "Edit this image. Keep the EXACT same character: same face shape, same white face, same dark swoopy hair, same light-grey shirt with rolled cuffs, same thin black stick legs, same smooth charcoal line style, same plain cream background, same size and same position in the frame. Only change: his whole upper body and head bent strongly forward toward the viewer so his face is bigger and closer, both hands resting on his knees, eyebrows raised, a knowing smile.",
+ "prompt": "Edit this image. Keep the EXACT same character: same face shape, same white face, same dark swoopy hair, same light-grey shirt with rolled cuffs, same thin black stick legs, same smooth charcoal line style, same plain cream background, same size and same position in the frame. Only change: his whole upper body and head bent strongly forward toward the viewer so his face is bigger and closer, both hands resting on his knees, eyebrows raised, a knowing smile.",
+ "refs": [
+  "assets/gen/tinker-idle.png"
+ ],
+ "seconds": 8.3,
+ "created": "2026-10-11 13:08:42"
+}

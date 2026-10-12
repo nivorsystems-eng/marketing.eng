@@ -1,0 +1,7 @@
+id: end-moving-poll
+skill: retention
+context: "Final share/CTA beat of a comedy explainer."
+problem: "ex004 a3 ended on the same face for 7.5 s (video critic: static ending, retention 3)."
+change: "End on a list with boxes:true and tick:<i>: the comment-poll options are written in, then the marker ticks one, so the last seconds keep moving."
+evidence: []   # ex004 a3 video-critic; first use ex005 a1
+limitations: "Untested until ex005 is scored."

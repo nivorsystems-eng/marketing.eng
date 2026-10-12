@@ -1,0 +1,7 @@
+id: hook-promise-match
+skill: hook
+context: "Two-idea comedy explainers (a psychology label + a biology twist)."
+problem: "Man-child a2 hook promised 'biology has a hilarious explanation' but the next beat delivered psychology: script critic hook 3, structure 3, clarity 3 (a1 with 'psychology has a name; biology has a funnier one' scored hook 4)."
+change: "The hook names every idea the video will deliver, in the order delivered; don't self-label as 'hilarious', show the funny image instead."
+evidence: []   # run 20261010-123453-ex004 a1 vs a2
+limitations: "One pair of attempts; critic noise is about ±1."

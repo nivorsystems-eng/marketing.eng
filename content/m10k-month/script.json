@@ -1,0 +1,573 @@
+{
+ "title": "What $10K a Month (After Taxes) Actually Looks Like",
+ "voice": "kurk",
+ "speed": 1.2,
+ "music": "lofi-01",
+ "headline": {
+  "kicker": "",
+  "title": "$10K A MONTH",
+  "hookOnly": true,
+  "thumb": {
+   "lines": [
+    "Your life on",
+    "*$10K* a month"
+   ],
+   "accent": "#2e9455",
+   "outro": true
+  }
+ },
+ "source": {
+  "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2025",
+  "author": "2025 federal brackets + FICA (own calc); Edmunds Q2 2026 avg new-car payment $777; ~8%/yr assumed"
+ },
+ "beats": [
+  {
+   "text": "If you took home ten K a month, this would be your life.",
+   "presenter": [
+    {
+     "expr": "idle"
+    },
+    {
+     "expr": "point",
+     "cue": "your life"
+    }
+   ],
+   "shot": [
+    "wide"
+   ],
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "mp-room-broke",
+     "y": 0,
+     "static": true
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "It's the first. Your phone buzzes. Plus ten thousand dollars.",
+   "presenter": [
+    {
+     "expr": "phonelook"
+    },
+    {
+     "expr": "jawphone",
+     "cue": "plus"
+    }
+   ],
+   "shot": [
+    "medium",
+    "mcu",
+    "ots"
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "mp-phone-white",
+     "cue": "plus",
+     "x": 700,
+     "y": 640,
+     "w": 420,
+     "rot": -4,
+     "sfx": "chaching",
+     "overlay": {
+      "text": "",
+      "dx": 0,
+      "dy": -40,
+      "size": 92,
+      "color": "#2e9455",
+      "count": [
+       0,
+       10000
+      ],
+      "prefix": "+$"
+     }
+    },
+    {
+     "kind": "balance",
+     "value": 10000,
+     "cue": "thousand dollars",
+     "sfx": "none"
+    },
+    {
+     "kind": "music",
+     "cue": "plus",
+     "gain": 1.8,
+     "hold": 2.6,
+     "y": 0
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Not gross. After taxes. Sitting in your account.",
+   "presenter": [
+    {
+     "expr": "skeptical"
+    },
+    {
+     "expr": "grin",
+     "cue": "after taxes"
+    }
+   ],
+   "shot": [
+    "mcu",
+    "medium"
+   ],
+   "pops": [
+    {
+     "kind": "text",
+     "text": "\u2248 $160K salary \u00b7 single \u00b7 no state income tax",
+     "cue": "after taxes",
+     "y": 700,
+     "size": 52
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "First, rent. Twenty-five hundred. The place with the big windows.",
+   "presenter": [
+    {
+     "expr": "explain"
+    },
+    {
+     "expr": "tapbuy",
+     "cue": "twenty-five"
+    },
+    {
+     "expr": "armswide",
+     "cue": "big windows"
+    }
+   ],
+   "shot": [
+    "thirds",
+    "thirds",
+    "wide"
+   ],
+   "pops": [
+    {
+     "kind": "tag",
+     "text": "$2,500",
+     "cue": "twenty-five hundred",
+     "stamp": "PAID",
+     "x": 700,
+     "y": 430
+    },
+    {
+     "kind": "balance",
+     "value": 7500,
+     "cue": "twenty-five hundred"
+    },
+    {
+     "kind": "bg",
+     "src": "mp-room-nice",
+     "cue": "the place",
+     "y": 0
+    },
+    {
+     "kind": "music",
+     "cue": "the place",
+     "gain": 1.6,
+     "hold": 2.2,
+     "y": 0
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Groceries? You stop checking prices. Six hundred. Whatever looks good.",
+   "presenter": [
+    {
+     "expr": "happy"
+    },
+    {
+     "expr": "tapbuy",
+     "cue": "six hundred"
+    },
+    {
+     "expr": "grin",
+     "cue": "whatever"
+    }
+   ],
+   "shot": [
+    "thirds"
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "mp-cart",
+     "cue": "groceries",
+     "x": 740,
+     "y": 700,
+     "w": 380
+    },
+    {
+     "kind": "tag",
+     "text": "$600",
+     "cue": "six hundred",
+     "stamp": "PAID",
+     "x": 700,
+     "y": 380
+    },
+    {
+     "kind": "balance",
+     "value": 6900,
+     "cue": "six hundred"
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Car payment? Seven seventy-five. About the average new car.",
+   "presenter": [
+    {
+     "expr": "carkeys",
+     "cue": "car payment"
+    },
+    {
+     "expr": "grin",
+     "cue": "average"
+    }
+   ],
+   "shot": [
+    "thirds"
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "mp-car",
+     "cue": "car payment",
+     "x": 740,
+     "y": 760,
+     "w": 480
+    },
+    {
+     "kind": "tag",
+     "text": "$775",
+     "cue": "seven seventy-five",
+     "stamp": "PAID",
+     "x": 700,
+     "y": 420
+    },
+    {
+     "kind": "balance",
+     "value": 6125,
+     "cue": "seven seventy-five"
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Phone, insurance, bills? Eight seventy-five. Paid.",
+   "presenter": [
+    {
+     "expr": "explain"
+    },
+    {
+     "expr": "lounge",
+     "cue": "paid"
+    }
+   ],
+   "shot": [
+    "thirds",
+    "mcu"
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "mp-bills-paid",
+     "cue": "bills",
+     "x": 740,
+     "y": 740,
+     "w": 360
+    },
+    {
+     "kind": "tag",
+     "text": "$875",
+     "cue": "eight seventy-five",
+     "stamp": "PAID",
+     "x": 700,
+     "y": 400
+    },
+    {
+     "kind": "balance",
+     "value": 5250,
+     "cue": "eight seventy-five"
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Fun money? A thousand. Concert. Weekend away. Zero guilt.",
+   "presenter": [
+    {
+     "expr": "grin"
+    },
+    {
+     "expr": "excited",
+     "cue": "concert"
+    },
+    {
+     "expr": "sip",
+     "cue": "zero guilt"
+    }
+   ],
+   "shot": [
+    "thirds"
+   ],
+   "pops": [
+    {
+     "kind": "tag",
+     "text": "$1,000",
+     "cue": "a thousand",
+     "stamp": "FUN",
+     "x": 700,
+     "y": 400
+    },
+    {
+     "kind": "balance",
+     "value": 4250,
+     "cue": "a thousand"
+    },
+    {
+     "kind": "img",
+     "src": "mp-tickets",
+     "cue": "concert",
+     "x": 740,
+     "y": 760,
+     "w": 360
+    },
+    {
+     "kind": "img",
+     "src": "mp-suitcase",
+     "cue": "weekend",
+     "x": 740,
+     "y": 760,
+     "w": 300
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Savings? Another thousand. Car breaks down? Just a Tuesday.",
+   "presenter": [
+    {
+     "expr": "piggyhug"
+    },
+    {
+     "expr": "shrug",
+     "cue": "tuesday"
+    }
+   ],
+   "shot": [
+    "thirds",
+    "medium"
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "mp-jar",
+     "cue": "savings",
+     "x": 740,
+     "y": 720,
+     "w": 300
+    },
+    {
+     "kind": "tag",
+     "text": "$1,000",
+     "cue": "another thousand",
+     "stamp": "SAVED",
+     "x": 700,
+     "y": 400
+    },
+    {
+     "kind": "balance",
+     "value": 3250,
+     "cue": "another thousand"
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "And two thousand goes into investments. Every single month.",
+   "presenter": [
+    {
+     "expr": "explain"
+    },
+    {
+     "expr": "chartride",
+     "cue": "investments"
+    }
+   ],
+   "shot": [
+    "thirds"
+   ],
+   "pops": [
+    {
+     "kind": "balance",
+     "value": 1250,
+     "cue": "two thousand"
+    },
+    {
+     "kind": "img",
+     "src": "mp-green-bars",
+     "cue": "investments",
+     "x": 740,
+     "y": 700,
+     "w": 420,
+     "sfx": "swoosh_up"
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Ten years at about eight percent? Around three hundred sixty-five K.",
+   "presenter": [
+    {
+     "expr": "think"
+    },
+    {
+     "expr": "armswide",
+     "cue": "three hundred"
+    }
+   ],
+   "shot": [
+    "mcu",
+    "wide"
+   ],
+   "pops": [
+    {
+     "kind": "text",
+     "text": "~8%/yr average \u00b7 not guaranteed",
+     "cue": "eight percent",
+     "y": 700,
+     "size": 52
+    },
+    {
+     "kind": "slam",
+     "text": "$365K",
+     "cue": "three hundred",
+     "y": 470,
+     "color": "#2e9455",
+     "sfx": "chaching"
+    },
+    {
+     "kind": "rain",
+     "cue": "three hundred",
+     "y": 0,
+     "hold": 2.6
+    },
+    {
+     "kind": "music",
+     "cue": "three hundred",
+     "gain": 2.0,
+     "hold": 2.6,
+     "y": 0
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Still twelve-fifty left. What do you do with it?",
+   "presenter": [
+    {
+     "expr": "lounge"
+    },
+    {
+     "expr": "think",
+     "cue": "what do you"
+    }
+   ],
+   "shot": [
+    "medium",
+    "mcu"
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Nobody handed you this. You built the skill. You did the work.",
+   "presenter": [
+    {
+     "expr": "leanin",
+     "cue": "nobody"
+    },
+    {
+     "expr": "count1",
+     "cue": "built"
+    },
+    {
+     "expr": "thumbsup",
+     "cue": "did the work"
+    }
+   ],
+   "shot": [
+    "mcu",
+    "thirds",
+    "medium"
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "mp-grad-cap",
+     "cue": "skill",
+     "x": 740,
+     "y": 700,
+     "w": 340
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Today it's just a picture. Step one: learn a skill that pays.",
+   "presenter": [
+    {
+     "expr": "sad"
+    },
+    {
+     "expr": "presentup",
+     "cue": "step one"
+    }
+   ],
+   "shot": [
+    "medium",
+    "thirds"
+   ],
+   "sfx": "tapestop",
+   "pause": 0.25,
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "mp-room-broke",
+     "cue": "today",
+     "y": 0
+    },
+    {
+     "kind": "music",
+     "cue": "today",
+     "gain": 0.15,
+     "hold": 1.6,
+     "y": 0
+    }
+   ]
+  },
+  {
+   "text": "Comment your twelve-fifty plan. Send this to your weekend-away person.",
+   "presenter": [
+    {
+     "expr": "point",
+     "cue": "comment"
+    },
+    {
+     "expr": "grin",
+     "cue": "send"
+    }
+   ],
+   "shot": [
+    "wide"
+   ],
+   "pause": 0.12
+  }
+ ]
+}

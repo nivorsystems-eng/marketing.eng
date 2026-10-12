@@ -1,0 +1,802 @@
+{
+ "size": [
+  768,
+  1024
+ ],
+ "base": "idle",
+ "poses": {
+  "idle": {
+   "tags": [
+    "neutral",
+    "listening"
+   ],
+   "face": [
+    379,
+    264
+   ],
+   "frames": {
+    "closed": "tinker/idle.png",
+    "open": "tinker/idle-open.png",
+    "blink": "tinker/idle-blink.png"
+   }
+  },
+  "happy": {
+   "tags": [
+    "positive",
+    "greeting"
+   ],
+   "face": [
+    378,
+    248
+   ],
+   "frames": {
+    "closed": "tinker/happy.png",
+    "open": "tinker/happy-open.png",
+    "blink": "tinker/happy-blink.png"
+   }
+  },
+  "point": {
+   "tags": [
+    "you",
+    "hook"
+   ],
+   "face": [
+    364,
+    268
+   ],
+   "frames": {
+    "closed": "tinker/point.png",
+    "open": "tinker/point-open.png",
+    "blink": "tinker/point-blink.png"
+   }
+  },
+  "grin": {
+   "tags": [
+    "playful",
+    "hook"
+   ],
+   "face": [
+    376,
+    256
+   ],
+   "frames": {
+    "closed": "tinker/grin.png",
+    "open": "tinker/grin-open.png",
+    "blink": "tinker/grin-blink.png"
+   }
+  },
+  "laugh": {
+   "tags": [
+    "positive",
+    "joke"
+   ],
+   "face": [
+    376,
+    259
+   ],
+   "frames": {
+    "closed": "tinker/laugh.png",
+    "open": "tinker/laugh-open.png"
+   }
+  },
+  "surprised": {
+   "tags": [
+    "reveal"
+   ],
+   "face": [
+    379,
+    274
+   ],
+   "frames": {
+    "closed": "tinker/surprised.png",
+    "open": "tinker/surprised-open.png"
+   }
+  },
+  "shocked": {
+   "tags": [
+    "reveal",
+    "drama"
+   ],
+   "face": [
+    378,
+    281
+   ],
+   "frames": {
+    "closed": "tinker/shocked.png",
+    "open": "tinker/shocked-open.png"
+   }
+  },
+  "shrug": {
+   "tags": [
+    "playful"
+   ],
+   "face": [
+    380,
+    270
+   ],
+   "frames": {
+    "closed": "tinker/shrug.png",
+    "open": "tinker/shrug-open.png",
+    "blink": "tinker/shrug-blink.png"
+   }
+  },
+  "think": {
+   "tags": [
+    "question"
+   ],
+   "face": [
+    374,
+    275
+   ],
+   "frames": {
+    "closed": "tinker/think.png",
+    "open": "tinker/think-open.png"
+   }
+  },
+  "thumbsup": {
+   "tags": [
+    "outro",
+    "positive"
+   ],
+   "face": [
+    363,
+    265
+   ],
+   "frames": {
+    "closed": "tinker/thumbsup.png",
+    "open": "tinker/thumbsup-open.png",
+    "blink": "tinker/thumbsup-blink.png"
+   }
+  },
+  "wave": {
+   "tags": [
+    "greeting",
+    "outro"
+   ],
+   "face": [
+    382,
+    279
+   ],
+   "frames": {
+    "closed": "tinker/wave.png",
+    "open": "tinker/wave-open.png",
+    "blink": "tinker/wave-blink.png"
+   }
+  },
+  "facepalm": {
+   "tags": [
+    "oops",
+    "joke"
+   ],
+   "face": [
+    368,
+    257
+   ],
+   "frames": {
+    "closed": "tinker/facepalm.png",
+    "open": "tinker/facepalm-open.png"
+   }
+  },
+  "wink": {
+   "tags": [
+    "joke",
+    "you"
+   ],
+   "face": [
+    387,
+    263
+   ],
+   "frames": {
+    "closed": "tinker/wink.png",
+    "open": "tinker/wink-open.png"
+   }
+  },
+  "skeptical": {
+   "tags": [
+    "doubt"
+   ],
+   "face": [
+    379,
+    266
+   ],
+   "frames": {
+    "closed": "tinker/skeptical.png",
+    "open": "tinker/skeptical-open.png",
+    "blink": "tinker/skeptical-blink.png"
+   }
+  },
+  "excited": {
+   "tags": [
+    "positive",
+    "reveal"
+   ],
+   "face": [
+    377,
+    260
+   ],
+   "frames": {
+    "closed": "tinker/excited.png",
+    "open": "tinker/excited-open.png"
+   }
+  },
+  "whisper": {
+   "tags": [
+    "secret",
+    "hook"
+   ],
+   "face": [
+    362,
+    269
+   ],
+   "frames": {
+    "closed": "tinker/whisper.png",
+    "open": "tinker/whisper-open.png"
+   }
+  },
+  "mindblown": {
+   "tags": [
+    "reveal",
+    "drama"
+   ],
+   "face": [
+    382,
+    290
+   ],
+   "frames": {
+    "closed": "tinker/mindblown.png",
+    "open": "tinker/mindblown-open.png"
+   }
+  },
+  "explain": {
+   "tags": [
+    "teach",
+    "present"
+   ],
+   "face": [
+    389,
+    261
+   ],
+   "frames": {
+    "closed": "tinker/explain.png",
+    "open": "tinker/explain-open.png",
+    "blink": "tinker/explain-blink.png"
+   }
+  },
+  "presentup": {
+   "tags": [
+    "teach",
+    "present"
+   ],
+   "face": [
+    366,
+    262
+   ],
+   "frames": {
+    "closed": "tinker/presentup.png",
+    "open": "tinker/presentup-open.png",
+    "blink": "tinker/presentup-blink.png"
+   }
+  },
+  "nervous": {
+   "tags": [
+    "oops"
+   ],
+   "face": [
+    378,
+    260
+   ],
+   "frames": {
+    "closed": "tinker/nervous.png",
+    "open": "tinker/nervous-open.png"
+   }
+  },
+  "sad": {
+   "tags": [
+    "negative"
+   ],
+   "face": [
+    381,
+    265
+   ],
+   "frames": {
+    "closed": "tinker/sad.png",
+    "open": "tinker/sad-open.png"
+   }
+  },
+  "annoyed": {
+   "tags": [
+    "negative",
+    "doubt"
+   ],
+   "face": [
+    377,
+    266
+   ],
+   "frames": {
+    "closed": "tinker/annoyed.png",
+    "open": "tinker/annoyed-open.png"
+   }
+  },
+  "markerup": {
+   "tags": [
+    "teach",
+    "hook"
+   ],
+   "face": [
+    373,
+    284
+   ],
+   "frames": {
+    "closed": "tinker/markerup.png",
+    "open": "tinker/markerup-open.png",
+    "blink": "tinker/markerup-blink.png"
+   }
+  },
+  "toss": {
+   "tags": [
+    "transition"
+   ],
+   "face": [
+    355,
+    250
+   ],
+   "frames": {
+    "closed": "tinker/toss.png",
+    "open": "tinker/toss-open.png"
+   }
+  },
+  "watch": {
+   "tags": [
+    "companion",
+    "listening"
+   ],
+   "face": [
+    388,
+    284
+   ],
+   "frames": {
+    "closed": "tinker/watch.png",
+    "open": "tinker/watch-open.png",
+    "blink": "tinker/watch-blink.png"
+   }
+  },
+  "watchpoint": {
+   "tags": [
+    "companion",
+    "teach"
+   ],
+   "face": [
+    390,
+    250
+   ],
+   "frames": {
+    "closed": "tinker/watchpoint.png",
+    "open": "tinker/watchpoint-open.png",
+    "blink": "tinker/watchpoint-blink.png"
+   }
+  },
+  "phonelook": {
+   "tags": [
+    "phone",
+    "you"
+   ],
+   "face": [
+    373,
+    272
+   ],
+   "frames": {
+    "closed": "tinker/phonelook.png",
+    "open": "tinker/phonelook-open.png",
+    "blink": "tinker/phonelook-blink.png"
+   }
+  },
+  "phoneshow": {
+   "tags": [
+    "phone",
+    "reveal"
+   ],
+   "face": [
+    323,
+    285
+   ],
+   "frames": {
+    "closed": "tinker/phoneshow.png",
+    "open": "tinker/phoneshow-open.png",
+    "blink": "tinker/phoneshow-blink.png"
+   }
+  },
+  "cashfan": {
+   "tags": [
+    "money",
+    "win"
+   ],
+   "face": [
+    405,
+    290
+   ],
+   "frames": {
+    "closed": "tinker/cashfan.png",
+    "open": "tinker/cashfan-open.png",
+    "blink": "tinker/cashfan-blink.png"
+   }
+  },
+  "lookup": {
+   "tags": [
+    "present",
+    "react"
+   ],
+   "face": [
+    382,
+    267
+   ],
+   "frames": {
+    "closed": "tinker/lookup.png",
+    "open": "tinker/lookup-open.png",
+    "blink": "tinker/lookup-blink.png"
+   }
+  },
+  "leanin": {
+   "tags": [
+    "you",
+    "secret"
+   ],
+   "face": [
+    380,
+    405
+   ],
+   "frames": {
+    "closed": "tinker/leanin.png",
+    "open": "tinker/leanin-open.png",
+    "blink": "tinker/leanin-blink.png"
+   }
+  },
+  "armswide": {
+   "tags": [
+    "big",
+    "reveal"
+   ],
+   "face": [
+    380,
+    288
+   ],
+   "frames": {
+    "closed": "tinker/armswide.png",
+    "open": "tinker/armswide-open.png",
+    "blink": "tinker/armswide-blink.png"
+   }
+  },
+  "count1": {
+   "tags": [
+    "list"
+   ],
+   "face": [
+    364,
+    268
+   ],
+   "frames": {
+    "closed": "tinker/count1.png",
+    "open": "tinker/count1-open.png",
+    "blink": "tinker/count1-blink.png"
+   }
+  },
+  "count2": {
+   "tags": [
+    "list"
+   ],
+   "face": [
+    344,
+    277
+   ],
+   "frames": {
+    "closed": "tinker/count2.png",
+    "open": "tinker/count2-open.png",
+    "blink": "tinker/count2-blink.png"
+   }
+  },
+  "count3": {
+   "tags": [
+    "list"
+   ],
+   "face": [
+    347,
+    273
+   ],
+   "frames": {
+    "closed": "tinker/count3.png",
+    "open": "tinker/count3-open.png",
+    "blink": "tinker/count3-blink.png"
+   }
+  },
+  "flinch": {
+   "tags": [
+    "react",
+    "drama"
+   ],
+   "face": [
+    383,
+    258
+   ],
+   "frames": {
+    "closed": "tinker/flinch.png",
+    "open": "tinker/flinch-open.png"
+   }
+  },
+  "richhabit": {
+   "tags": [
+    "money",
+    "habit"
+   ],
+   "face": [
+    376,
+    256
+   ],
+   "frames": {
+    "closed": "tinker/richhabit.png",
+    "open": "tinker/richhabit-open.png",
+    "blink": "tinker/richhabit-blink.png"
+   }
+  },
+  "brokehabit": {
+   "tags": [
+    "money",
+    "habit"
+   ],
+   "face": [
+    377,
+    274
+   ],
+   "frames": {
+    "closed": "tinker/brokehabit.png",
+    "open": "tinker/brokehabit-open.png",
+    "blink": "tinker/brokehabit-blink.png"
+   }
+  },
+  "chartride": {
+   "tags": [
+    "growth",
+    "teach"
+   ],
+   "face": [
+    362,
+    264
+   ],
+   "frames": {
+    "closed": "tinker/chartride.png",
+    "open": "tinker/chartride-open.png",
+    "blink": "tinker/chartride-blink.png"
+   }
+  },
+  "piggyhug": {
+   "tags": [
+    "money",
+    "save"
+   ],
+   "face": [
+    380,
+    260
+   ],
+   "frames": {
+    "closed": "tinker/piggyhug.png",
+    "open": "tinker/piggyhug-open.png",
+    "blink": "tinker/piggyhug-blink.png"
+   }
+  },
+  "walletempty": {
+   "tags": [
+    "money",
+    "broke"
+   ],
+   "face": [
+    381,
+    261
+   ],
+   "frames": {
+    "closed": "tinker/walletempty.png",
+    "open": "tinker/walletempty-open.png"
+   }
+  },
+  "coinflip": {
+   "tags": [
+    "money",
+    "transition"
+   ],
+   "face": [
+    361,
+    265
+   ],
+   "frames": {
+    "closed": "tinker/coinflip.png",
+    "open": "tinker/coinflip-open.png"
+   }
+  },
+  "walk": {
+   "tags": [
+    "move"
+   ],
+   "face": [
+    397,
+    268
+   ],
+   "frames": {
+    "closed": "tinker/walk.png",
+    "open": "tinker/walk-open.png",
+    "blink": "tinker/walk-blink.png"
+   }
+  },
+  "sip": {
+   "tags": [
+    "rich",
+    "calm"
+   ],
+   "face": [
+    355,
+    272
+   ],
+   "frames": {
+    "closed": "tinker/sip.png",
+    "open": "tinker/sip-open.png"
+   }
+  },
+  "tapbuy": {
+   "tags": [
+    "buy",
+    "phone"
+   ],
+   "face": [
+    375,
+    267
+   ],
+   "frames": {
+    "closed": "tinker/tapbuy.png",
+    "open": "tinker/tapbuy-open.png",
+    "blink": "tinker/tapbuy-blink.png"
+   }
+  },
+  "carkeys": {
+   "tags": [
+    "rich",
+    "car"
+   ],
+   "face": [
+    368,
+    264
+   ],
+   "frames": {
+    "closed": "tinker/carkeys.png",
+    "open": "tinker/carkeys-open.png",
+    "blink": "tinker/carkeys-blink.png"
+   }
+  },
+  "lounge": {
+   "tags": [
+    "rich",
+    "calm"
+   ],
+   "face": [
+    392,
+    267
+   ],
+   "frames": {
+    "closed": "tinker/lounge.png",
+    "open": "tinker/lounge-open.png"
+   }
+  },
+  "jawphone": {
+   "tags": [
+    "reveal",
+    "phone"
+   ],
+   "face": [
+    372,
+    256
+   ],
+   "frames": {
+    "closed": "tinker/jawphone.png",
+    "open": "tinker/jawphone-open.png"
+   }
+  },
+  "stretch": {
+   "tags": [
+    "morning"
+   ],
+   "face": [
+    371,
+    232
+   ],
+   "frames": {
+    "closed": "tinker/stretch.png",
+    "open": "tinker/stretch-open.png"
+   }
+  },
+  "suit": {
+   "tags": [
+    "rich",
+    "lux"
+   ],
+   "face": [
+    379,
+    265
+   ],
+   "frames": {
+    "closed": "tinker/suit.png",
+    "open": "tinker/suit-open.png",
+    "blink": "tinker/suit-blink.png"
+   }
+  },
+  "shades": {
+   "tags": [
+    "rich",
+    "lux"
+   ],
+   "face": [
+    379,
+    287
+   ],
+   "frames": {
+    "closed": "tinker/shades.png",
+    "open": "tinker/shades-open.png"
+   }
+  },
+  "robe": {
+   "tags": [
+    "rich",
+    "lux",
+    "morning"
+   ],
+   "face": [
+    390,
+    400
+   ],
+   "frames": {
+    "closed": "tinker/robe.png"
+   }
+  },
+  "cheers": {
+   "tags": [
+    "rich",
+    "lux",
+    "win"
+   ],
+   "face": [
+    361,
+    249
+   ],
+   "frames": {
+    "closed": "tinker/cheers.png",
+    "open": "tinker/cheers-open.png",
+    "blink": "tinker/cheers-blink.png"
+   }
+  },
+  "watchflex": {
+   "tags": [
+    "rich",
+    "lux"
+   ],
+   "face": [
+    377,
+    261
+   ],
+   "frames": {
+    "closed": "tinker/watchflex.png",
+    "open": "tinker/watchflex-open.png",
+    "blink": "tinker/watchflex-blink.png"
+   }
+  },
+  "bagsrich": {
+   "tags": [
+    "rich",
+    "lux",
+    "buy"
+   ],
+   "face": [
+    378,
+    256
+   ],
+   "frames": {
+    "closed": "tinker/bagsrich.png",
+    "open": "tinker/bagsrich-open.png",
+    "blink": "tinker/bagsrich-blink.png"
+   }
+  }
+ }
+}

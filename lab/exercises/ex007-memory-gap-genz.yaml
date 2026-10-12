@@ -1,0 +1,23 @@
+id: ex007-memory-gap-genz
+version: 1
+level: 12
+target_skills: [hook, relatability, comedy, accuracy, shareability, retention]
+title: "The Memory Gap, Gen-Z cut: 'you always win the argument in your head'"
+brief: >
+  Owner direction (2026-10-11): Gen-Z audience: psychology plus dating plus funny, with scroll-native lingo IN the narration
+  (never saying the term "brain rot"). The narrator talks like a 17-year-old who scrolls 7 hours a day, but stays REASSURING
+  ("you're not a chud, this psychology trick is tricking you"). Format: the Tinkerer presenter hook → whiteboard draw-on
+  scenes → Tinkerer outro; the title shows only in the hook. Voice: Ryan Kurk. Lingo is intentional and part of the brand:
+  judge whether it lands, not whether it is formal.
+  Science must stay accurate: reconstructive memory (Bartlett 1932); mnemic neglect (Sedikides & Green 2000);
+  choice-supportive memory (Mather & Johnson 2000).
+constraints:
+  duration_s: [35, 62]
+  words: [90, 150]
+  beats: [7, 12]
+  format: WhiteboardVertical
+  voice_choices: [kurk]
+deliverables: [brief.md, research.md, outline.md, script.json]
+notes: >
+  Critics: does the hook stop a Gen-Z scroll? Is the slang natural or cringe? Is it reassuring rather than mean? Would a viewer
+  send it to someone?

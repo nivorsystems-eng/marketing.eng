@@ -1,0 +1,13 @@
+{
+ "name": "adjust",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "768x1024",
+ "seed": 3,
+ "subject": "Edit this image. Keep the EXACT same man and comic-book art style: same face, black slicked-back hair, thick black mustache, same black suit and burgundy turtleneck, silver watch, burgundy loafers, same bold outlines and cel shading, same plain cream background, same size and same position in the frame. Only change: adjusting the cuff of his suit jacket with one hand, chin up, a self-assured smirk.",
+ "prompt": "Edit this image. Keep the EXACT same man and comic-book art style: same face, black slicked-back hair, thick black mustache, same black suit and burgundy turtleneck, silver watch, burgundy loafers, same bold outlines and cel shading, same plain cream background, same size and same position in the frame. Only change: adjusting the cuff of his suit jacket with one hand, chin up, a self-assured smirk.",
+ "refs": [
+  "assets/gen/vance-idle.png"
+ ],
+ "seconds": 9.7,
+ "created": "2026-10-11 22:34:51"
+}

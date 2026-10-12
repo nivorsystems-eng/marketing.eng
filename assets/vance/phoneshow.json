@@ -1,0 +1,13 @@
+{
+ "name": "phoneshow",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "768x1024",
+ "seed": 3,
+ "subject": "Edit this image. Keep the EXACT same man and comic-book art style: same face, black slicked-back hair, thick black mustache, same black suit and burgundy turtleneck, silver watch, burgundy loafers, same bold outlines and cel shading, same plain cream background, same size and same position in the frame. Only change: holding a black smartphone up beside his face, its blank screen turned toward the viewer, eyebrows raised.",
+ "prompt": "Edit this image. Keep the EXACT same man and comic-book art style: same face, black slicked-back hair, thick black mustache, same black suit and burgundy turtleneck, silver watch, burgundy loafers, same bold outlines and cel shading, same plain cream background, same size and same position in the frame. Only change: holding a black smartphone up beside his face, its blank screen turned toward the viewer, eyebrows raised.",
+ "refs": [
+  "assets/gen/vance-idle.png"
+ ],
+ "seconds": 12.9,
+ "created": "2026-10-11 22:31:16"
+}

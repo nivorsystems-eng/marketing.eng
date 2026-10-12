@@ -1,0 +1,13 @@
+{
+ "name": "host-relieved",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "768x1024",
+ "seed": 7,
+ "subject": "the exact same young man as the reference image (same messy brown hair, blue-grey henley shirt, blue jeans, light sneakers, same face): standing full body with a small relieved smile, giving a thumbs up with one hand, the other hand holding the string of the same red balloon",
+ "prompt": "Informal hand-drawn whiteboard explainer illustration, same art style as the reference images: clean smooth medium-heavy charcoal outlines (#2b2b2b) with rounded line ends, flat muted colour fills with one soft shadow tone, simple friendly shapes, soft flat material texture (no scribbles, no sketchy or doubled lines). Muted palette: blue-greys, warm greys, with at most one accent colour. the exact same young man as the reference image (same messy brown hair, blue-grey henley shirt, blue jeans, light sneakers, same face): standing full body with a small relieved smile, giving a thumbs up with one hand, the other hand holding the string of the same red balloon Single subject only, centred, fully visible with a margin around it, on a perfectly plain flat solid cream background (#f6f1e3); no scenery, no ground shadow beyond a faint contact shadow, no frame, no border, no paper texture, no UI. Absolutely no text, letters, numbers, labels or symbols that look like writing anywhere.",
+ "refs": [
+  "assets/gen/host-worried.png"
+ ],
+ "seconds": 9.0,
+ "created": "2026-10-10 21:35:37"
+}

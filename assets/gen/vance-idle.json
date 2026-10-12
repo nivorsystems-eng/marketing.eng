@@ -1,0 +1,13 @@
+{
+ "name": "vance-idle",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "768x1024",
+ "seed": 3,
+ "subject": "Redraw this exact man as a single full-body character on a perfectly plain flat solid cream background (#f6f1e3), no room, no furniture, no bookshelves, no frame. Keep EXACTLY the same character and comic-book art style: same face, black slicked-back hair, thick black mustache, same black suit jacket and trousers, burgundy turtleneck, silver wristwatch, burgundy loafers, same bold clean outlines and cel shading. Standing confidently facing the viewer, hands in his pockets, a confident slight smile, whole body visible from head to shoes with a margin, feet near the bottom.",
+ "prompt": "Redraw this exact man as a single full-body character on a perfectly plain flat solid cream background (#f6f1e3), no room, no furniture, no bookshelves, no frame. Keep EXACTLY the same character and comic-book art style: same face, black slicked-back hair, thick black mustache, same black suit jacket and trousers, burgundy turtleneck, silver wristwatch, burgundy loafers, same bold clean outlines and cel shading. Standing confidently facing the viewer, hands in his pockets, a confident slight smile, whole body visible from head to shoes with a margin, feet near the bottom.",
+ "refs": [
+  "assets/vance/ref-standing.png"
+ ],
+ "seconds": 10.3,
+ "created": "2026-10-11 22:22:30"
+}

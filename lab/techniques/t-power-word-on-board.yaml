@@ -1,0 +1,7 @@
+id: power-word-on-board
+skill: visual_explanation
+context: "The video's core term (neoteny, schema, peak end rule)."
+problem: "ex004 a3: 'neoteny' was only in the captions, never drawn (video critic, R6)."
+change: "Give the core term its own title beat (big marker text, underline + burst), followed by a breathing pause."
+evidence: []   # ex004 a3 video-critic; first use ex005 a1
+limitations: "One critic remark; check that it doesn't add a static card."

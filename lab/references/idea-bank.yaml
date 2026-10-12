@@ -1,0 +1,86 @@
+# Owner's Content Idea Bank (15 psychology & relationship hooks), 2026-10-10, with a research reality check.
+# Grade = how well the underlying psychology is supported (strong / moderate / contested / pop-label).
+# pop-label topics CAN be made, but the script must name the label honestly (like 'Peter Pan syndrome is
+# not a diagnosis') and rest the science on a real finding. My pre-research notes; verify sources per video.
+version: 1
+source: "The Whiteboard Content Producer/Content Idea Bank (15 Psychology & Relationship Hooks).pdf"
+ideas:
+  - hook: "Why does he remember 1,000 sports stats but forgets what you said 5 minutes ago?"
+    topic: selective attention, interest-driven memory
+    grade: strong
+    science: "Interest/expertise boosts encoding (prior-knowledge effects); attention is selective. Not 'dopamine channels' — avoid that phrase."
+    priority: 1
+  - hook: "The 'Default Parent' syndrome in relationships (and how to fix it)."
+    topic: mental load, cognitive labour
+    grade: moderate
+    science: "Daminger (2019, American Sociological Review): cognitive labour (anticipate, identify, decide, monitor) falls unevenly. 'Default parent' is a pop label."
+    priority: 2
+  - hook: "Why apologizing doesn't fix weaponized incompetence."
+    topic: accountability
+    grade: pop-label
+    science: "'Weaponized incompetence' is an internet term with little research; 'strategic incompetence' appears in management writing. Risky for fact_check."
+    priority: 4
+  - hook: "The 3 subtle signs someone is emotionally stonewalling you."
+    topic: conflict styles
+    grade: moderate
+    science: "Gottman's 'four horsemen' (stonewalling, contempt…) from couples-observation research; predictive claims are debated — hedge numbers."
+    priority: 2
+  - hook: "Why some guys treat their partner like a project manager instead of a peer."
+    topic: executive-function offloading
+    grade: moderate
+    science: "Same base as mental-load research (Daminger 2019). Gendered framing: keep it to 'some', include a self-own."
+    priority: 3
+  - hook: "Psychology explains why your partner gets defensive over minor critiques."
+    topic: ego defence; 'RSD'
+    grade: contested
+    science: "Defensiveness is in Gottman's work; 'rejection sensitive dysphoria' is NOT a DSM diagnosis (ADHD-community term). Use rejection sensitivity (Downey & Feldman 1996) instead."
+    priority: 3
+  - hook: "The 'Hero/Victim' dynamic: why he only helps when it makes him look good."
+    topic: validation seeking
+    grade: pop-label
+    science: "Closest research: Karpman drama triangle (a therapy model, not empirical) and image-motivated prosocial behaviour. Hedge heavily."
+    priority: 5
+  - hook: "Why nagging actually reinforces the behavior you hate."
+    topic: reinforcement traps
+    grade: strong
+    science: "Demand–withdraw pattern (Christensen & Heavey; Schrodt et al. 2014 meta-analysis) — one asks more, the other withdraws more."
+    priority: 1
+  - hook: "How to tell if it's relationship burnout or just decision fatigue."
+    topic: cognitive capacity
+    grade: contested
+    science: "Ego-depletion/'decision fatigue' failed large replications (Hagger et al. 2016; Vohs et al. 2021). Only usable as a myth-bust (see ex003)."
+    priority: 4
+  - hook: "Why people sabotage their own chores so you never ask again."
+    topic: passive-aggressive behaviour
+    grade: pop-label
+    science: "Same issue as weaponized incompetence; could pivot to 'learned helplessness' only with care (different meaning)."
+    priority: 5
+  - hook: "The psychology of the 'I'll do it later' response."
+    topic: procrastination as mood repair
+    grade: strong
+    science: "Sirois & Pychyl (2013): procrastination as short-term mood repair; Steel (2007) meta-analysis. Excellent fit with our man-child 'tomorrow problem'."
+    priority: 1
+  - hook: "Why high-achieving women often end up with passive partners."
+    topic: over-functioning
+    grade: contested
+    science: "'Over/under-functioning' is from Bowen family-systems theory (clinical, not experimental). Strongly gendered claim — high backlash and accuracy risk."
+    priority: 5
+  - hook: "How the 'Parent-Child' dynamic ruins romantic attraction."
+    topic: role confusion
+    grade: moderate
+    science: "Research on unequal division of labour and lower sexual/relationship satisfaction exists (mixed results); 'parent-child dynamic' is a clinical framing."
+    priority: 3
+  - hook: "3 phrases that instantly stop an escalating argument."
+    topic: de-escalation
+    grade: moderate
+    science: "Gottman 'repair attempts'; soft start-up. 'Instantly' overclaims — use 'can calm'."
+    priority: 2
+  - hook: "How to delegate ownership, not just tasks."
+    topic: shared responsibility
+    grade: moderate
+    science: "Ties to Daminger's cognitive labour (owning the anticipate/monitor steps). Actionable closure topic."
+    priority: 3
+notes: >
+  Strongest next videos (true science + relatable + funny + shareable): sports stats vs your words,
+  'I'll do it later', nagging trap. Several hooks blame one gender; per the owner's format, pair the roast with
+  a self-own and 'we all do this' so it gets shared, not fought over.

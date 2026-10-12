@@ -1,0 +1,13 @@
+{
+ "name": "sip",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "768x1024",
+ "seed": 3,
+ "subject": "Edit this image. Keep the EXACT same character: same face shape, same white face, same dark swoopy hair, same light-grey shirt with rolled cuffs, same thin black stick legs, same smooth charcoal line style, same plain cream background, same size and same position in the frame. Only change: sipping from a white coffee mug held in one hand, eyes closed, a blissful relaxed smile.",
+ "prompt": "Edit this image. Keep the EXACT same character: same face shape, same white face, same dark swoopy hair, same light-grey shirt with rolled cuffs, same thin black stick legs, same smooth charcoal line style, same plain cream background, same size and same position in the frame. Only change: sipping from a white coffee mug held in one hand, eyes closed, a blissful relaxed smile.",
+ "refs": [
+  "assets/gen/tinker-idle.png"
+ ],
+ "seconds": 15.5,
+ "created": "2026-10-11 14:42:18"
+}

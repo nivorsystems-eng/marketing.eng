@@ -1,0 +1,14 @@
+{
+ "name": "test-host",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "768x1024",
+ "seed": 7,
+ "subject": "the same worried young man as in the reference images: messy brown hair, worried raised eyebrows, blue-grey long-sleeve henley shirt, blue jeans, light sneakers, holding the string of one red balloon in his right hand, standing full body facing three-quarters to the right",
+ "prompt": "Informal hand-drawn whiteboard explainer illustration, same art style as the reference images: clean smooth medium-heavy charcoal outlines (#2b2b2b) with rounded line ends, flat muted colour fills with one soft shadow tone, simple friendly shapes, soft flat material texture (no scribbles, no sketchy or doubled lines). Muted palette: blue-greys, warm greys, with at most one accent colour. the same worried young man as in the reference images: messy brown hair, worried raised eyebrows, blue-grey long-sleeve henley shirt, blue jeans, light sneakers, holding the string of one red balloon in his right hand, standing full body facing three-quarters to the right Single subject only, centred, fully visible with a margin around it, on a perfectly plain flat solid cream background (#f6f1e3); no scenery, no ground shadow beyond a faint contact shadow, no frame, no border, no paper texture, no UI. Absolutely no text, letters, numbers, labels or symbols that look like writing anywhere.",
+ "refs": [
+  "assets/refs/clean/mind-psychology-emot-p1-1.png",
+  "assets/refs/clean/everyday-life-relata-p3-4.png"
+ ],
+ "seconds": 9.2,
+ "created": "2026-10-10 21:25:44"
+}

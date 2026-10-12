@@ -1,0 +1,13 @@
+{
+ "name": "vp-screen",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "1024x1024",
+ "seed": 7,
+ "subject": "Use this reference ONLY for its art style (bold clean comic outlines, cel shading, rich colours, slight glow). Draw ONE single object, centred, fully visible with a margin, on a perfectly plain flat solid cream background (#f6f1e3), no scene, no people, no text, no letters, no numbers, no logos. Object: a floating glowing blue holographic screen panel with a thin bright border and a completely blank empty dark centre.",
+ "prompt": "Use this reference ONLY for its art style (bold clean comic outlines, cel shading, rich colours, slight glow). Draw ONE single object, centred, fully visible with a margin, on a perfectly plain flat solid cream background (#f6f1e3), no scene, no people, no text, no letters, no numbers, no logos. Object: a floating glowing blue holographic screen panel with a thin bright border and a completely blank empty dark centre.",
+ "refs": [
+  "assets/vance/ref-p0-0.png"
+ ],
+ "seconds": 12.7,
+ "created": "2026-10-11 22:44:17"
+}

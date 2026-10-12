@@ -1,0 +1,11 @@
+{
+ "name": "lx2-penthouse-a",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "1024x1792",
+ "seed": 3,
+ "subject": "Premium cartoon illustration for a vertical phone video background, a visual masterpiece but clearly cartoon: bold smooth black outlines, vibrant rich saturated colours, glowing warm lighting, soft glows, gleaming highlights and little sparkles on shiny surfaces, polished and luxurious, clean shapes with tasteful detail, depth and atmosphere, no people, no characters, no text, no letters, no numbers, no logos. Leave a clear open floor area across the bottom third for a character to stand. Scene: a luxury penthouse at night: enormous floor-to-ceiling windows showing a dazzling glowing city skyline with colourful lit-up skyscrapers, a deep purple and magenta night sky with a big moon, warm gold lamp light inside, a white leather sofa, a glowing gold chandelier, polished marble floor reflecting the lights.",
+ "prompt": "Premium cartoon illustration for a vertical phone video background, a visual masterpiece but clearly cartoon: bold smooth black outlines, vibrant rich saturated colours, glowing warm lighting, soft glows, gleaming highlights and little sparkles on shiny surfaces, polished and luxurious, clean shapes with tasteful detail, depth and atmosphere, no people, no characters, no text, no letters, no numbers, no logos. Leave a clear open floor area across the bottom third for a character to stand. Scene: a luxury penthouse at night: enormous floor-to-ceiling windows showing a dazzling glowing city skyline with colourful lit-up skyscrapers, a deep purple and magenta night sky with a big moon, warm gold lamp light inside, a white leather sofa, a glowing gold chandelier, polished marble floor reflecting the lights.",
+ "refs": [],
+ "seconds": 23.1,
+ "created": "2026-10-11 20:44:27"
+}

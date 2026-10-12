@@ -1,0 +1,13 @@
+{
+ "name": "lx-partner-bags",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "768x1024",
+ "seed": 3,
+ "subject": "Edit this image. Keep the EXACT same woman: same face, same long dark wavy hair, same red dress, same gold earrings, same smooth charcoal line style, same plain cream background, same size and same position. Only change: carrying glossy black and gold designer shopping bags on both arms, a happy grin.",
+ "prompt": "Edit this image. Keep the EXACT same woman: same face, same long dark wavy hair, same red dress, same gold earrings, same smooth charcoal line style, same plain cream background, same size and same position. Only change: carrying glossy black and gold designer shopping bags on both arms, a happy grin.",
+ "refs": [
+  "assets/gen/lx-partner.png"
+ ],
+ "seconds": 19.0,
+ "created": "2026-10-11 15:51:24"
+}

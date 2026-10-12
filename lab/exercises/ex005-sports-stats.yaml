@@ -1,0 +1,28 @@
+id: ex005-sports-stats
+version: 2   # v2 (2026-10-10): beats 7–12 (was 11) so the critics' example + spoken poll question fit
+level: 10
+target_skills: [hook, clarity, visual_explanation, retention, shareability]
+title: "Vertical Short: 'He remembers 1,000 sports stats but not what you said 5 minutes ago'"
+brief: >
+  First 9:16 vertical channel video (2026-10-10), built from the owner's idea bank (#1, grade strong).
+  It follows the owner's formula (relatable hook → comedy → real psychology → comedy → share line) and the
+  retention rules, and it applies the ex004 a3 critics' advice. Specifically:
+  - Open on the contradiction itself.
+  - The hook names what the video delivers, in order (two reasons and a fix).
+  - No tangents.
+  - Draw the key term on the board.
+  - End on a moving comment poll, not a frozen frame.
+  - Include a self-own so it roasts without being mean.
+  Science: prior knowledge boosts memory for new information in that domain (Spilich et al. 1979; Recht & Leslie 1988),
+  through schemas. Divided attention at encoding weakens memory (Craik et al. 1996). Retrieval ("say it back") helps
+  retention (testing effect). Avoid "dopamine channels". Don't claim he's lying or that it's a disorder.
+constraints:
+  duration_s: [50, 65]
+  words: [130, 180]
+  beats: [7, 12]
+  format: WhiteboardVertical
+  voice_choices: [heart, michael, emma, george, josh]   # josh = ElevenLabs (owner request 2026-10-10)
+deliverables: [brief.md, ideas.md, research.md, outline.md, script.json]
+notes: >
+  Vertical 9:16: judge readability at phone size. Critics should also judge whether a viewer would send this to someone,
+  and whether the roast stays fair.

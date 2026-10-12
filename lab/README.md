@@ -30,3 +30,19 @@ Owner only (needs your terminal): `approve`, `feedback`. `publish` always refuse
 - Critics are AI sub-agents. They see frames, timings and transcripts but **can't hear** the audio or feel timing at speed. Your review is the real calibration.
 - Reference channels are studied from public info and your notes, not by downloading their videos.
 - Internal scores ≠ audience results. Real analytics come later (Tier C).
+
+
+## Production playbook (owner's Whiteboard Content Producer docs, adopted 2026-10-10)
+Before writing an attempt's outline:
+0. Roles (owner rule, 2026-10-10): the **video engineer** (Claude Code) makes every video. The **critics** only critique it
+   (`result.json`, never scripts or code). The engineer reads both critics' improvements, maps each one to a change in
+   outline.md, and builds the next attempt. Visual language: `references/style-guide.md` (critics get it as `style_guide.md`).
+   Channel format = 9:16 vertical: exercise `format: WhiteboardVertical`. In vertical there is no thumbnail shelf; build up with multi-icon visuals and `keep`.
+1. Topic: pick from `references/idea-bank.yaml` (prefer grade strong/moderate; pop-labels must be named honestly).
+2. Hook: a specific behavioural contradiction, second person, payoff promised in the order delivered.
+3. Anchor doodle: choose ONE from `references/doodle-bank.yaml` that appears early and returns changed at the end.
+4. Storyboard ≤15 spoken words per beat; mark each beat's power word (= visual cue); plan one breathing pause.
+5. Phases: group beats into 2–3 board phases. Beat `stay: true` keeps the visual on the left shelf (max 3 thumbnails); `wipe: true` starts a new phase (retention-rules R7/R11).
+6. Ending: answer + one action + share/comment line (relatable→share format).
+Gates still win: accuracy, no stick figures, never publish, human approval.
+Score: `lab score` = critics' 0–5 rubric scaled to /100; graduation needs ≥85 with every critical category ≥4.

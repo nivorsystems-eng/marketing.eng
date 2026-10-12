@@ -1,0 +1,13 @@
+{
+ "name": "sticker-crown",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "1024x1024",
+ "seed": 11,
+ "subject": "only a small shiny gold king's crown object by itself with a few sparkles; no person, no character, no face, no body",
+ "prompt": "Informal hand-drawn whiteboard explainer illustration, same art style as the reference images: clean smooth medium-heavy charcoal outlines (#2b2b2b) with rounded line ends, flat muted colour fills with one soft shadow tone, simple friendly shapes, soft flat material texture (no scribbles, no sketchy or doubled lines). Muted palette: blue-greys, warm greys, with at most one accent colour. only a small shiny gold king's crown object by itself with a few sparkles; no person, no character, no face, no body Single subject only, centred, fully visible with a margin around it, on a perfectly plain flat solid cream background (#f6f1e3); no scenery, no ground shadow beyond a faint contact shadow, no frame, no border, no paper texture, no UI. Absolutely no text, letters, numbers, labels or symbols that look like writing anywhere.",
+ "refs": [
+  "assets/refs/clean/everyday-life-relata-p3-5.png"
+ ],
+ "seconds": 7.3,
+ "created": "2026-10-11 01:38:45"
+}

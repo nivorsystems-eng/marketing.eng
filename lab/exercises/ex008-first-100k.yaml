@@ -1,0 +1,23 @@
+id: ex008-first-100k
+version: 1
+level: 13
+target_skills: [hook, accuracy, retention, shareability, layout, clarity]
+title: "Psychology of money: 'Your first $100K is the hardest (the math proves it)'"
+brief: >
+  Owner pivot (2026-10-11): psychology + money. Modeled on the reference Shorts channel @Prctical.Psychology, whose
+  biggest outliers are money/status topics ("Why Making $1,000,000 Is Easier", 673K views). Told our own way, with real math:
+  saving $500/month at ~8%/yr, each $100K milestone comes faster (≈11 → 6 → 4 → 3 years), and the psychology of why the
+  early years feel pointless (exponential growth bias, Stango & Zinman 2009). The opening frame IS the thumbnail: a big
+  caps header with one red accent word plus a small red parenthetical promise, and one bold hero image. Funny but honest:
+  no get-rich promises, returns labelled as assumptions, not guarantees. Format: Tinkerer hook → bold-art whiteboard scenes
+  → Tinkerer outro whose last frame matches the first (loop). Voice: Ryan Kurk.
+constraints:
+  duration_s: [35, 62]
+  words: [90, 155]
+  beats: [7, 12]
+  format: WhiteboardVertical
+  voice_choices: [kurk]
+deliverables: [brief.md, research.md, outline.md, script.json]
+notes: >
+  Critics: would the first frame stop a scroll as a thumbnail? Is the money math honest and clearly an assumption? Is it
+  funny enough? Would a viewer send it to a friend? Is the art crisp and big at phone size, inside the Shorts safe zone?

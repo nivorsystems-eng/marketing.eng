@@ -1,0 +1,606 @@
+{
+ "title": "Your First $100K Is the Hardest",
+ "voice": "kurk",
+ "speed": 1.2,
+ "music": "lofi-01",
+ "headline": {
+  "kicker": "",
+  "title": "YOUR FIRST $100K",
+  "hookOnly": true,
+  "thumb": {
+   "lines": [
+    "Your first $100K",
+    "is the *hardest*"
+   ],
+   "outro": true
+  }
+ },
+ "source": {
+  "url": "https://doi.org/10.1111/j.1540-6261.2009.01513.x",
+  "author": "Stango & Zinman (2009); own compound-interest math ($500/mo invested, ~8%/yr avg)"
+ },
+ "beats": [
+  {
+   "text": "Your first hundred K is the hardest money you'll ever make. Here's the math.",
+   "presenter": [
+    {
+     "expr": "idle"
+    },
+    {
+     "expr": "point",
+     "cue": "hardest"
+    },
+    {
+     "expr": "explain",
+     "cue": "math"
+    }
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "mp-cash-mountain",
+     "x": 720,
+     "y": 1000,
+     "w": 440,
+     "static": true
+    }
+   ],
+   "pause": 0.12,
+   "shot": "wide"
+  },
+  {
+   "text": "You open your investing app. Plus three dollars and twelve cents. Life-changing.",
+   "presenter": [
+    {
+     "expr": "phonelook"
+    },
+    {
+     "expr": "lookup",
+     "cue": "plus"
+    },
+    {
+     "expr": "skeptical",
+     "cue": "life-changing"
+    }
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "mp-phone-white",
+     "x": 680,
+     "y": 700,
+     "w": 440,
+     "cue": "plus",
+     "rot": -4,
+     "overlay": {
+      "text": "+$3.12",
+      "dx": 0,
+      "dy": -40,
+      "size": 120,
+      "color": "#2e9455"
+     }
+    },
+    {
+     "kind": "img",
+     "src": "sticker-skull",
+     "x": 820,
+     "y": 420,
+     "w": 150,
+     "cue": "life-changing",
+     "rot": 12,
+     "sfx": "boing"
+    }
+   ],
+   "pause": 0.12,
+   "shot": [
+    "medium",
+    "ots",
+    "close"
+   ]
+  },
+  {
+   "text": "Invest five hundred a month at about eight percent. First hundred K? Eleven years.",
+   "presenter": [
+    {
+     "expr": "cashfan"
+    },
+    {
+     "expr": "think",
+     "cue": "first"
+    },
+    {
+     "expr": "shocked",
+     "cue": "eleven"
+    }
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "mp-cash-stack",
+     "x": 760,
+     "y": 680,
+     "w": 300,
+     "cue": "five hundred",
+     "overlay": {
+      "text": "$500/MO",
+      "dx": 0,
+      "dy": -10,
+      "size": 84,
+      "color": "#ffffff"
+     }
+    },
+    {
+     "kind": "text",
+     "text": "~8%/yr average \u00b7 not guaranteed",
+     "cue": "eight percent",
+     "y": 300,
+     "size": 52
+    },
+    {
+     "kind": "slam",
+     "text": "11 YEARS",
+     "cue": "eleven years",
+     "y": 460,
+     "color": "#d2443a"
+    }
+   ],
+   "pause": 0.12,
+   "shot": [
+    "thirds",
+    "mcu"
+   ]
+  },
+  {
+   "text": "Second hundred K? Six. Third? Four. Fourth? Three.",
+   "presenter": [
+    {
+     "expr": "count1"
+    },
+    {
+     "expr": "count2",
+     "cue": "four"
+    },
+    {
+     "expr": "mindblown",
+     "cue": "three"
+    }
+   ],
+   "pops": [
+    {
+     "kind": "ladder",
+     "title": "YEARS PER $100K",
+     "max": 11,
+     "y": 0,
+     "bars": [
+      {
+       "label": "1st",
+       "value": 11,
+       "color": "#d2443a"
+      },
+      {
+       "label": "2nd",
+       "value": 6,
+       "color": "#e8a33a",
+       "cue": "six"
+      },
+      {
+       "label": "3rd",
+       "value": 4,
+       "color": "#8cc63f",
+       "cue": "four"
+      },
+      {
+       "label": "4th",
+       "value": 3,
+       "color": "#2e9455",
+       "cue": "three"
+      }
+     ]
+    }
+   ],
+   "pause": 0.12,
+   "shot": "wide"
+  },
+  {
+   "text": "Same five hundred. Done right. You didn't grind harder. Your money did.",
+   "presenter": [
+    {
+     "expr": "shrug"
+    },
+    {
+     "expr": "thumbsup",
+     "cue": "right"
+    },
+    {
+     "expr": "annoyed",
+     "cue": "grind"
+    },
+    {
+     "expr": "cashfan",
+     "cue": "money did"
+    }
+   ],
+   "shot": [
+    "thirds",
+    "mcu",
+    "medium",
+    "thirds"
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "mp-green-bars",
+     "x": 740,
+     "y": 640,
+     "w": 420,
+     "cue": "money did",
+     "sfx": "ding"
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Past about seventy-five K, open the app. Plus five hundred a month. Same as you.",
+   "presenter": [
+    {
+     "expr": "explain"
+    },
+    {
+     "expr": "phoneshow",
+     "cue": "open the app"
+    },
+    {
+     "expr": "excited",
+     "cue": "same as you"
+    }
+   ],
+   "shot": [
+    "wide",
+    "thirds",
+    "mcu"
+   ],
+   "pops": [
+    {
+     "kind": "slam",
+     "text": "$75K",
+     "cue": "seventy-five",
+     "y": 400,
+     "color": "#2e9455",
+     "hold": 1.6
+    },
+    {
+     "kind": "img",
+     "src": "mp-phone-white",
+     "x": 760,
+     "y": 700,
+     "w": 380,
+     "cue": "plus five hundred",
+     "rot": -4,
+     "sfx": "ding",
+     "overlay": {
+      "text": "+$500/mo",
+      "dx": 0,
+      "dy": -40,
+      "size": 96,
+      "color": "#2e9455"
+     }
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Why does it feel so slow early? Your brain pictures a straight line. It's a hockey stick.",
+   "presenter": [
+    {
+     "expr": "think"
+    },
+    {
+     "expr": "lookup",
+     "cue": "straight line"
+    },
+    {
+     "expr": "presentup",
+     "cue": "hockey stick"
+    }
+   ],
+   "shot": [
+    "mcu",
+    "thirds",
+    "thirds"
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "m100-brain-ruler",
+     "x": 740,
+     "y": 640,
+     "w": 330,
+     "cue": "brain",
+     "hold": 1.5
+    },
+    {
+     "kind": "img",
+     "src": "m100-hockey",
+     "x": 730,
+     "y": 680,
+     "w": 420,
+     "cue": "hockey stick",
+     "sfx": "swoosh_up"
+    }
+   ],
+   "pause": 0.35
+  },
+  {
+   "text": "You might be saying, eleven years? What am I supposed to do in the meantime?",
+   "presenter": [
+    {
+     "expr": "skeptical"
+    },
+    {
+     "expr": "walletempty",
+     "cue": "meantime"
+    }
+   ],
+   "shot": [
+    "close",
+    "medium"
+   ],
+   "pops": [],
+   "pause": 0.12,
+   "sfx": "scratch"
+  },
+  {
+   "text": "Here's the move. Earn more. Learn one skill people actually pay for.",
+   "presenter": [
+    {
+     "expr": "leanin"
+    },
+    {
+     "expr": "count1",
+     "cue": "earn more"
+    },
+    {
+     "expr": "presentup",
+     "cue": "skill"
+    }
+   ],
+   "shot": [
+    "mcu",
+    "thirds"
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "mp-grad-cap",
+     "x": 740,
+     "y": 700,
+     "w": 380,
+     "cue": "skill"
+    }
+   ],
+   "pause": 0.12,
+   "sfx": "riser"
+  },
+  {
+   "text": "Video editing. Tutoring. Reselling. Dog walking. Not a crypto course.",
+   "presenter": [
+    {
+     "expr": "count1",
+     "cue": "video"
+    },
+    {
+     "expr": "count2",
+     "cue": "tutoring"
+    },
+    {
+     "expr": "count3",
+     "cue": "reselling"
+    },
+    {
+     "expr": "armswide",
+     "cue": "dog"
+    },
+    {
+     "expr": "skeptical",
+     "cue": "crypto"
+    }
+   ],
+   "shot": [
+    "thirds"
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "mp-laptop-edit",
+     "x": 740,
+     "y": 640,
+     "w": 420,
+     "cue": "video"
+    },
+    {
+     "kind": "img",
+     "src": "mp-tutor",
+     "x": 740,
+     "y": 640,
+     "w": 360,
+     "cue": "tutoring"
+    },
+    {
+     "kind": "img",
+     "src": "mp-thrift",
+     "x": 740,
+     "y": 640,
+     "w": 350,
+     "cue": "reselling"
+    },
+    {
+     "kind": "img",
+     "src": "mp-dogwalk",
+     "x": 740,
+     "y": 640,
+     "w": 380,
+     "cue": "dog"
+    },
+    {
+     "kind": "img",
+     "src": "sticker-skull",
+     "x": 760,
+     "y": 600,
+     "w": 220,
+     "cue": "crypto",
+     "sfx": "boing"
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Keep your five hundred going. If the side gig adds five hundred more, invest that too.",
+   "presenter": [
+    {
+     "expr": "explain"
+    },
+    {
+     "expr": "cashfan",
+     "cue": "five hundred more"
+    }
+   ],
+   "shot": [
+    "wide",
+    "thirds"
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "mp-cash-stack",
+     "x": 740,
+     "y": 660,
+     "w": 260,
+     "cue": "five hundred going",
+     "overlay": {
+      "text": "$500/MO",
+      "dx": 0,
+      "dy": 0,
+      "size": 64,
+      "color": "#ffffff"
+     }
+    },
+    {
+     "kind": "img",
+     "src": "mp-money-bag",
+     "x": 740,
+     "y": 660,
+     "w": 380,
+     "cue": "invest that",
+     "sfx": "ding",
+     "overlay": {
+      "text": "$1,000/MO",
+      "dx": 0,
+      "dy": 60,
+      "size": 70,
+      "color": "#ffffff"
+     }
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "First hundred K? About six and a half years. Not eleven.",
+   "presenter": [
+    {
+     "expr": "think"
+    },
+    {
+     "expr": "excited",
+     "cue": "six and a half"
+    },
+    {
+     "expr": "grin",
+     "cue": "not eleven"
+    }
+   ],
+   "shot": [
+    "wide"
+   ],
+   "pops": [
+    {
+     "kind": "ladder",
+     "title": "YEARS TO $100K",
+     "max": 11,
+     "y": 0,
+     "bars": [
+      {
+       "label": "$500/mo",
+       "value": 11,
+       "color": "#d2443a"
+      },
+      {
+       "label": "$1,000/mo",
+       "value": 6.5,
+       "color": "#2e9455",
+       "cue": "six and a half"
+      }
+     ]
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Then automate it, stop checking the app, and let the curve cook.",
+   "presenter": [
+    {
+     "expr": "explain"
+    },
+    {
+     "expr": "flinch",
+     "cue": "stop checking"
+    },
+    {
+     "expr": "thumbsup",
+     "cue": "cook"
+    }
+   ],
+   "shot": [
+    "thirds",
+    "mcu"
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "m100-robot-piggy",
+     "x": 740,
+     "y": 660,
+     "w": 380,
+     "cue": "automate"
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Send this to the friend who says saving is pointless. Start them here.",
+   "presenter": [
+    {
+     "expr": "point",
+     "cue": "friend"
+    },
+    {
+     "expr": "grin",
+     "cue": "start them"
+    }
+   ],
+   "shot": [
+    "wide"
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "mp-cash-mountain",
+     "x": 720,
+     "y": 1000,
+     "w": 440,
+     "cue": "start them"
+    }
+   ],
+   "pause": 0.12
+  }
+ ]
+}

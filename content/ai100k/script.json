@@ -1,0 +1,496 @@
+{
+ "title": "The $100K/Month AI Blueprint",
+ "host": "vance",
+ "voice": "fenrir",
+ "speed": 1.1,
+ "music": "lofi-01",
+ "headline": {
+  "kicker": "",
+  "title": "$100K/MONTH WITH AI",
+  "hookOnly": true,
+  "thumb": {
+   "lines": [
+    "$100K a month",
+    "with AI: the *real* plan"
+   ],
+   "accent": "#d2443a",
+   "outro": true
+  }
+ },
+ "source": {
+  "url": "https://vidiq.com/blog/post/how-much-does-youtube-pay-per-view/",
+  "author": "Shorts RPM ~$0.03\u20130.15/1k views (2026 estimates); $100K/$0.05 per 1k = 2B views; 2,000\u00d7$50 = $100K (example)"
+ },
+ "beats": [
+  {
+   "text": "Everyone wants a hundred K a month with AI. Here's what it actually takes.",
+   "presenter": [
+    {
+     "expr": "smirk"
+    },
+    {
+     "expr": "point",
+     "cue": "actually"
+    }
+   ],
+   "shot": [
+    "wide",
+    "medium"
+   ],
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "vb-aidesk",
+     "y": 0,
+     "static": true
+    }
+   ],
+   "pause": 0.12,
+   "act": [
+    {
+     "move": "walk",
+     "to": 520,
+     "cue": "hundred"
+    }
+   ]
+  },
+  {
+   "text": "First, the bad news. Shorts pay about five cents per thousand views.",
+   "presenter": [
+    {
+     "expr": "stop"
+    },
+    {
+     "expr": "phoneshow",
+     "cue": "five cents"
+    }
+   ],
+   "shot": [
+    "mcu",
+    "thirds"
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "mp-phone-white",
+     "cue": "five cents",
+     "x": 740,
+     "y": 640,
+     "w": 380,
+     "burst": true,
+     "rot": -4,
+     "overlay": {
+      "text": "$0.05",
+      "dx": 0,
+      "dy": -40,
+      "size": 110,
+      "color": "#d2443a"
+     }
+    },
+    {
+     "kind": "text",
+     "text": "per 1,000 views \u00b7 typical 2026 estimates",
+     "cue": "thousand",
+     "y": 330,
+     "size": 50
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "So a hundred K from ads alone? That's two billion views. Every month.",
+   "presenter": [
+    {
+     "expr": "think"
+    },
+    {
+     "expr": "shocked",
+     "cue": "two billion"
+    },
+    {
+     "expr": "facepalm",
+     "cue": "every month"
+    }
+   ],
+   "shot": [
+    "medium",
+    "mcu",
+    "close"
+   ],
+   "pops": [
+    {
+     "kind": "slam",
+     "text": "2 BILLION VIEWS",
+     "cue": "two billion",
+     "y": 470,
+     "color": "#d2443a",
+     "size": 150,
+     "hold": 2.2
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Which is why the real money was never the views. It's what they lead to.",
+   "presenter": [
+    {
+     "expr": "adjust"
+    },
+    {
+     "expr": "presentup",
+     "cue": "lead to"
+    }
+   ],
+   "shot": [
+    "thirds",
+    "medium"
+   ],
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "vh-study",
+     "y": 0,
+     "cue": "real money",
+     "hero": true
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Pillar one. AI does the research and finds topics people already pay to learn.",
+   "presenter": [
+    {
+     "expr": "count1",
+     "cue": "pillar one"
+    },
+    {
+     "expr": "turnright",
+     "cue": "topics"
+    }
+   ],
+   "shot": [
+    "thirds",
+    "thirds"
+   ],
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "vb-aidesk",
+     "y": 0,
+     "cue": "pillar one"
+    },
+    {
+     "kind": "img",
+     "src": "vp-dashboard",
+     "cue": "topics",
+     "x": 740,
+     "y": 620,
+     "w": 420,
+     "burst": true
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Pillar two. AI makes the content. Scripts, visuals, voice. You direct, it builds.",
+   "presenter": [
+    {
+     "expr": "count2",
+     "cue": "pillar two"
+    },
+    {
+     "expr": "explain",
+     "cue": "scripts"
+    },
+    {
+     "expr": "smirk",
+     "cue": "you direct"
+    }
+   ],
+   "shot": [
+    "thirds",
+    "mcu",
+    "thirds"
+   ],
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "vb-studio",
+     "y": 0,
+     "cue": "pillar two"
+    },
+    {
+     "kind": "img",
+     "src": "vp-robot",
+     "cue": "content",
+     "x": 740,
+     "y": 620,
+     "w": 330,
+     "burst": true
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Pillar three. Retention. Hook them in one second, then hit them with something new every two.",
+   "presenter": [
+    {
+     "expr": "count3",
+     "cue": "pillar three"
+    },
+    {
+     "expr": "point",
+     "cue": "hook"
+    }
+   ],
+   "shot": [
+    "thirds",
+    "medium"
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "vp-stopwatch",
+     "cue": "one second",
+     "x": 740,
+     "y": 620,
+     "w": 360,
+     "burst": true
+    },
+    {
+     "kind": "slam",
+     "text": "1 SECOND",
+     "cue": "one second",
+     "y": 470,
+     "color": "#c98a00",
+     "hold": 1.4
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Because watch time is what pushes you to millions of people.",
+   "presenter": [
+    {
+     "expr": "presentup"
+    },
+    {
+     "expr": "shrug",
+     "cue": "millions"
+    }
+   ],
+   "shot": [
+    "wide"
+   ],
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "vh-stage",
+     "y": 0,
+     "cue": "watch time",
+     "hero": true
+    },
+    {
+     "kind": "music",
+     "cue": "watch time",
+     "gain": 1.6,
+     "hold": 2.2,
+     "y": 0
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Pillar four. You sell something. A product, a course, a link that pays you.",
+   "presenter": [
+    {
+     "expr": "count4",
+     "cue": "pillar four"
+    },
+    {
+     "expr": "money",
+     "cue": "pays you"
+    }
+   ],
+   "shot": [
+    "thirds",
+    "thirds"
+   ],
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "vb-penthouse",
+     "y": 0,
+     "cue": "pillar four"
+    },
+    {
+     "kind": "img",
+     "src": "vp-product",
+     "cue": "product",
+     "x": 740,
+     "y": 620,
+     "w": 320,
+     "burst": true
+    },
+    {
+     "kind": "img",
+     "src": "vp-cash",
+     "cue": "pays you",
+     "x": 740,
+     "y": 620,
+     "w": 300,
+     "burst": true,
+     "sfx": "chaching"
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Do the math. Two thousand sales at fifty bucks is a hundred K.",
+   "presenter": [
+    {
+     "expr": "watchcheck"
+    },
+    {
+     "expr": "thumbsup",
+     "cue": "hundred"
+    }
+   ],
+   "shot": [
+    "mcu",
+    "wide"
+   ],
+   "pops": [
+    {
+     "kind": "slam",
+     "text": "2,000 \u00d7 $50 = $100K",
+     "cue": "hundred",
+     "y": 470,
+     "color": "#2e9455",
+     "size": 120,
+     "hold": 2.4,
+     "sfx": "chaching"
+    },
+    {
+     "kind": "text",
+     "text": "example math \u00b7 not a guarantee",
+     "cue": "two thousand",
+     "y": 640,
+     "size": 50
+    },
+    {
+     "kind": "rain",
+     "cue": "hundred",
+     "y": 0,
+     "hold": 2.4
+    },
+    {
+     "kind": "music",
+     "cue": "hundred",
+     "gain": 2.0,
+     "hold": 2.4,
+     "y": 0
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "So the views don't pay you. The system behind them does.",
+   "presenter": [
+    {
+     "expr": "smirk"
+    },
+    {
+     "expr": "lean",
+     "cue": "system"
+    }
+   ],
+   "shot": [
+    "close",
+    "medium"
+   ],
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "vh-server",
+     "y": 0,
+     "cue": "system",
+     "hero": true
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Or keep posting AI cat videos for five cents. Your call.",
+   "presenter": [
+    {
+     "expr": "laugh"
+    },
+    {
+     "expr": "turnright",
+     "cue": "cat"
+    },
+    {
+     "expr": "shrug",
+     "cue": "your call"
+    }
+   ],
+   "shot": [
+    "thirds",
+    "mcu"
+   ],
+   "sfx": "scratch",
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "vb-studio",
+     "y": 0,
+     "cue": "or keep"
+    },
+    {
+     "kind": "img",
+     "src": "vp-catphone",
+     "cue": "cat",
+     "x": 740,
+     "y": 620,
+     "w": 280,
+     "burst": true,
+     "sfx": "boing"
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Comment blueprint, and tell me which pillar you're starting with.",
+   "presenter": [
+    {
+     "expr": "point",
+     "cue": "comment"
+    },
+    {
+     "expr": "wave",
+     "cue": "starting"
+    }
+   ],
+   "shot": [
+    "wide"
+   ],
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "vb-aidesk",
+     "y": 0,
+     "cue": "comment"
+    }
+   ],
+   "pause": 0.12,
+   "act": [
+    {
+     "move": "walk",
+     "to": 540,
+     "cue": "comment"
+    }
+   ]
+  }
+ ]
+}

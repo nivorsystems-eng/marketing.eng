@@ -8,7 +8,12 @@ from pathlib import Path
 
 from . import config, core, evidence, qa
 
-VISUAL_TYPES = {"title", "icon", "stat", "compare", "list", "myth", "icons", "curve", "keep"}
+VISUAL_TYPES = {"title", "icon", "stat", "compare", "list", "myth", "icons", "curve", "bars", "blank", "keep"}
+# Owner preference (2026-10-10): NO stick figures in channel videos. The "character" visual is the old stick-figure
+# rig, so the lab rejects it. Illustrated characters (host/partner, style guide §4) ARE approved (owner, 2026-10-10)
+# and will arrive as a NEW visual type; never lift this ban to get them.
+ELEVEN_VOICES = {"josh", "kurk"}  # must match the engine "eleven" voices in scripts/tts.py
+BANNED_VISUALS = {"character": "the owner does not want stick figures in videos"}
 
 
 def _words(text: str) -> int:
@@ -30,7 +35,9 @@ def validate_script(script: dict, ex: dict) -> list[str]:
         if not (b.get("text") or "").strip():
             errs.append(f"beat {i}: empty text")
         v = b.get("visual")
-        if v and v.get("type") not in VISUAL_TYPES:
+        if v and v.get("type") in BANNED_VISUALS:
+            errs.append(f"beat {i}: '{v['type']}' is not allowed: {BANNED_VISUALS[v['type']]}")
+        elif v and v.get("type") not in VISUAL_TYPES:
             errs.append(f"beat {i}: unknown visual type {v.get('type')!r}")
     n = sum(_words(b.get("text", "")) for b in beats)
     lo, hi = c.get("words", [0, 10_000])
@@ -65,14 +72,14 @@ def build(conn, run_id: str, n: int, final: bool = False, log=print) -> dict:
     slug = re.sub(r"[^a-z0-9-]+", "-", f"{run_id}-a{n}".lower())
     pub = d / "public"
     (pub / "content" / slug).mkdir(parents=True, exist_ok=True)
-    for shared in ("sfx", "fonts"):
+    for shared in ("sfx", "fonts", "music", "frames", "assets"):
         link = pub / shared
         if not link.exists():
             link.symlink_to(config.REPO / "public" / shared)
 
-    def step(name: str, cmd: list[str], timeout: float | None = None, env: dict | None = None):
+    def step(name: str, cmd: list[str], timeout: float | None = None, env: dict | None = None, network: bool = False):
         log(f"  · {name}…")
-        r = core.tool(conn, run_id, n, name, cmd, timeout, env)
+        r = core.tool(conn, run_id, n, name, cmd, timeout, env, network=network)
         if r.returncode != 0:
             core.set_attempt_status(conn, run_id, n, "failed")
             raise core.LabError(f"{name} failed (exit {r.returncode}):\n{(r.stderr or r.stdout)[-1500:]}")
@@ -81,8 +88,10 @@ def build(conn, run_id: str, n: int, final: bool = False, log=print) -> dict:
     try:
         # 2. narration (Kokoro/Piper, local)
         out = pub / "content" / slug
-        step("tts", [str(config.VENV_PY), "scripts/tts.py", slug, "--script", str(d / "script.json"), "--out", str(out)],
-             env={"OMP_NUM_THREADS": "2"})
+        eleven = script.get("voice") in ELEVEN_VOICES
+        step("tts-eleven" if eleven else "tts",
+             [str(config.VENV_PY), "scripts/tts.py", slug, "--script", str(d / "script.json"), "--out", str(out)],
+             env={"OMP_NUM_THREADS": "2"}, network=eleven)
         timeline = json.loads((out / "timeline.json").read_text())
         core.record_artifact(conn, run_id, n, "voice", out / "voice.wav", "scripts/tts.py")
         core.record_artifact(conn, run_id, n, "timeline", out / "timeline.json", "scripts/tts.py")
@@ -99,11 +108,18 @@ def build(conn, run_id: str, n: int, final: bool = False, log=print) -> dict:
         step("render", ["npx", "remotion", "render", str(bundle), comp, str(video), f"--props={json.dumps({'slug': slug})}",
                         f"--scale={1 if final else 0.5}", "--concurrency=1", "--log=warn"])
         core.record_artifact(conn, run_id, n, kind, video, f"remotion render {comp} scale={1 if final else 0.5}")
+        # owner wants every render in out/: copy it there under a readable name (the lab copy stays the checksummed original)
+        ex_id = core.get_run(conn, run_id)["exercise_id"]
+        out_copy = config.REPO / "out" / f"{ex_id}-a{n}-{kind}.mp4"
+        shutil.copyfile(video, out_copy)
+        log(f"  · copied to {out_copy.relative_to(config.REPO)}")
 
         # 4. deterministic QA
         log("  · qa…")
         lo, hi = ex.get("constraints", {}).get("duration_s", [40, 75])
-        report = qa.analyze(video, d, qa.Spec(min_s=lo, max_s=hi, timeline_s=timeline["duration"]))
+        vertical = comp == "WhiteboardVertical"  # 9:16 Shorts (1080×1920)
+        report = qa.analyze(video, d, qa.Spec(width=1080 if vertical else 1920, height=1920 if vertical else 1080,
+                                              min_s=lo, max_s=hi, timeline_s=timeline["duration"]))
         (d / "qa.json").write_text(json.dumps(report.to_json(), indent=1))
         core.record_artifact(conn, run_id, n, "qa", d / "qa.json", "lab/qa.py")
 
@@ -112,6 +128,7 @@ def build(conn, run_id: str, n: int, final: bool = False, log=print) -> dict:
         ev = d / "evidence"
         frames = evidence.extract_frames(video, timeline, ev / "frames", d)
         sheet = evidence.contact_sheet(ev / "frames", frames, ev / "contact_sheet.png", d)
+        evidence.motion_strips(video, timeline, ev / "frames", d)
         metrics = evidence.pacing_metrics(timeline)
         (ev / "metrics.json").write_text(json.dumps(metrics, indent=1))
         shutil.copy(out / "timeline.json", ev / "timeline.json")
@@ -150,13 +167,15 @@ def critic_pack(conn, run_id: str, n: int, critic: str) -> Path:
     shutil.copy(rub, pack / "rubric.yaml")
     prompt = core.critic_path(critic, 1)
     shutil.copy(prompt, pack / "critic_prompt.md")
+    shutil.copy(config.LAB / "references" / "style-guide.md", pack / "style_guide.md")  # both critics judge against it
     if critic == "script-critic":
         files = [f for f in ("brief.md", "research.md", "outline.md", "script.json") if (d / f).exists()]
         for f in files:
             shutil.copy(d / f, pack / f)
         shutil.copy(config.LAB / "originality" / "registry.yaml", pack / "originality_registry.yaml")
         shutil.copy(config.LAB / "references" / "catalog.yaml", pack / "reference_catalog.yaml")
-        files += ["originality_registry.yaml", "reference_catalog.yaml"]
+        shutil.copy(config.LAB / "references" / "genz-voice.md", pack / "genz_voice.md")
+        files += ["originality_registry.yaml", "reference_catalog.yaml", "style_guide.md", "genz_voice.md"]
     elif critic == "video-critic":
         ev = d / "evidence"
         files = ["contact_sheet.png", "timeline.json", "metrics.json", "stt.json"]
@@ -164,7 +183,7 @@ def critic_pack(conn, run_id: str, n: int, critic: str) -> Path:
             shutil.copy(ev / f, pack / f)
         shutil.copytree(ev / "frames", pack / "frames")
         shutil.copy(d / "qa.json", pack / "qa.json")
-        files += ["frames/ (individual timestamped frames)", "qa.json"]
+        files += ["frames/ (individual timestamped frames; frames/motion_*.png = 6-frame strips of each visual's first 1.6 s, showing how it animates in)", "qa.json", "style_guide.md"]
     else:
         raise core.LabError(f"unknown critic {critic}")
     for p in pack.rglob("*"):

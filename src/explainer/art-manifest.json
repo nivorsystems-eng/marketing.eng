@@ -1,0 +1,526 @@
+{
+ "baseball": {
+  "w": 660,
+  "h": 893
+ },
+ "brain-empty": {
+  "w": 683,
+  "h": 799
+ },
+ "brain-gap": {
+  "w": 711,
+  "h": 568
+ },
+ "brain-hooks": {
+  "w": 744,
+  "h": 566
+ },
+ "clipboard": {
+  "w": 532,
+  "h": 750
+ },
+ "hook-chat": {
+  "w": 639,
+  "h": 704
+ },
+ "host-phone": {
+  "w": 659,
+  "h": 948
+ },
+ "host-relieved": {
+  "w": 562,
+  "h": 948
+ },
+ "host-thinking": {
+  "w": 474,
+  "h": 948
+ },
+ "host-worried": {
+  "w": 474,
+  "h": 948
+ },
+ "lx-bags": {
+  "w": 1056,
+  "h": 871
+ },
+ "lx-bg-beach": {
+  "w": 1024,
+  "h": 1792
+ },
+ "lx-bg-closet": {
+  "w": 1024,
+  "h": 1792
+ },
+ "lx-bg-driveway": {
+  "w": 1024,
+  "h": 1792
+ },
+ "lx-bg-firstclass": {
+  "w": 1024,
+  "h": 1792
+ },
+ "lx-bg-mansion": {
+  "w": 1024,
+  "h": 1792
+ },
+ "lx-bg-penthouse": {
+  "w": 1024,
+  "h": 1792
+ },
+ "lx-bg-rooftop": {
+  "w": 1024,
+  "h": 1792
+ },
+ "lx-blackcard": {
+  "w": 895,
+  "h": 659
+ },
+ "lx-carkey": {
+  "w": 507,
+  "h": 986
+ },
+ "lx-chain": {
+  "w": 765,
+  "h": 641
+ },
+ "lx-champagne": {
+  "w": 813,
+  "h": 1160
+ },
+ "lx-giftcar": {
+  "w": 1106,
+  "h": 960
+ },
+ "lx-jetski": {
+  "w": 950,
+  "h": 497
+ },
+ "lx-partner-bags": {
+  "w": 588,
+  "h": 900
+ },
+ "lx-partner-cheers": {
+  "w": 355,
+  "h": 899
+ },
+ "lx-partner-selfie": {
+  "w": 521,
+  "h": 904
+ },
+ "lx-partner-wave": {
+  "w": 403,
+  "h": 899
+ },
+ "lx-partner-wow": {
+  "w": 329,
+  "h": 900
+ },
+ "lx-partner": {
+  "w": 329,
+  "h": 899
+ },
+ "lx-sneakers": {
+  "w": 1056,
+  "h": 831
+ },
+ "lx-sportscar": {
+  "w": 1287,
+  "h": 436
+ },
+ "lx-steak": {
+  "w": 1209,
+  "h": 1024
+ },
+ "lx-sunglasses": {
+  "w": 1047,
+  "h": 429
+ },
+ "lx-sushi": {
+  "w": 1409,
+  "h": 755
+ },
+ "lx-suv": {
+  "w": 1132,
+  "h": 731
+ },
+ "lx-tickets": {
+  "w": 1066,
+  "h": 988
+ },
+ "lx-watch": {
+  "w": 724,
+  "h": 1244
+ },
+ "lx-yacht": {
+  "w": 1100,
+  "h": 518
+ },
+ "lx2-beach": {
+  "w": 1024,
+  "h": 1792
+ },
+ "lx2-closet": {
+  "w": 1024,
+  "h": 1792
+ },
+ "lx2-driveway-a": {
+  "w": 1024,
+  "h": 1792
+ },
+ "lx2-driveway-b": {
+  "w": 1024,
+  "h": 1792
+ },
+ "lx2-mansion": {
+  "w": 1024,
+  "h": 1792
+ },
+ "lx2-penthouse-a": {
+  "w": 1024,
+  "h": 1792
+ },
+ "lx2-penthouse-b": {
+  "w": 1024,
+  "h": 1792
+ },
+ "lx2-rooftop": {
+  "w": 1024,
+  "h": 1792
+ },
+ "m100-brain-ruler": {
+  "w": 943,
+  "h": 1263
+ },
+ "m100-calendar": {
+  "w": 740,
+  "h": 1194
+ },
+ "m100-hockey": {
+  "w": 913,
+  "h": 995
+ },
+ "m100-money-tree": {
+  "w": 1051,
+  "h": 1305
+ },
+ "m100-mountain": {
+  "w": 1162,
+  "h": 1275
+ },
+ "m100-phone": {
+  "w": 677,
+  "h": 1187
+ },
+ "m100-robot-piggy": {
+  "w": 977,
+  "h": 1114
+ },
+ "m100-rocket": {
+  "w": 748,
+  "h": 1303
+ },
+ "m100-snowball-big": {
+  "w": 997,
+  "h": 1102
+ },
+ "m100-snowball-roll": {
+  "w": 1068,
+  "h": 1160
+ },
+ "m100-snowball-small": {
+  "w": 516,
+  "h": 565
+ },
+ "m100-sprout-pot": {
+  "w": 880,
+  "h": 912
+ },
+ "marker": {
+  "w": 626,
+  "h": 599,
+  "tip": [
+   34,
+   577
+  ]
+ },
+ "mg-camera": {
+  "w": 558,
+  "h": 383
+ },
+ "mg-check": {
+  "w": 583,
+  "h": 598
+ },
+ "mg-eraser": {
+  "w": 576,
+  "h": 541
+ },
+ "mg-praise-vs-crit": {
+  "w": 852,
+  "h": 431
+ },
+ "mg-redpen": {
+  "w": 742,
+  "h": 643
+ },
+ "mg-scribble": {
+  "w": 554,
+  "h": 401
+ },
+ "mg-trophy": {
+  "w": 541,
+  "h": 647
+ },
+ "mg-typewriter": {
+  "w": 696,
+  "h": 553
+ },
+ "mp-bike-fix": {
+  "w": 1113,
+  "h": 894
+ },
+ "mp-bill": {
+  "w": 1143,
+  "h": 1007
+ },
+ "mp-bills-paid": {
+  "w": 866,
+  "h": 972
+ },
+ "mp-car": {
+  "w": 1290,
+  "h": 603
+ },
+ "mp-cart": {
+  "w": 979,
+  "h": 1080
+ },
+ "mp-cash-mountain": {
+  "w": 889,
+  "h": 1245
+ },
+ "mp-cash-rain": {
+  "w": 908,
+  "h": 1323
+ },
+ "mp-cash-register": {
+  "w": 932,
+  "h": 976
+ },
+ "mp-cash-stack": {
+  "w": 639,
+  "h": 1097
+ },
+ "mp-coffee": {
+  "w": 806,
+  "h": 1002
+ },
+ "mp-coin-big": {
+  "w": 799,
+  "h": 845
+ },
+ "mp-coin-pile": {
+  "w": 588,
+  "h": 441
+ },
+ "mp-credit-card": {
+  "w": 839,
+  "h": 577
+ },
+ "mp-dogwalk": {
+  "w": 789,
+  "h": 1005
+ },
+ "mp-grad-cap": {
+  "w": 1039,
+  "h": 1068
+ },
+ "mp-green-bars": {
+  "w": 899,
+  "h": 1053
+ },
+ "mp-jar": {
+  "w": 722,
+  "h": 1128
+ },
+ "mp-keys": {
+  "w": 684,
+  "h": 1015
+ },
+ "mp-laptop-edit": {
+  "w": 1167,
+  "h": 1055
+ },
+ "mp-money-bag": {
+  "w": 887,
+  "h": 1070
+ },
+ "mp-phone-white": {
+  "w": 791,
+  "h": 1293
+ },
+ "mp-room-broke": {
+  "w": 1024,
+  "h": 1792
+ },
+ "mp-room-nice": {
+  "w": 1024,
+  "h": 1792
+ },
+ "mp-social": {
+  "w": 718,
+  "h": 1108
+ },
+ "mp-sticky": {
+  "w": 773,
+  "h": 751
+ },
+ "mp-suitcase": {
+  "w": 652,
+  "h": 1152
+ },
+ "mp-thrift": {
+  "w": 886,
+  "h": 1107
+ },
+ "mp-tickets": {
+  "w": 1069,
+  "h": 971
+ },
+ "mp-tutor": {
+  "w": 944,
+  "h": 1072
+ },
+ "phone-down": {
+  "w": 573,
+  "h": 594
+ },
+ "phone-lowbattery": {
+  "w": 468,
+  "h": 732
+ },
+ "speech-echo": {
+  "w": 850,
+  "h": 351
+ },
+ "statcard": {
+  "w": 546,
+  "h": 759
+ },
+ "sticker-alert": {
+  "w": 644,
+  "h": 631
+ },
+ "sticker-crown": {
+  "w": 421,
+  "h": 313
+ },
+ "sticker-eyes": {
+  "w": 475,
+  "h": 261
+ },
+ "sticker-fire": {
+  "w": 338,
+  "h": 439
+ },
+ "sticker-loop": {
+  "w": 559,
+  "h": 539
+ },
+ "sticker-skull": {
+  "w": 354,
+  "h": 399
+ },
+ "sticker-star": {
+  "w": 471,
+  "h": 416
+ },
+ "sticker-sweat": {
+  "w": 301,
+  "h": 472
+ },
+ "storybook": {
+  "w": 817,
+  "h": 523
+ },
+ "thought-fading": {
+  "w": 760,
+  "h": 747
+ },
+ "tv": {
+  "w": 640,
+  "h": 613
+ },
+ "vb-aidesk": {
+  "w": 1024,
+  "h": 1792
+ },
+ "vb-penthouse": {
+  "w": 1024,
+  "h": 1792
+ },
+ "vb-server": {
+  "w": 1024,
+  "h": 1792
+ },
+ "vb-stage": {
+  "w": 1024,
+  "h": 1792
+ },
+ "vb-studio": {
+  "w": 1024,
+  "h": 1792
+ },
+ "vb-study": {
+  "w": 1024,
+  "h": 1792
+ },
+ "vh-aidesk": {
+  "w": 1024,
+  "h": 1792
+ },
+ "vh-server": {
+  "w": 1024,
+  "h": 1792
+ },
+ "vh-stage": {
+  "w": 1024,
+  "h": 1792
+ },
+ "vh-studio": {
+  "w": 1024,
+  "h": 1792
+ },
+ "vh-study": {
+  "w": 1024,
+  "h": 1792
+ },
+ "vp-cash": {
+  "w": 523,
+  "h": 815
+ },
+ "vp-catphone": {
+  "w": 446,
+  "h": 775
+ },
+ "vp-dashboard": {
+  "w": 607,
+  "h": 581
+ },
+ "vp-product": {
+  "w": 559,
+  "h": 798
+ },
+ "vp-robot": {
+  "w": 554,
+  "h": 889
+ },
+ "vp-screen": {
+  "w": 594,
+  "h": 661
+ },
+ "vp-stopwatch": {
+  "w": 766,
+  "h": 751
+ }
+}

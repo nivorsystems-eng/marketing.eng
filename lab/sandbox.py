@@ -81,3 +81,16 @@ def run(cmd: list[str], workdir: Path, timeout_s: float, env: dict | None = None
         return Result(p.returncode, p.stdout, p.stderr, time.monotonic() - started, False)
     except subprocess.TimeoutExpired as e:
         return Result(-9, e.stdout or "" if isinstance(e.stdout, str) else "", "timeout", time.monotonic() - started, True)
+
+
+def run_networked(cmd: list[str], timeout_s: float, env: dict | None = None) -> Result:
+    """Allow-listed network tools only (see core.tool). Not sandboxed: the ElevenLabs CLI needs the owner's
+    login (~/.config) and the internet. The command itself is our own trusted script."""
+    started = time.monotonic()
+    proc_env = dict(os.environ)
+    proc_env.update(env or {})
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_s, env=proc_env, cwd=config.REPO)
+        return Result(p.returncode, p.stdout, p.stderr, time.monotonic() - started, False)
+    except subprocess.TimeoutExpired:
+        return Result(-9, "", "timeout", time.monotonic() - started, True)

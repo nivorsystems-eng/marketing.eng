@@ -46,7 +46,14 @@ VOICES = {
     "ryan": {"engine": "piper", "model": "en_US-ryan-high.onnx", "desc": "[piper] US male"},
     "amy": {"engine": "piper", "model": "en_US-amy-medium.onnx", "desc": "[piper] US female"},
     "alan": {"engine": "piper", "model": "en_GB-alan-medium.onnx", "desc": "[piper] UK male"},
+    # ElevenLabs (network, paid): runs through the official `elevenlabs` CLI and the owner's CLI login.
+    "josh": {"engine": "eleven", "id": "TxGEqnHWrfWFTfGW9XjX", "desc": "[elevenlabs] Josh, young US male, deep & casual"},
+    # owner: "it feels dead" → lower stability + higher style = more varied, expressive delivery for the Tinkerer
+    "kurk": {"engine": "eleven", "id": "rU18Fk3uSDhmg5Xh41o4", "desc": "[elevenlabs] Ryan Kurk, pleasant & smooth young US male (Tinkerer host)",
+             "settings": {"stability": 0.28, "similarity_boost": 0.8, "style": 0.62}},
 }
+ELEVEN_MODEL = "eleven_multilingual_v2"
+ELEVEN_CACHE = ROOT / "lab" / ".cache" / "eleven"  # responses cached by content hash: rebuilds never re-bill
 DEFAULT_VOICE = "michael"
 
 SENTENCE_GAP = 0.14  # seconds of silence between sentences inside a beat
@@ -143,6 +150,59 @@ def kokoro_words(kok, text: str, timings, offset: float) -> list[dict]:
     return word_times(text, offset + s0, offset + s1)
 
 
+def eleven_words(text: str, al: dict, offset: float) -> list[dict]:
+    """ElevenLabs returns per-character timings; group them back into the script's words."""
+    chars, t0, t1 = al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
+    out, cur = [], None
+    for c, a, b in zip(chars, t0, t1):
+        if c.isspace():
+            if cur:
+                out.append(cur); cur = None
+            continue
+        if cur is None:
+            cur = {"w": "", "start": a, "end": b}
+        cur["w"] += c
+        if c.isalnum():
+            cur["end"] = b
+    if cur:
+        out.append(cur)
+    if len(out) != len(text.split()):
+        print(f"    (eleven word mismatch {len(out)} vs {len(text.split())} — estimating: {text[:50]!r})")
+        return word_times(text, offset + (t0[0] if t0 else 0), offset + (t1[-1] if t1 else 0))
+    return [{"w": w, "start": round(offset + o["start"], 3), "end": round(offset + o["end"], 3)} for w, o in zip(text.split(), out)]
+
+
+def eleven_gen(v: dict, speed: float):
+    import base64, hashlib, shutil, subprocess
+    cli = shutil.which("elevenlabs")
+    if not cli:
+        sys.exit("ElevenLabs CLI not found: npm install -g @elevenlabs/cli")
+    ELEVEN_CACHE.mkdir(parents=True, exist_ok=True)
+
+    def gen(text: str, cursor: float):
+        # CLI 1.4: voice_id and output_format are flags (path/query params); the JSON body holds only body fields.
+        body = {"text": text, "model_id": ELEVEN_MODEL,
+                "voice_settings": {**{"stability": 0.45, "similarity_boost": 0.8, "style": 0.3}, **v.get("settings", {}), "speed": speed}}
+        key = hashlib.sha256(json.dumps({**body, "voice_id": v["id"], "fmt": "pcm_24000"}, sort_keys=True).encode()).hexdigest()[:24]
+        f = ELEVEN_CACHE / f"{key}.json"
+        if f.exists():
+            data = json.loads(f.read_text())
+        else:
+            r = subprocess.run([cli, "text-to-speech", "convert_with_timestamps", "--voice-id", v["id"], "--output-format", "pcm_24000",
+                                "--format", "json", "--no-extract", "--json", "-"],
+                               input=json.dumps(body), capture_output=True, text=True, timeout=180)
+            if r.returncode != 0:
+                sys.exit(f"elevenlabs failed (exit {r.returncode}): {(r.stderr or r.stdout)[-600:]}\n"
+                         "If not logged in, run:  elevenlabs auth login")
+            data = json.loads(r.stdout)
+            if "audio_base64" not in data:  # the CLI can exit 0 with an error body; never cache that
+                sys.exit(f"elevenlabs returned no audio: {r.stdout[-600:]}")
+            f.write_text(json.dumps(data))
+        audio = np.frombuffer(base64.b64decode(data["audio_base64"]), dtype="<i2").astype(np.float32) / 32768
+        return audio, eleven_words(text, data.get("alignment") or data.get("normalized_alignment"), cursor)
+    return gen
+
+
 def synth_beats(script: dict, vname: str):
     """Yields (audio float32, words) per beat, plus the sample rate."""
     v = VOICES[vname]
@@ -156,6 +216,9 @@ def synth_beats(script: dict, vname: str):
             audio, sr_, timings = kok.create_timed(text, voice=v["id"], speed=speed, lang="en-us")
             return audio.astype(np.float32), kokoro_words(kok, text, timings, cursor)
         return gen, sr
+
+    if v["engine"] == "eleven":
+        return eleven_gen(v, speed), 24000
 
     from piper import PiperVoice, SynthesisConfig
     voice = PiperVoice.load(str(VOICE_DIR / v["model"]))
@@ -176,6 +239,33 @@ def synth_beats(script: dict, vname: str):
                 c += SENTENCE_GAP
         return np.concatenate(chunks), words
     return gen, sr
+
+
+RHUBARB = ROOT / "tools" / "Rhubarb-Lip-Sync-1.13.0-Linux" / "rhubarb"
+
+
+def visemes_for(wav: Path, dialog: str, fps: int = 30) -> str | None:
+    """Rhubarb Lip Sync → one mouth-shape letter (A–H, X) per frame. None if Rhubarb isn't installed."""
+    import shutil, subprocess, tempfile
+    exe = RHUBARB if RHUBARB.exists() else shutil.which("rhubarb")
+    if not exe:
+        print("  (rhubarb not found: lip sync falls back to open/closed)")
+        return None
+    with tempfile.TemporaryDirectory() as td:
+        dlg = Path(td) / "dialog.txt"
+        dlg.write_text(dialog)
+        out = Path(td) / "lips.json"
+        r = subprocess.run([str(exe), "-f", "json", "-d", str(dlg), str(wav), "-o", str(out), "-q"], capture_output=True, text=True)
+        if r.returncode != 0 or not out.exists():
+            print(f"  (rhubarb failed: {r.stderr[-200:]})")
+            return None
+        cues = json.loads(out.read_text())["mouthCues"]
+    n = int(cues[-1]["end"] * fps) + 1 if cues else 0
+    frames = ["X"] * n
+    for c in cues:
+        for f in range(int(c["start"] * fps), min(n, int(c["end"] * fps) + 1)):
+            frames[f] = c["value"]
+    return "".join(frames)
 
 
 def main(slug: str, script_path: Path | None = None, out_dir: Path | None = None) -> None:
@@ -211,6 +301,14 @@ def main(slug: str, script_path: Path | None = None, out_dir: Path | None = None
         w.writeframes((np.clip(audio, -1, 1) * 32767).astype("<i2").tobytes())
     timeline = {
         "slug": slug, "title": script.get("title", slug), "voice": vname,
+        "music": script.get("music"),
+        "look": script.get("look"),
+        "headline": script.get("headline"),
+        "host": script.get("host"),  # which presenter bank (tinker | vance)
+        # lip-sync mouth shapes (one letter per 30 fps frame) for hosts that have a viseme bank
+        "visemes": visemes_for(out_dir / "voice.wav", " ".join(b["text"] for b in script.get("beats", [])))
+                   if script.get("host") == "vance" else None,
+        "art": script.get("art"),  # {"host": true, "marker": true, "paper": "gen"}: use generated assets  # {"kicker": "DOMESTIC DYNAMICS:", "title": "THE ..."}  # board style: "classic" (default) or "smooth"  # e.g. "lofi-01" → public/music/lofi-01.wav, mixed far under the voice
         "duration": round(cursor + 0.6, 3), "beats": beats_out,
         "mouth": mouth_envelope(audio, sr),
         "source": script.get("source"),

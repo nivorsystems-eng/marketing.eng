@@ -1,0 +1,13 @@
+{
+ "name": "walk3",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "768x1024",
+ "seed": 3,
+ "subject": "Edit this image. Keep the EXACT same man and comic-book art style: same face, black slicked-back hair, thick black mustache, same black suit and burgundy turtleneck, silver watch, burgundy loafers, same bold outlines and cel shading, same plain cream background, same size and same position in the frame. Only change: walking toward the right side of the image in a three-quarter view, mid-stride with his RIGHT leg forward and left leg back, left arm swinging forward and right arm back, relaxed confident face looking ahead.",
+ "prompt": "Edit this image. Keep the EXACT same man and comic-book art style: same face, black slicked-back hair, thick black mustache, same black suit and burgundy turtleneck, silver watch, burgundy loafers, same bold outlines and cel shading, same plain cream background, same size and same position in the frame. Only change: walking toward the right side of the image in a three-quarter view, mid-stride with his RIGHT leg forward and left leg back, left arm swinging forward and right arm back, relaxed confident face looking ahead.",
+ "refs": [
+  "assets/gen/vance-idle.png"
+ ],
+ "seconds": 7.9,
+ "created": "2026-10-12 00:50:02"
+}

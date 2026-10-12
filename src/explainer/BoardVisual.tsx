@@ -1,15 +1,22 @@
 import React from 'react';
 import {interpolate} from 'remotion';
 import {EASE} from '../rig/animate';
+import {Burst, Eraser, eraseState, Highlighter, landScale} from './fx';
 import {findAny, findPhrase, writeWindow, type CueWord} from './cues';
 import {Doodle} from './doodles';
 import {MARKER_FONT} from './fonts';
 import {pathPoint, type PenRef} from './pen';
 import {BOARD} from './Room';
 import type {Visual} from './types';
+import {easeInOut, easeOut, useBoardStyle} from './style';
 
-const CX = BOARD.x + BOARD.w / 2;
-const CY = BOARD.y + BOARD.h / 2;
+/** Vertical 9:16 renders set this: visuals then stack top-to-bottom with bigger doodles and text. */
+export const PortraitCtx = React.createContext(false);
+// portrait board: same width, ~1300 units tall around CY (the frame maps it into the Shorts safe zone)
+const PORTRAIT_BOARD = {x: BOARD.x, y: BOARD.y + BOARD.h / 2 - 650, w: BOARD.w, h: 1300};
+
+export const CX = BOARD.x + BOARD.w / 2;
+export const CY = BOARD.y + BOARD.h / 2;
 const INK = '#2b2b2b';
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
@@ -42,6 +49,7 @@ const MarkerText: React.FC<{
   pen?: PenRef;
   halo?: boolean;
 }> = ({text, x, y, size, progress, color = INK, maxChars = 30, id, anchor = 'middle', pen, halo = false}) => {
+  const soft = useBoardStyle() === 'smooth';
   const lines = wrap(text, maxChars);
   const lh = size * 1.15;
   const y0 = y - ((lines.length - 1) * lh) / 2;
@@ -49,12 +57,13 @@ const MarkerText: React.FC<{
     <g>
       {lines.map((line, i) => {
         // each line reveals in turn
-        const lp = Math.min(1, Math.max(0, progress * lines.length - i));
+        const raw = Math.min(1, Math.max(0, progress * lines.length - i));
+        const lp = soft ? easeInOut(raw) : raw;
         const width = line.length * size * 0.62;
         const left = (anchor === 'start' ? x : anchor === 'end' ? x - width : x - width / 2) - 20;
         if (pen && lp > 0 && lp < 1) {
           // pen rides the reveal edge with a little up/down handwriting motion
-          pen.pt = {x: left + (width + 40) * lp, y: y0 + i * lh + Math.sin(lp * 46) * size * 0.16, color};
+          pen.pt = {x: left + (width + 40) * lp, y: y0 + i * lh + Math.sin(lp * 46) * size * (soft ? 0.07 : 0.16), color};
         }
         return (
           <g key={i}>
@@ -102,7 +111,10 @@ export const plan = (visual: Visual, dur: number, words: CueWord[] = []) => {
       // the number lands exactly when it's said (cue = the value as written in the script, or an explicit cue)
       const c = findPhrase(words, visual.cue ?? visual.value);
       const land = c ? Math.max(12, c.f1) : 24;
-      return {count: [Math.max(0, land - 24), land] as W, label: [land + 4, land + 24] as W};
+      const count: W = [Math.max(0, land - 24), land];
+      // If the number is said late, write the label first so the board is never blank while we wait.
+      const label: W = count[0] > 20 ? [0, 16] : [land + 4, land + 24];
+      return {count, label};
     }
     case 'compare': {
       const lc = findPhrase(words, visual.left.label);
@@ -130,7 +142,10 @@ export const plan = (visual: Visual, dur: number, words: CueWord[] = []) => {
         }
         return {check: [Math.max(lead, text[0] - 7), Math.max(lead + 1, text[0] - 1)] as W, text};
       });
-      return {title: [0, 16] as W, items};
+      // poll tick: the marker checks one box after every option is written (keeps the ending moving)
+      const last = items.length ? items[items.length - 1].text[1] : lead;
+      const tick0 = Math.max(lead, Math.min(last + 10, dur - 60)); // hold the ticked box ≥2 s before the end
+      return {title: [0, 16] as W, items, tick: [tick0, tick0 + 10] as W};
     }
     case 'myth': {
       const c = (visual.cue ? findPhrase(words, visual.cue) : null) ??
@@ -156,9 +171,23 @@ export const plan = (visual: Visual, dur: number, words: CueWord[] = []) => {
       const capStart = cc ? Math.max(prevEnd, cc.f0 - 3) : prevEnd;
       return {icons, caption: [capStart, capStart + 18] as W};
     }
-    case 'curve': {
+    case 'bars': {
       const title: W = visual.title ? [0, 18] : [0, 0];
-      const axes: W = [title[1], title[1] + 14];
+      const axis: W = [title[1], title[1] + 10];
+      let prev = axis[1];
+      const bars = visual.bars.map((b) => {
+        const c = b.cue ? findPhrase(words, b.cue) : null;
+        const start = c ? Math.max(prev, c.f0 - 4) : prev + 4;
+        const grow: W = [start, start + 16];
+        prev = grow[1];
+        return {grow, label: [start, start + 14] as W};
+      });
+      return {title, axis, bars};
+    }
+    case 'curve': {
+      // No title → the axes start drawing on frame 0 (an opening visual must never show an empty board).
+      const title: W = visual.title ? [0, 18] : [0, 0];
+      const axes: W = [title[1], title[1] + 12];
       let prev = axes[1];
       const series = visual.series.map((s) => {
         const c = s.cue ? findPhrase(words, s.cue) : null;
@@ -199,18 +228,24 @@ const smooth = (pts: {x: number; y: number}[]) => {
 const prog = (t: number, w: W, easing?: (x: number) => number) => interpolate(t, w, [0, 1], easing ? {...clamp, easing} : clamp);
 
 /** Board visual. `t` = frames since it appeared, `dur` = frames it stays up, `words` = narration cues. */
-export const BoardVisual: React.FC<{visual: Visual; t: number; dur: number; id: string; pen?: PenRef; words?: CueWord[]}> = ({
+export const BoardVisual: React.FC<{visual: Visual; t: number; dur: number; id: string; pen?: PenRef; words?: CueWord[]; eraseAt?: number}> = ({
   visual,
   t,
   dur,
+  eraseAt,
   id,
   pen,
   words = [],
 }) => {
   const P = React.useMemo(() => plan(visual, dur, words), [visual, dur, words]) as Record<string, any>;
-  // erase: quick fade in the last 6 frames before the next visual
-  const out = interpolate(t, [dur - 6, dur], [1, 0], clamp);
-  const pop = interpolate(t, [0, 10], [0.6, 1], {...clamp, easing: EASE.pop});
+  const portrait = React.useContext(PortraitCtx);
+  // erase: a felt eraser wipes the board left → right in the last 9 frames (instead of a fade)
+  const er = eraseState(t, eraseAt ?? dur, portrait ? PORTRAIT_BOARD : BOARD); // eraseAt: a shelved visual erases only when its phase is wiped
+  const isSmooth = useBoardStyle() === 'smooth';
+  // smooth: settle gently into place (no overshoot), no bounce on landing
+  const pop = isSmooth ? interpolate(t, [0, 16], [0.94, 1], {...clamp, easing: easeOut}) : interpolate(t, [0, 10], [0.6, 1], {...clamp, easing: EASE.pop});
+  const POP = isSmooth ? easeOut : EASE.pop;
+  const land = (tt: number, at: number) => (isSmooth ? 1 : landScale(tt, at));
   const body = (() => {
     switch (visual.type) {
       case 'title': {
@@ -219,23 +254,34 @@ export const BoardVisual: React.FC<{visual: Visual; t: number; dur: number; id: 
         const len = Math.min(Math.min(visual.text.length, 18) * 82 * 0.62, BOARD.w - 160) / 2;
         const ud = `M${CX - len},${CY + 64} q${len},18 ${len * 2},-6`;
         if (pen && u > 0 && u < 1) pen.pt = {...pathPoint(ud, u), color: '#1d7ed6'};
+        const ls = land(t, P.under[1]);
+        const subW = Math.min((visual.sub ?? '').length * 44 * 0.62 + 40, BOARD.w - 80);
         return (
           <g>
-            <MarkerText pen={pen} id={id} text={visual.text} x={CX} y={CY - 40} size={82} progress={p} color="#e63946" maxChars={18} />
-            <path d={ud} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - u} stroke="#1d7ed6" strokeWidth={10} fill="none" strokeLinecap="round" />
-            {visual.sub && <MarkerText pen={pen} id={`${id}s`} text={visual.sub} x={CX} y={CY + 130} size={44} progress={prog(t, P.sub)} maxChars={34} />}
+            <g transform={`translate(${CX},${CY}) scale(${ls}) translate(${-CX},${-CY})`}>
+              <MarkerText pen={pen} id={id} text={visual.text} x={CX} y={CY - 40} size={portrait ? 140 : 82} progress={p} color="#e63946" maxChars={portrait ? 10 : 18} />
+              <path d={ud} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - u} stroke="#1d7ed6" strokeWidth={10} fill="none" strokeLinecap="round" />
+            </g>
+            <Burst x={CX + len} y={CY + 58} t={t} at={P.under[1]} r={60} seed={0.4} />
+            {visual.sub && <Highlighter x={CX - subW / 2} y={CY + 108} w={subW} h={46} progress={prog(t, P.sub)} />}
+            {visual.sub && <MarkerText pen={pen} id={`${id}s`} text={visual.sub} x={CX} y={CY + 130} size={portrait ? 66 : 44} progress={prog(t, P.sub)} maxChars={portrait ? 20 : 34} />}
           </g>
         );
       }
-      case 'icon':
+      case 'icon': {
+        // portrait: a much bigger doodle with the label stacked under it
+        const iy = portrait ? CY - 140 : CY - 50;
+        const isz = portrait ? 2.7 : 1.7;
         return (
           <g>
-            <g transform={`translate(${CX},${CY - 50}) scale(${pop}) translate(${-CX},${-(CY - 50)})`}>
-              <Doodle pen={pen} name={visual.icon} progress={prog(t, P.draw)} x={CX} y={CY - 50} size={1.7} />
+            <g transform={`translate(${CX},${iy}) scale(${pop * land(t, P.draw[1])}) translate(${-CX},${-iy})`}>
+              <Doodle pen={pen} name={visual.icon} progress={prog(t, P.draw)} x={CX} y={iy} size={isz} />
             </g>
-            {visual.label && <MarkerText pen={pen} id={id} text={visual.label} x={CX} y={CY + 205} size={54} progress={prog(t, P.label)} maxChars={30} />}
+            <Burst x={CX} y={iy} t={t} at={P.draw[1]} r={portrait ? 280 : 175} seed={1.1} />
+            {visual.label && <MarkerText pen={pen} id={id} text={visual.label} x={CX} y={portrait ? CY + 260 : CY + 205} size={portrait ? 110 : 54} progress={prog(t, P.label)} maxChars={portrait ? 15 : 30} />}
           </g>
         );
+      }
       case 'stat': {
         const m = visual.value.match(/^([^\d]*)([\d.,]+)(.*)$/);
         const target = m ? parseFloat(m[2].replace(/,/g, '')) : 0;
@@ -244,41 +290,49 @@ export const BoardVisual: React.FC<{visual: Visual; t: number; dur: number; id: 
         const shown = m ? `${m[1]}${(target * k).toLocaleString('en-US', {minimumFractionDigits: decimals, maximumFractionDigits: decimals})}${m[3]}` : visual.value;
         const land = P.count[1];
         const bounce = interpolate(t, [land, land + 6, land + 12], [1, 1.15, 1], clamp);
-        const appear = interpolate(t, [P.count[0], P.count[0] + 8], [0.6, 1], {...clamp, easing: EASE.pop});
+        const appear = interpolate(t, [P.count[0], P.count[0] + 8], [0.6, 1], {...clamp, easing: POP});
         return (
-          <g opacity={t >= P.count[0] ? 1 : 0}>
-            <g transform={`translate(${CX},${CY - 60}) scale(${appear * bounce})`}>
-              <text textAnchor="middle" y={60} fontFamily={MARKER_FONT} fontSize={220} fill="#1d7ed6">
+          <g>
+            <g opacity={t >= P.count[0] ? 1 : 0} transform={`translate(${CX},${CY - 60}) scale(${appear * bounce})`}>
+              <text textAnchor="middle" y={portrait ? 100 : 60} fontFamily={MARKER_FONT} fontSize={portrait ? 360 : 220} fill="#1d7ed6">
                 {shown}
               </text>
             </g>
-            <MarkerText pen={pen} id={id} text={visual.label} x={CX} y={CY + 170} size={52} progress={prog(t, P.label)} maxChars={32} />
+            <Burst x={CX} y={CY - 70} t={t} at={land} r={Math.max(260, String(shown).length * 72)} seed={0.2} />
+            <MarkerText pen={pen} id={id} text={visual.label} x={CX} y={portrait ? CY + 250 : CY + 170} size={portrait ? 84 : 52} progress={prog(t, P.label)} maxChars={portrait ? 18 : 32} />
           </g>
         );
       }
       case 'compare': {
-        const lx = CX - 270;
-        const rx = CX + 270;
-        const vs = prog(t, P.vs, EASE.pop);
+        // portrait: left on top, right below, VS between
+        const lx = portrait ? CX : CX - 270;
+        const rx = portrait ? CX : CX + 270;
+        const ly = portrait ? CY - 470 : CY - 60;
+        const ry = portrait ? CY + 250 : CY - 60;
+        const lab = portrait ? 295 : 245; // below the doodle's lowest hook/tail (hookBrain reaches ~1.2× its box) // label offset below its doodle
+        const vy = portrait ? CY - 20 : CY;
+        const vs = prog(t, P.vs, POP);
         return (
           <g>
-            <Doodle pen={pen} name={visual.left.icon} progress={prog(t, P.ld)} x={lx} y={CY - 50} size={1.25} />
-            <MarkerText pen={pen} id={`${id}l`} text={visual.left.label} x={lx} y={CY + 150} size={44} progress={prog(t, P.ll)} maxChars={16} />
-            <text x={CX} y={CY} textAnchor="middle" fontFamily={MARKER_FONT} fontSize={90} fill="#e63946" transform={`translate(${CX},${CY - 20}) scale(${vs}) translate(${-CX},${-(CY - 20)})`}>
+            <Doodle pen={pen} name={visual.left.icon} progress={prog(t, P.ld)} x={lx} y={ly} size={portrait ? 2.2 : 1.6} />
+            <MarkerText pen={pen} id={`${id}l`} text={visual.left.label} x={lx} y={ly + lab} size={portrait ? 92 : 54} progress={prog(t, P.ll)} maxChars={portrait ? 20 : 16} />
+            <text x={CX} y={vy} textAnchor="middle" fontFamily={MARKER_FONT} fontSize={90} fill="#e63946" transform={`translate(${CX},${vy - 20}) scale(${vs}) translate(${-CX},${-(vy - 20)})`}>
               VS
             </text>
-            <Doodle pen={pen} name={visual.right.icon} progress={prog(t, P.rd)} x={rx} y={CY - 50} size={1.25} />
-            <MarkerText pen={pen} id={`${id}r`} text={visual.right.label} x={rx} y={CY + 150} size={44} progress={prog(t, P.rl)} maxChars={16} />
+            <Burst x={CX} y={vy - 40} t={t} at={P.vs[1]} r={70} seed={2.2} />
+            <Doodle pen={pen} name={visual.right.icon} progress={prog(t, P.rd)} x={rx} y={ry} size={portrait ? 2.2 : 1.6} />
+            <MarkerText pen={pen} id={`${id}r`} text={visual.right.label} x={rx} y={ry + lab} size={portrait ? 92 : 54} progress={prog(t, P.rl)} maxChars={portrait ? 20 : 16} />
           </g>
         );
       }
       case 'list': {
-        const top = visual.title ? BOARD.y + 150 : BOARD.y + 110;
-        const gap = Math.min(120, (BOARD.h - (top - BOARD.y) - 60) / visual.items.length);
+        const top = portrait ? (visual.title ? CY - 330 : CY - 420) : visual.title ? BOARD.y + 150 : BOARD.y + 110;
+        const gap = portrait ? Math.min(220, 850 / visual.items.length) : Math.min(120, (BOARD.h - (top - BOARD.y) - 60) / visual.items.length);
+        const lsz = portrait ? 80 : 46;
         return (
           <g>
             {visual.title && (
-              <MarkerText pen={pen} id={`${id}t`} text={visual.title} x={CX} y={BOARD.y + 75} size={58} progress={prog(t, P.title)} color="#e63946" maxChars={30} />
+              <MarkerText pen={pen} id={`${id}t`} text={visual.title} x={CX} y={portrait ? CY - 480 : BOARD.y + 75} size={portrait ? 84 : 58} progress={prog(t, P.title)} color="#e63946" maxChars={portrait ? 16 : 30} />
             )}
             {visual.items.map((it, i) => {
               const w = P.items[i];
@@ -287,8 +341,17 @@ export const BoardVisual: React.FC<{visual: Visual; t: number; dur: number; id: 
               const y = top + i * gap;
               return (
                 <g key={i}>
-                  <Doodle pen={pen} name="check" progress={p} x={BOARD.x + 110} y={y} size={0.38} />
-                  <MarkerText pen={pen} id={`${id}${i}`} text={it} x={BOARD.x + 175} y={y} size={46} progress={prog(t, w.text)} maxChars={60} anchor="start" />
+                  {visual.boxes ? (
+                    <g>
+                      <rect x={BOARD.x + 110 - 34} y={y - 34} width={68} height={68} rx={8} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p}
+                        fill="none" stroke={INK} strokeWidth={7} />
+                      {visual.tick === i && <Doodle pen={pen} name="check" progress={prog(t, P.tick)} x={BOARD.x + 116} y={y - 8} size={0.5} />}
+                    </g>
+                  ) : (
+                    <Doodle pen={pen} name="check" progress={p} x={BOARD.x + 110} y={y} size={portrait ? 0.5 : 0.38} />
+                  )}
+                  <Burst x={BOARD.x + 110} y={y} t={t} at={w.check[1]} r={34} seed={i} />
+                  <MarkerText pen={pen} id={`${id}${i}`} text={it} x={BOARD.x + 175} y={y} size={lsz} progress={prog(t, w.text)} maxChars={portrait ? 17 : 60} anchor="start" />
                 </g>
               );
             })}
@@ -297,7 +360,7 @@ export const BoardVisual: React.FC<{visual: Visual; t: number; dur: number; id: 
       }
       case 'myth': {
         const strike = prog(t, P.strike);
-        const stamp = prog(t, P.stamp, EASE.pop);
+        const stamp = prog(t, P.stamp, POP);
         const lines = wrap(visual.text, 22);
         const w = Math.max(...lines.map((l) => l.length)) * 64 * 0.6;
         const sd = `M${CX - w / 2 - 20},${CY - 10} L${CX + w / 2 + 20},${CY - 40}`;
@@ -306,6 +369,7 @@ export const BoardVisual: React.FC<{visual: Visual; t: number; dur: number; id: 
           <g>
             <MarkerText pen={pen} id={id} text={visual.text} x={CX} y={CY - 20} size={64} progress={prog(t, P.text)} maxChars={22} />
             <path d={sd} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - strike} stroke="#e63946" strokeWidth={14} strokeLinecap="round" />
+            <Burst x={CX + 300} y={BOARD.y + 120} t={t} at={P.stamp[0] + 6} r={150} seed={0.7} />
             {stamp > 0 && (
               <g transform={`translate(${CX + 300},${BOARD.y + 120}) rotate(-12) scale(${stamp})`}>
                 <rect x={-120} y={-50} width={240} height={100} rx={12} fill="none" stroke="#e63946" strokeWidth={9} />
@@ -321,20 +385,71 @@ export const BoardVisual: React.FC<{visual: Visual; t: number; dur: number; id: 
         const n = visual.icons.length;
         const step = Math.min(300, (BOARD.w - 160) / n);
         const x0 = CX - (step * (n - 1)) / 2;
+        // portrait: a 3-icon row becomes a zig-zag column (left, right, left) so each doodle can be big
+        const col = portrait && n > 1;
+        const vstep = col ? Math.min(360, 1000 / n) : 0;
+        const ix = (i: number) => (col ? CX + (i % 2 ? 150 : -150) * (n > 2 ? 1 : 0.8) : x0 + i * step);
+        const iy = (i: number) => (col ? CY - 140 - (vstep * (n - 1)) / 2 + i * vstep : CY - 40);
+        const isz = col ? Math.min(1.9, vstep / 190) : Math.min(1.4, step / 200);
         return (
           <g>
             {visual.icons.map((ic, i) => (
-              <Doodle pen={pen} key={i} name={ic} progress={prog(t, P.icons[i])} x={x0 + i * step} y={CY - 40} size={Math.min(1.1, step / 220)} />
+              <g key={i}>
+                <Doodle pen={pen} name={ic} progress={prog(t, P.icons[i])} x={ix(i)} y={iy(i)} size={isz} />
+                <Burst x={ix(i)} y={iy(i)} t={t} at={P.icons[i][1]} r={110} seed={i * 0.9} />
+              </g>
             ))}
-            {visual.caption && <MarkerText pen={pen} id={id} text={visual.caption} x={CX} y={CY + 180} size={52} progress={prog(t, P.caption)} maxChars={32} />}
+            {visual.caption && <MarkerText pen={pen} id={id} text={visual.caption} x={CX} y={col ? iy(n - 1) + 230 : CY + 180} size={portrait ? 100 : 52} progress={prog(t, P.caption)} maxChars={portrait ? 16 : 32} />}
+          </g>
+        );
+      }
+      case 'bars': {
+        const pv = portrait;
+        const base = pv ? CY + 430 : BOARD.y + BOARD.h - 105;
+        const top = pv ? CY - 440 : BOARD.y + (visual.title ? 125 : 70);
+        const n = visual.bars.length;
+        const bw = Math.min(200, (BOARD.w - 260) / n - 60);
+        const gap = (BOARD.w - 200 - n * bw) / (n + 1);
+        const COLORS = ['#e63946', '#1d7ed6', '#2a9d58', '#f4a300'];
+        const a = prog(t, P.axis);
+        return (
+          <g>
+            {visual.title && <MarkerText pen={pen} id={`${id}t`} text={visual.title} x={CX} y={pv ? CY - 580 : BOARD.y + 70} size={pv ? 92 : 56} progress={prog(t, P.title)} color="#e63946" maxChars={30} />}
+            <path d={`M${BOARD.x + 80},${base} L${BOARD.x + BOARD.w - 80},${base}`} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - a} stroke={INK} strokeWidth={7} strokeLinecap="round" />
+            {/* faint top-of-scale line so short bars read honestly against the full 0–max range */}
+            <path d={`M${BOARD.x + 80},${top} L${BOARD.x + BOARD.w - 80},${top}`} stroke={INK} strokeOpacity={0.25 * a} strokeWidth={4} strokeDasharray="14 14" />
+            <text x={BOARD.x + 66} y={top + 12} textAnchor="end" fontFamily={MARKER_FONT} fontSize={pv ? 54 : 36} fill={INK} opacity={0.55 * a}>{visual.max}</text>
+            <text x={BOARD.x + 66} y={base + 12} textAnchor="end" fontFamily={MARKER_FONT} fontSize={pv ? 54 : 36} fill={INK} opacity={0.55 * a}>0</text>
+            {visual.unit && <MarkerText id={`${id}u`} text={visual.unit} x={CX} y={base + (pv ? 150 : 92)} size={pv ? 50 : 40} progress={a} maxChars={44} />}
+            {visual.bars.map((b, i) => {
+              const g = prog(t, P.bars[i].grow, POP);
+              const x = BOARD.x + 100 + gap + i * (bw + gap);
+              const h = ((base - top) * Math.max(0, Math.min(1, b.value / visual.max))) * g;
+              const color = b.color ?? COLORS[i % COLORS.length];
+              const done = P.bars[i].grow[1];
+              const shownV = (b.value * Math.min(1, prog(t, P.bars[i].grow))).toFixed(Number.isInteger(b.value) ? 0 : 1);
+              return (
+                <g key={i}>
+                  <path d={`M${x},${base} L${x},${base - h} L${x + bw},${base - h} L${x + bw},${base}`} fill={color} fillOpacity={0.22} stroke={color} strokeWidth={8} strokeLinejoin="round" />
+                  {g > 0 && (
+                    <g transform={`translate(${x + bw / 2},${base - h - (pv ? 44 : 34)}) scale(${land(t, done)})`}>
+                      <text textAnchor="middle" fontFamily={MARKER_FONT} fontSize={pv ? 110 : 64} fill={color}>{shownV}</text>
+                    </g>
+                  )}
+                  <Burst x={x + bw / 2} y={base - h} t={t} at={done} r={60} seed={i * 1.7} />
+                  <MarkerText id={`${id}b${i}`} text={b.label} x={x + bw / 2} y={base + (pv ? 66 : 44)} size={pv ? 72 : 48} progress={prog(t, P.bars[i].label)} color={color} maxChars={16} halo />
+                </g>
+              );
+            })}
           </g>
         );
       }
       case 'curve': {
         const L = BOARD.x + 140;
         const R = BOARD.x + BOARD.w - 90;
-        const T = BOARD.y + (visual.title ? 150 : 80);
-        const B = BOARD.y + BOARD.h - 95;
+        const pv = portrait;
+        const T = pv ? CY - 400 : BOARD.y + (visual.title ? 150 : 80);
+        const B = pv ? CY + 440 : BOARD.y + BOARD.h - 95;
         const maxLen = Math.max(...visual.series.map((s) => s.points.length)) - 1 || 1;
         const pt = (i: number, v: number) => ({x: L + ((R - L) * i) / maxLen, y: B - (B - T) * v});
         const COLORS = ['#e63946', '#1d7ed6'];
@@ -348,11 +463,11 @@ export const BoardVisual: React.FC<{visual: Visual; t: number; dur: number; id: 
             )}
             <path d={axesD} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - a} stroke={INK} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
             {visual.yLabel && (
-              <g transform={`translate(${L - 45},${(T + B) / 2}) rotate(-90)`}>
-                <MarkerText id={`${id}y`} text={visual.yLabel} x={0} y={0} size={40} progress={a} maxChars={20} />
+              <g transform={`translate(${L - (pv ? 62 : 45)},${(T + B) / 2}) rotate(-90)`}>
+                <MarkerText id={`${id}y`} text={visual.yLabel} x={0} y={0} size={pv ? 62 : 40} progress={a} maxChars={20} />
               </g>
             )}
-            {visual.xLabel && <MarkerText id={`${id}x`} text={visual.xLabel} x={R - 40} y={visual.xTicks?.length ? B + 92 : B + 48} size={40} progress={a} maxChars={20} />}
+            {visual.xLabel && <MarkerText id={`${id}x`} text={visual.xLabel} x={R - 40} y={visual.xTicks?.length ? B + 92 : B + (pv ? 72 : 48)} size={pv ? 62 : 40} progress={a} maxChars={20} />}
             {(visual.xTicks ?? []).map((tk, i) => {
               const tx = L + ((R - L) * tk.at) / maxLen;
               return (
@@ -363,7 +478,9 @@ export const BoardVisual: React.FC<{visual: Visual; t: number; dur: number; id: 
               );
             })}
             {visual.series.map((s, k) => {
-              const pts = s.points.map((v, i) => pt(i, v));
+              // Series that share the same data would hide each other: draw later series a few px lower
+              // (a drawing offset only; the data is unchanged and the legend names each line).
+              const pts = s.points.map((v, i) => ({...pt(i, v), y: pt(i, v).y + k * 18}));
               const d = smooth(pts);
               const sp = prog(t, P.series[k].draw);
               const color = s.color ?? COLORS[k % COLORS.length];
@@ -373,8 +490,19 @@ export const BoardVisual: React.FC<{visual: Visual; t: number; dur: number; id: 
               const end = pts[endMarked ? Math.max(0, pts.length - 4) : pts.length - 1];
               return (
                 <g key={k}>
-                  <path d={d} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - sp} stroke={color} strokeWidth={11} fill="none" strokeLinecap="round" />
-                  {s.label && (() => {
+                  <path d={d} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - sp} stroke={color} strokeWidth={pv ? 15 : 11} fill="none" strokeLinecap="round" />
+                  {s.label && visual.series.length > 1 && (() => {
+                    // Two+ series: a legend in the top-left corner instead of end labels (end labels collided with marks).
+                    const ly = T - 6 + k * (pv ? 92 : 62);
+                    const lp = prog(t, P.series[k].label);
+                    return (
+                      <g opacity={lp > 0 ? 1 : 0}>
+                        <path d={`M${L + 30},${ly} L${L + 80},${ly}`} stroke={color} strokeWidth={10} strokeLinecap="round" />
+                        <MarkerText id={`${id}lg${k}`} text={s.label} x={L + 96} y={ly} size={pv ? 76 : 50} progress={lp} color={color} maxChars={24} anchor="start" halo />
+                      </g>
+                    );
+                  })()}
+                  {s.label && visual.series.length === 1 && (() => {
                     const nearEdge = end.x > R - 200;
                     return (
                       <MarkerText id={`${id}s${k}`} text={s.label} x={nearEdge ? end.x - 18 : end.x + 18} y={end.y + (k ? 50 : -44)}
@@ -397,10 +525,19 @@ export const BoardVisual: React.FC<{visual: Visual; t: number; dur: number; id: 
               return (
                 <g key={j}>
                   <path d={rd} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ring} stroke="#e63946" strokeWidth={7} fill="none" strokeLinecap="round" />
+                  <Burst x={c.x} y={c.y} t={t} at={P.marks[j].ring[1]} r={52} seed={j * 1.3} />
+                  {(() => {
+                    const lines = wrap(m.label, 18);
+                    const hw = Math.max(...lines.map((l) => l.length)) * 46 * 0.62 + 30;
+                    const hx0 = lx ?? (c.x > R - 170 ? Math.min(c.x + 50, R + 60) : Math.max(L + 170, c.x));
+                    const left = lx !== null || c.x <= R - 170 ? hx0 - hw / 2 : hx0 - hw;
+                    const hh = lines.length * 46 * 1.15 + 6;
+                    return <Highlighter x={left} y={ly - hh / 2 - 6} w={hw} h={hh} progress={prog(t, P.marks[j].label)} />;
+                  })()}
                   <MarkerText pen={pen} id={`${id}m${j}`} text={m.label}
                     // near the right edge: right-align so the label sits above ITS point, not over earlier bumps
                     x={lx ?? (c.x > R - 170 ? Math.min(c.x + 50, R + 60) : Math.max(L + 170, c.x))} anchor={lx !== null || c.x <= R - 170 ? 'middle' : 'end'}
-                    y={ly} size={40} progress={prog(t, P.marks[j].label)} color={INK} maxChars={18} halo />
+                    y={ly} size={46} progress={prog(t, P.marks[j].label)} color={INK} maxChars={18} halo />
                 </g>
               );
             })}
@@ -411,7 +548,22 @@ export const BoardVisual: React.FC<{visual: Visual; t: number; dur: number; id: 
         return null;
     }
   })();
-  return <g opacity={out}>{body}</g>;
+  return (
+    <g>
+      <defs>
+        <clipPath id={`${id}-erase`}>
+          <rect x={er.clipX} y={BOARD.y - 200} width={BOARD.w + 600} height={BOARD.h + 400} />
+        </clipPath>
+      </defs>
+      {isSmooth ? (
+        // smooth: the board softly fades and drifts up as the next idea arrives (no eraser)
+        <g opacity={1 - easeInOut(er.e)} transform={`translate(0,${-14 * er.e})`}>{body}</g>
+      ) : (
+        <g clipPath={er.e > 0 ? `url(#${id}-erase)` : undefined}>{body}</g>
+      )}
+      {!isSmooth && er.active && <Eraser x={er.edge} y={CY - 60} />}
+    </g>
+  );
 };
 
 /** Sound design for a visual, read from the SAME plan as the drawing: [frame offset, sfx name, volume]. */
@@ -435,6 +587,12 @@ export const sfxFor = (visual: Visual | undefined, dur: number, words: CueWord[]
       return [[0, 'pencil', 0.2], [at(P.strike), 'wrong', 0.35], ...base];
     case 'icons':
       return [...P.icons.map((w: W) => [Math.round(w[1]) - 2, 'pop', 0.4] as [number, string, number]), ...base];
+    case 'bars':
+      return [
+        ...(visual.title ? [[0, 'swoosh_up', 0.45] as [number, string, number]] : []),
+        ...P.bars.map((b: {grow: W}) => [Math.round(b.grow[1]), 'pop', 0.5] as [number, string, number]),
+        ...base,
+      ];
     case 'curve':
       return [
         ...(visual.title ? [[0, 'swoosh_up', 0.45] as [number, string, number]] : []),

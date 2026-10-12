@@ -1,0 +1,11 @@
+{
+ "name": "lx2-closet",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "1024x1792",
+ "seed": 3,
+ "subject": "Premium cartoon illustration for a vertical phone video background, a visual masterpiece but clearly cartoon: bold smooth black outlines, vibrant rich saturated colours, glowing warm lighting, soft glows, gleaming highlights and little sparkles on shiny surfaces, polished and luxurious, clean shapes with tasteful detail, depth and atmosphere, no people, no characters, no text, no letters, no numbers, no logos. Leave a clear open floor area across the bottom third for a character to stand. Scene: a dream luxury walk-in closet: glowing illuminated shelves of colourful sneakers and designer handbags, gold trim, a crystal chandelier, mirrored island, warm golden light, sparkling highlights.",
+ "prompt": "Premium cartoon illustration for a vertical phone video background, a visual masterpiece but clearly cartoon: bold smooth black outlines, vibrant rich saturated colours, glowing warm lighting, soft glows, gleaming highlights and little sparkles on shiny surfaces, polished and luxurious, clean shapes with tasteful detail, depth and atmosphere, no people, no characters, no text, no letters, no numbers, no logos. Leave a clear open floor area across the bottom third for a character to stand. Scene: a dream luxury walk-in closet: glowing illuminated shelves of colourful sneakers and designer handbags, gold trim, a crystal chandelier, mirrored island, warm golden light, sparkling highlights.",
+ "refs": [],
+ "seconds": 43.6,
+ "created": "2026-10-11 20:45:12"
+}

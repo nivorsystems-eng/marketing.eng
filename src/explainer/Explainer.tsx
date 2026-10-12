@@ -18,16 +18,41 @@ export const calculateExplainerMetadata: CalculateMetadataFunction<ExplainerProp
   return {durationInFrames: Math.ceil(timeline.duration * FPS), props: {...props, timeline}};
 };
 
-export type Shown = {visual: Visual; from: number; dur: number; key: string; words: CueWord[]};
+export type Shown = {
+  visual: Visual; from: number; dur: number; key: string; words: CueWord[];
+  // persistent canvas: a 'stay' visual leaves the active spot at from+dur, then sits on shelf `slot` until `end`
+  stay: boolean; end: number; slot: number; side: boolean;
+};
 
-/** Which visual occupies the board and for how long ('keep' extends the previous one). */
+export const SHELF_SLOTS = 3;
+
+/** Which visual occupies the board and for how long ('keep' extends the previous one; stay/wipe build up the board). */
 export const boardSchedule = (tl: Timeline, fps: number, total: number): Shown[] => {
   const out: Shown[] = [];
+  let shelf: Shown[] = [];
   tl.beats.forEach((b, i) => {
     const from = Math.round(b.start * fps);
     if (b.visual && b.visual.type !== 'keep') {
-      if (out.length) out[out.length - 1].dur = from - out[out.length - 1].from;
-      out.push({visual: b.visual, from, dur: total - from, key: `v${i}`, words: []});
+      const prev = out[out.length - 1];
+      if (prev) {
+        prev.dur = from - prev.from;
+        prev.end = from;
+        if (b.wipe) {
+          shelf.forEach((v) => (v.end = from)); // the eraser clears the whole board for the new phase
+          shelf = [];
+        } else if (prev.stay) {
+          if (shelf.length >= SHELF_SLOTS) {
+            const old = shelf.shift()!; // oldest drops off; the rest keep their places
+            old.end = from;
+          }
+          const used = new Set(shelf.map((v) => v.slot));
+          prev.slot = [0, 1, 2].find((k) => !used.has(k)) ?? 0;
+          prev.end = total;
+          shelf.push(prev);
+        }
+      }
+      out.push({visual: b.visual, from, dur: total - from, key: `v${i}`, words: [], stay: !!b.stay, end: total, slot: -1,
+        side: !b.wipe && shelf.length > 0});
     }
   });
   // narration words that fall inside each visual's window, in frames relative to its first frame
@@ -66,10 +91,12 @@ export const Explainer: React.FC<ExplainerProps> = ({timeline}) => {
 export const Soundtrack: React.FC<{timeline: Timeline; shown: Shown[]; fps: number}> = ({timeline, shown, fps}) => (
   <>
     <Audio src={staticFile(`content/${timeline.slug}/voice.wav`)} />
+    {timeline.music && <MusicBed timeline={timeline} fps={fps} />}
     {shown.flatMap((v) =>
       sfxFor(v.visual, v.dur, v.words).map(([at, name, vol], j) => (
         <Sequence key={`${v.key}-${j}`} from={v.from + at} durationInFrames={fps * 2} layout="none">
-          <Audio src={staticFile(`sfx/${name}.wav`)} volume={vol} />
+          {/* the marker sound rotates through recorded variants (no machine-gun repeats) */}
+          <Audio src={staticFile(`sfx/${name === 'pencil' ? ['pencil', 'pencil2', 'pencil3'][(v.from + j) % 3] : name}.wav`)} volume={vol} />
         </Sequence>
       )),
     )}
@@ -82,3 +109,42 @@ export const Soundtrack: React.FC<{timeline: Timeline; shown: Shown[]; fps: numb
     )}
   </>
 );
+
+// Music bed levels (owner: "very soft, not overtaking, just enough to grab attention"). Linear gain:
+// ~0.10 ≈ -20 dB in gaps between lines, ~0.045 ≈ -27 dB while the voice speaks.
+const BED_GAP = 0.1;
+const BED_UNDER_VOICE = 0.045;
+
+/** Soft looping music: fades in, dips under every spoken word (with a smooth release), fades out at the end. */
+/** lift(f) multiplies the bed (money-fantasy lifts at payday / reveal / peak; 0 = the drop before the snap-back). */
+export const MusicBed: React.FC<{timeline: Timeline; fps: number; lift?: (f: number) => number}> = ({timeline, fps, lift}) => {
+  const total = Math.ceil(timeline.duration * fps);
+  const gain = React.useMemo(() => {
+    const speaking = new Float32Array(total);
+    for (const b of timeline.beats)
+      for (const w of b.words) {
+        const a = Math.max(0, Math.floor((w.start - 0.15) * fps));
+        const z = Math.min(total, Math.ceil((w.end + 0.25) * fps));
+        for (let f = a; f < z; f++) speaking[f] = 1;
+      }
+    // smooth the on/off speech mask so the music breathes instead of pumping (~0.4 s glide)
+    const g = new Float32Array(total);
+    let cur = 1;
+    for (let f = 0; f < total; f++) {
+      cur += (speaking[f] - cur) * 0.08;
+      g[f] = BED_GAP + (BED_UNDER_VOICE - BED_GAP) * cur;
+    }
+    return g;
+  }, [timeline, fps, total]);
+  return (
+    <Audio
+      src={staticFile(`music/${timeline.music}.wav`)}
+      loop
+      volume={(f) => {
+        const fadeIn = Math.min(1, f / (fps * 1.2));
+        const fadeOut = Math.min(1, (total - f) / (fps * 1.5));
+        return (gain[Math.min(total - 1, Math.max(0, f))] ?? BED_GAP) * Math.max(0, Math.min(fadeIn, fadeOut)) * (lift ? lift(f) : 1);
+      }}
+    />
+  );
+};

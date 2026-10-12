@@ -1,0 +1,58 @@
+# Owner's "Top Creator Retention Formula" (The Whiteboard Content Producer/, 2026-10-10), mapped to this lab.
+# Evidence: reasoning (a practitioner formula, no study behind it). Treat each rule as a hypothesis the critics
+# and, later, channel analytics test. Where a rule conflicts with a lab gate (accuracy, no stick figures,
+# never publish), the gate wins.
+version: 1
+source: "The Whiteboard Content Producer/The Viral Narrative & Retention Engineer.pdf"
+evidence: reasoning
+rules:
+  - id: R1-open-loop
+    rule: "Slide 1 = a painful, highly specific behavioural contradiction that forces the viewer to stay."
+    apply: "Hook is a contradiction the viewer recognises ('remembers 1,000 sports stats, forgets what you said 5 minutes ago'). No generic titles. 'Did you know…' WORDING still capped by the script critic; the specific contradiction is what matters."
+    engine: supported
+    lab_evidence: "Peak-end hook 3→4 once the contradiction (longer exam, kinder memory) landed in <3 s (run3 a4)."
+  - id: R2-visual-evolution
+    rule: "Doodles are interconnected: elements drawn early reappear or MUTATE later, so the final frame tells the whole story."
+    apply: "Pick 1 anchor doodle per video (e.g. a scale, a battery, the boyfriend face) and plan where it returns and how it changes."
+    engine: partial   # 'keep' visual + reusing an icon; no true mutation of an existing drawing yet
+    lab_evidence: "Man-child a2 critic: punchline 'reuses the exact hook face with no new gag' → a mutation (face → baby ape) is the fix."
+  - id: R3-identity-mirror
+    rule: "On-screen lines act as a mirror: the viewer thinks 'that's literally me' or mentally tags someone."
+    apply: "At least one board caption per video written as the viewer's inner voice ('tomorrow. always tomorrow.')."
+    engine: supported
+  - id: R4-cognitive-breathing
+    rule: "Text blocks under 15 words; alternate a heavy term with a dead-simple visual analogy."
+    apply: "Every jargon term (neoteny, peak-end) is followed by an everyday doodle in the SAME or next beat."
+    engine: supported
+  - id: R5-micro-beats
+    rule: "≤15 words per beat; split arguments into sequential beats; every beat ADVANCES, none summarises."
+    apply: "Hard target ≤15 spoken words per beat (our beats ran 12–22). Cut any beat that restates the previous one."
+    engine: supported   # checkable from script.json; not yet an automatic check
+  - id: R6-kinetic-sync
+    rule: "Power words (Trap, Loop, Default, Rewired) land exactly when a stroke or highlight hits."
+    apply: "Every beat names its power word and sets it as the visual cue."
+    engine: supported   # cue/captionCue/cues already sync to word timings
+  - id: R7-accumulation
+    rule: "Don't wipe the board between slides; the board builds up and rewards viewers who stay to the final frame."
+    apply: "Plan the board as 2–3 phases, not 10 slides; wipe only between phases."
+    engine: partial   # Whiteboard shelf (2026-10-10): beat 'stay' shrinks a visual to a left-column thumbnail (max 3); 'wipe' starts a new phase. First critic-scored use: ex004 a3.
+    lab_evidence: "Video critic's recurring complaints: 'static beat', 'text-only card', retention 3 across runs."
+  - id: R8-loop-ending
+    rule: "End on an open challenge or direct CTA that drives re-watches and comment debates, not a generic conclusion."
+    apply: "Final beat = share line + a question people answer in comments ('Which one is your bf?'). No rage bait."
+    engine: supported
+  - id: R9-closure
+    rule: "Never leave a concept hanging as a cheap trick: open loop → visual tension → clear, actionable resolution."
+    apply: "Every hook question gets an explicit answer beat and one thing the viewer can DO."
+    engine: supported
+  - id: R10-identity-trigger
+    rule: "Voiceover lines that prompt immediate reflection ('why your brain defaults to this', 'the exact moment the loop starts')."
+    apply: "Second-person framing in at least the hook and the payoff."
+    engine: supported
+  - id: R11-persistent-canvas
+    rule: "Same as R7 at the code level: one canvas coordinate system; prior doodles stay or get modified by later marker actions."
+    engine: partial   # stay/shelf built; in-place modification of an existing drawing is not (the dudeApe icon fakes the mutation)
+  - id: R12-rhythm
+    rule: "Don't run at max speed; balance 3-second micro-beats with deliberate pauses where one visual breathes under a big truth."
+    apply: "One 'breathing' beat per video (pause 0.6–1.0 s) right before or after the core insight."
+    engine: supported   # per-beat 'pause'

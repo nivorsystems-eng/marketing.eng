@@ -191,8 +191,15 @@ def dir_mb(p: Path) -> float:
     return sum(f.stat().st_size for f in p.rglob("*") if f.is_file() and not f.is_symlink()) / 1e6
 
 
-def tool(conn, run_id: str, n: int, name: str, cmd: list[str], timeout: float | None = None, env: dict | None = None) -> sandbox.Result:
-    """The ONLY way the lab executes a tool: budget check → sandboxed run → invocation log."""
+def tool(conn, run_id: str, n: int, name: str, cmd: list[str], timeout: float | None = None, env: dict | None = None,
+         network: bool = False) -> sandbox.Result:
+    """The ONLY way the lab executes a tool: budget check → sandboxed run → invocation log.
+
+    network=True is allowed only for tools in config.NETWORK_TOOLS (paid ElevenLabs narration). Those run
+    outside the sandbox (the CLI needs the owner's login and the internet), are audited, and still count
+    against the budget."""
+    if network and name not in config.NETWORK_TOOLS:
+        raise Forbidden(f"tool {name!r} may not use the network")
     run = get_run(conn, run_id)
     budget = json.loads(run["budget_json"])
     today = dt.datetime.combine(dt.date.today(), dt.time()).timestamp()
@@ -210,7 +217,11 @@ def tool(conn, run_id: str, n: int, name: str, cmd: list[str], timeout: float | 
         db.audit(conn, "system", "deny_tool", {"run": run_id, "tool": name, "reason": reason})
         raise BudgetExceeded(reason)
     t = min(timeout or budget["tool_timeout_s"], budget["tool_timeout_s"])
-    res = sandbox.run(cmd, attempt_dir(run_id, n), t, env)
+    if network:
+        db.audit(conn, "system", "network_tool", {"run": run_id, "n": n, "tool": name})
+        res = sandbox.run_networked(cmd, t, env)
+    else:
+        res = sandbox.run(cmd, attempt_dir(run_id, n), t, env)
     outcome = "timeout" if res.timed_out else ("ok" if res.returncode == 0 else f"exit {res.returncode}")
     conn.execute("INSERT INTO invocations(run_id,attempt_n,tool,args_summary,decision,seconds,outcome,created_at) VALUES (?,?,?,?,?,?,?,?)",
                  (run_id, n, name, summary, "allowed", res.seconds, outcome, time.time()))

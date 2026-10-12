@@ -1,0 +1,555 @@
+{
+ "title": "Your Life on $10K a Month",
+ "voice": "puck",
+ "speed": 1.1,
+ "music": "lofi-01",
+ "headline": {
+  "kicker": "",
+  "title": "$10K A MONTH",
+  "hookOnly": true,
+  "thumb": {
+   "lines": [
+    "Your life on",
+    "*$10K* a month"
+   ],
+   "accent": "#2e9455",
+   "outro": true
+  }
+ },
+ "source": {
+  "url": "",
+  "author": "Dream video; one real-advice line: $2,000/mo at ~8%/yr for 10 y \u2248 $365.9K (own calc)"
+ },
+ "beats": [
+  {
+   "text": "If you took home ten K a month, this would be your life.",
+   "presenter": [
+    {
+     "expr": "shades"
+    },
+    {
+     "expr": "point",
+     "cue": "your life"
+    }
+   ],
+   "shot": [
+    "wide"
+   ],
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "lx2-penthouse-a",
+     "y": 0,
+     "sparkle": true,
+     "static": true
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "First of the month, your phone lights up. Plus ten thousand.",
+   "presenter": [
+    {
+     "expr": "phonelook"
+    },
+    {
+     "expr": "jawphone",
+     "cue": "plus"
+    }
+   ],
+   "shot": [
+    "medium",
+    "ots"
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "mp-phone-white",
+     "cue": "plus",
+     "x": 700,
+     "y": 640,
+     "w": 420,
+     "burst": true,
+     "rot": -4,
+     "sfx": "chaching",
+     "overlay": {
+      "text": "",
+      "dx": 0,
+      "dy": -40,
+      "size": 92,
+      "color": "#2e9455",
+      "count": [
+       0,
+       10000
+      ],
+      "prefix": "+$"
+     }
+    },
+    {
+     "kind": "music",
+     "cue": "plus",
+     "gain": 1.8,
+     "hold": 2.4,
+     "y": 0
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "So you wake up forty floors up, and the whole city glows under you.",
+   "presenter": [
+    {
+     "expr": "robe"
+    },
+    {
+     "expr": "armswide",
+     "cue": "whole city"
+    }
+   ],
+   "shot": [
+    "thirds",
+    "wide"
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Which means the car you used to screenshot? It's parked in your driveway.",
+   "presenter": [
+    {
+     "expr": "shades"
+    },
+    {
+     "expr": "carkeys",
+     "cue": "parked"
+    }
+   ],
+   "shot": [
+    "thirds",
+    "wide"
+   ],
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "lx2-driveway-a",
+     "y": 0,
+     "sparkle": true,
+     "cue": "the car"
+    },
+    {
+     "kind": "tag",
+     "text": "SUPERCAR",
+     "cue": "parked",
+     "stamp": "YOURS",
+     "x": 700,
+     "y": 430,
+     "size": 96
+    },
+    {
+     "kind": "music",
+     "cue": "parked",
+     "gain": 1.6,
+     "hold": 2.0,
+     "y": 0
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "So Friday, you pick her up. Rooftop. Order the whole menu.",
+   "presenter": [
+    {
+     "expr": "suit"
+    },
+    {
+     "expr": "cheers",
+     "cue": "rooftop"
+    }
+   ],
+   "shot": [
+    "thirds",
+    "thirds",
+    "mcu"
+   ],
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "lx2-rooftop",
+     "y": 0,
+     "sparkle": true,
+     "cue": "friday"
+    },
+    {
+     "kind": "img",
+     "src": "lx-partner-cheers",
+     "cue": "pick her",
+     "x": 770,
+     "y": 1220,
+     "w": 380,
+     "rot": 0
+    },
+    {
+     "kind": "img",
+     "src": "lx-steak",
+     "cue": "menu",
+     "x": 740,
+     "y": 560,
+     "w": 330,
+     "burst": true
+    },
+    {
+     "kind": "img",
+     "src": "lx-sushi",
+     "cue": "whole",
+     "x": 760,
+     "y": 380,
+     "w": 300,
+     "burst": true,
+     "sfx": "pop"
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "She's been eyeing that bag for months. So you just get it.",
+   "presenter": [
+    {
+     "expr": "grin"
+    },
+    {
+     "expr": "bagsrich",
+     "cue": "get it"
+    }
+   ],
+   "shot": [
+    "thirds"
+   ],
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "lx2-closet",
+     "y": 0,
+     "sparkle": true,
+     "cue": "eyeing"
+    },
+    {
+     "kind": "img",
+     "src": "lx-partner-wow",
+     "cue": "get it",
+     "x": 770,
+     "y": 1220,
+     "w": 380,
+     "rot": 0
+    },
+    {
+     "kind": "img",
+     "src": "lx-bags",
+     "cue": "get it",
+     "x": 740,
+     "y": 560,
+     "w": 360,
+     "burst": true,
+     "sfx": "chaching"
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Then you call your mom. Tell her to look outside.",
+   "presenter": [
+    {
+     "expr": "phoneshow"
+    },
+    {
+     "expr": "grin",
+     "cue": "outside"
+    }
+   ],
+   "shot": [
+    "mcu",
+    "thirds"
+   ],
+   "pause": 0.12,
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "lx2-penthouse-a",
+     "cue": "call",
+     "y": 0,
+     "sparkle": true
+    }
+   ]
+  },
+  {
+   "text": "New car. Giant red bow. Now she's crying, and you're crying.",
+   "presenter": [
+    {
+     "expr": "happy"
+    },
+    {
+     "expr": "cheers",
+     "cue": "crying"
+    }
+   ],
+   "shot": [
+    "thirds",
+    "thirds",
+    "mcu"
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "lx-giftcar",
+     "cue": "new car",
+     "x": 740,
+     "y": 640,
+     "w": 520,
+     "burst": true,
+     "sfx": "chaching"
+    },
+    {
+     "kind": "music",
+     "cue": "new car",
+     "gain": 1.5,
+     "hold": 2.0,
+     "y": 0
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "And the group chat? Miami this weekend. Your treat.",
+   "presenter": [
+    {
+     "expr": "tapbuy"
+    },
+    {
+     "expr": "watchflex",
+     "cue": "your treat"
+    }
+   ],
+   "shot": [
+    "medium",
+    "thirds"
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "mp-phone-white",
+     "cue": "group chat",
+     "x": 720,
+     "y": 640,
+     "w": 380,
+     "burst": true,
+     "rot": 4,
+     "sfx": "notify",
+     "overlay": {
+      "text": "MIAMI??",
+      "dx": 0,
+      "dy": -40,
+      "size": 84,
+      "color": "#d2443a"
+     }
+    },
+    {
+     "kind": "img",
+     "src": "lx-tickets",
+     "cue": "your treat",
+     "x": 740,
+     "y": 640,
+     "w": 360,
+     "burst": true
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "First class. Infinity pool. Champagne you can't even pronounce.",
+   "presenter": [
+    {
+     "expr": "shades"
+    },
+    {
+     "expr": "cheers",
+     "cue": "champagne"
+    }
+   ],
+   "shot": [
+    "wide",
+    "thirds",
+    "mcu"
+   ],
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "lx2-beach",
+     "y": 0,
+     "sparkle": true,
+     "cue": "infinity"
+    },
+    {
+     "kind": "img",
+     "src": "lx-partner-cheers",
+     "cue": "infinity",
+     "x": 770,
+     "y": 1220,
+     "w": 380,
+     "rot": 0
+    },
+    {
+     "kind": "img",
+     "src": "lx-champagne",
+     "cue": "champagne",
+     "x": 740,
+     "y": 520,
+     "w": 300,
+     "burst": true,
+     "sfx": "pop"
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "This is the life. Every single month.",
+   "presenter": [
+    {
+     "expr": "armswide"
+    },
+    {
+     "expr": "cheers",
+     "cue": "every"
+    }
+   ],
+   "shot": [
+    "wide"
+   ],
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "lx2-mansion",
+     "y": 0,
+     "sparkle": true,
+     "cue": "this is"
+    },
+    {
+     "kind": "rain",
+     "cue": "this is",
+     "y": 0,
+     "hold": 3.0
+    },
+    {
+     "kind": "music",
+     "cue": "this is",
+     "gain": 2.0,
+     "hold": 3.0,
+     "y": 0
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Real talk: invest two grand a month, and in ten years that's about three sixty-five K.",
+   "presenter": [
+    {
+     "expr": "leanin",
+     "cue": "real talk"
+    },
+    {
+     "expr": "watchflex",
+     "cue": "three sixty"
+    }
+   ],
+   "shot": [
+    "mcu",
+    "thirds"
+   ],
+   "pops": [
+    {
+     "kind": "slam",
+     "text": "$365K",
+     "cue": "three sixty",
+     "y": 470,
+     "color": "#2e9455",
+     "hold": 2.0,
+     "sfx": "chaching"
+    },
+    {
+     "kind": "text",
+     "text": "$2,000/mo \u00b7 ~8%/yr average \u00b7 not guaranteed",
+     "cue": "ten years",
+     "y": 660,
+     "size": 50
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Or keep watching these at two A.M. in your mom's basement. Your call.",
+   "presenter": [
+    {
+     "expr": "sad"
+    },
+    {
+     "expr": "grin",
+     "cue": "your call"
+    }
+   ],
+   "shot": [
+    "medium",
+    "mcu"
+   ],
+   "sfx": "tapestop",
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "mp-room-broke",
+     "y": 0,
+     "sparkle": true,
+     "cue": "two"
+    },
+    {
+     "kind": "music",
+     "cue": "two",
+     "gain": 0.2,
+     "hold": 1.8,
+     "y": 0
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Comment what you're buying first. Tag who you're spoiling.",
+   "presenter": [
+    {
+     "expr": "point",
+     "cue": "comment"
+    },
+    {
+     "expr": "grin",
+     "cue": "spoiling"
+    }
+   ],
+   "shot": [
+    "wide"
+   ],
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "lx2-penthouse-a",
+     "y": 0,
+     "sparkle": true,
+     "cue": "comment"
+    },
+    {
+     "kind": "img",
+     "src": "lx-partner-wave",
+     "cue": "spoiling",
+     "x": 770,
+     "y": 1220,
+     "w": 380,
+     "rot": 0
+    }
+   ],
+   "pause": 0.12
+  }
+ ]
+}

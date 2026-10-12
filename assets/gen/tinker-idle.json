@@ -1,0 +1,13 @@
+{
+ "name": "tinker-idle",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "768x1024",
+ "seed": 3,
+ "subject": "the stick-figure character 'The Casual Tinkerer' from the reference sheet: a round head with big swoopy messy dark hair, simple dot eyes and expressive eyebrows, a loose long-sleeve shirt with rolled-up cuffs at the forearms, thin single-line stick arms and legs, simple small hands and feet. Redraw him with CLEAN SMOOTH confident charcoal lines (#2b2b2b), uniform medium-heavy weight, rounded line ends, absolutely no sketchy pencil strokes, no doubled lines, no hatching, no scribbles; the shirt is a flat soft light-grey fill; hair a flat dark charcoal fill. Pose: standing full body facing the viewer, arms crossed, legs casually crossed at the ankles, a relaxed friendly smile. One single character only.",
+ "prompt": "Informal hand-drawn whiteboard explainer illustration, same art style as the reference images: clean smooth medium-heavy charcoal outlines (#2b2b2b) with rounded line ends, flat muted colour fills with one soft shadow tone, simple friendly shapes, soft flat material texture (no scribbles, no sketchy or doubled lines). Muted palette: blue-greys, warm greys, with at most one accent colour. the stick-figure character 'The Casual Tinkerer' from the reference sheet: a round head with big swoopy messy dark hair, simple dot eyes and expressive eyebrows, a loose long-sleeve shirt with rolled-up cuffs at the forearms, thin single-line stick arms and legs, simple small hands and feet. Redraw him with CLEAN SMOOTH confident charcoal lines (#2b2b2b), uniform medium-heavy weight, rounded line ends, absolutely no sketchy pencil strokes, no doubled lines, no hatching, no scribbles; the shirt is a flat soft light-grey fill; hair a flat dark charcoal fill. Pose: standing full body facing the viewer, arms crossed, legs casually crossed at the ankles, a relaxed friendly smile. One single character only. Single subject only, centred, fully visible with a margin around it, on a perfectly plain flat solid cream background (#f6f1e3); no scenery, no ground shadow beyond a faint contact shadow, no frame, no border, no paper texture, no UI. Absolutely no text, letters, numbers, labels or symbols that look like writing anywhere.",
+ "refs": [
+  "assets/refs/tinkerer-sheet.png"
+ ],
+ "seconds": 12.4,
+ "created": "2026-10-10 22:41:36"
+}

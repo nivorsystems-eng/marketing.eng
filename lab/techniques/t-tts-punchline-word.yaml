@@ -1,0 +1,7 @@
+id: tts-punchline-word
+skill: narration_pacing
+context: "Short punchline words that end a sentence (Kokoro 'heart')."
+problem: "'committed to the bit' transcribed as 'bet'; 'can beat a shorter one' as 'can be the shorter one' (meaning inverted)."
+change: "Check the STT transcript of every punchline; prefer longer, unambiguous punchline words (role, length) over short vowels (bit, beat)."
+evidence: []   # ex001 run3 a3, ex004 a2
+limitations: "STT is a proxy for human listeners."

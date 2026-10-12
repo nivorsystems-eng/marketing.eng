@@ -1,0 +1,13 @@
+{
+ "name": "vb-studio",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "1024x1792",
+ "seed": 21,
+ "subject": "Use this reference ONLY for its art style: bold clean comic outlines, cel shading, warm cinematic lighting, rich colours. Draw an EMPTY room interior, completely unoccupied: absolutely nobody in it, no man, no person, no figure, no silhouette, no character. Vertical phone-video background, no text, no letters, no logos, with an empty open floor across the bottom third. Scene: an empty professional video studio with cinema cameras on tripods pointing at an empty spot, softbox lights, equipment cases.",
+ "prompt": "Use this reference ONLY for its art style: bold clean comic outlines, cel shading, warm cinematic lighting, rich colours. Draw an EMPTY room interior, completely unoccupied: absolutely nobody in it, no man, no person, no figure, no silhouette, no character. Vertical phone-video background, no text, no letters, no logos, with an empty open floor across the bottom third. Scene: an empty professional video studio with cinema cameras on tripods pointing at an empty spot, softbox lights, equipment cases.",
+ "refs": [
+  "assets/vance/ref-p0-0.png"
+ ],
+ "seconds": 37.8,
+ "created": "2026-10-11 22:31:02"
+}

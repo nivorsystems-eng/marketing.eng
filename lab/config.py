@@ -18,3 +18,6 @@ DEFAULT_BUDGET = {
     "tool_timeout_s": 1800,    # any single tool call
 }
 DAILY_CPU_SECONDS = 4 * 3600
+
+# Tools allowed to reach the network (run outside the sandbox, audited). Paid: ElevenLabs narration.
+NETWORK_TOOLS = {"tts-eleven"}

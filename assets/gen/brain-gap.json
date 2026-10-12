@@ -1,0 +1,13 @@
+{
+ "name": "brain-gap",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "1024x1024",
+ "seed": 5,
+ "subject": "the same soft pink-grey human brain as the reference image, with a literal missing chunk: a clean round hole right through the middle of it, like a bite taken out, a few tiny crumbs floating near the hole",
+ "prompt": "Informal hand-drawn whiteboard explainer illustration, same art style as the reference images: clean smooth medium-heavy charcoal outlines (#2b2b2b) with rounded line ends, flat muted colour fills with one soft shadow tone, simple friendly shapes, soft flat material texture (no scribbles, no sketchy or doubled lines). Muted palette: blue-greys, warm greys, with at most one accent colour. the same soft pink-grey human brain as the reference image, with a literal missing chunk: a clean round hole right through the middle of it, like a bite taken out, a few tiny crumbs floating near the hole Single subject only, centred, fully visible with a margin around it, on a perfectly plain flat solid cream background (#f6f1e3); no scenery, no ground shadow beyond a faint contact shadow, no frame, no border, no paper texture, no UI. Absolutely no text, letters, numbers, labels or symbols that look like writing anywhere.",
+ "refs": [
+  "assets/gen/test-brain.png"
+ ],
+ "seconds": 15.2,
+ "created": "2026-10-10 22:51:04"
+}

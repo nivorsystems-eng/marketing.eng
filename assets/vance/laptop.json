@@ -1,0 +1,13 @@
+{
+ "name": "laptop",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "768x1024",
+ "seed": 3,
+ "subject": "Edit this image. Keep the EXACT same man and comic-book art style: same face, black slicked-back hair, thick black mustache, same black suit and burgundy turtleneck, silver watch, burgundy loafers, same bold outlines and cel shading, same plain cream background, same size and same position in the frame. Only change: holding an open silver laptop on one forearm and typing with the other hand, focused confident face.",
+ "prompt": "Edit this image. Keep the EXACT same man and comic-book art style: same face, black slicked-back hair, thick black mustache, same black suit and burgundy turtleneck, silver watch, burgundy loafers, same bold outlines and cel shading, same plain cream background, same size and same position in the frame. Only change: holding an open silver laptop on one forearm and typing with the other hand, focused confident face.",
+ "refs": [
+  "assets/gen/vance-idle.png"
+ ],
+ "seconds": 9.1,
+ "created": "2026-10-11 22:32:22"
+}

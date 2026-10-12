@@ -1,0 +1,13 @@
+{
+ "name": "lx-partner-wave",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "768x1024",
+ "seed": 3,
+ "subject": "Edit this image. Keep the EXACT same woman: same face, same long dark wavy hair, same red dress, same gold earrings, same smooth charcoal line style, same plain cream background, same size and same position. Only change: waving happily at the viewer with one raised open hand, a big smile.",
+ "prompt": "Edit this image. Keep the EXACT same woman: same face, same long dark wavy hair, same red dress, same gold earrings, same smooth charcoal line style, same plain cream background, same size and same position. Only change: waving happily at the viewer with one raised open hand, a big smile.",
+ "refs": [
+  "assets/gen/lx-partner.png"
+ ],
+ "seconds": 15.5,
+ "created": "2026-10-11 15:51:01"
+}

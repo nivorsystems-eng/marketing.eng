@@ -1,0 +1,11 @@
+{
+ "name": "m100-money-tree",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "1536x1536",
+ "seed": null,
+ "subject": "a big lush round tree whose leaves are green dollar bills, a few gold coins on the ground at its roots",
+ "prompt": "Bold cartoon illustration for a vertical phone video: very thick, uniform, smooth black outlines (#1f1f1f) on every shape, flat bright saturated colour fills with one simple shadow tone, chunky simple shapes, minimal interior detail, high contrast, crisp clean edges (no sketchy or doubled lines, no texture, no gradients). a big lush round tree whose leaves are green dollar bills, a few gold coins on the ground at its roots Single subject only, centred, fully visible with a margin around it, on a perfectly plain flat solid cream background (#f6f1e3); no scenery, no ground shadow beyond a faint contact shadow, no frame, no border, no paper texture, no UI. Absolutely no text, letters, numbers, labels or symbols that look like writing anywhere.",
+ "refs": [],
+ "seconds": 34.2,
+ "created": "2026-10-11 11:31:53"
+}

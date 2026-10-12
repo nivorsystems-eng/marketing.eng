@@ -23,3 +23,10 @@ clarity; that verdict reflects noise, not a real change.
 - `compare` should only claim improved/regressed on a category when the change is ≥ 2 points, or ≥ 1 point
   confirmed by both critic runs.
 - Add human ratings (`lab feedback`) to this log as the ground truth to calibrate against.
+
+## 2026-10-10: evidence gap, the critic could not see animation
+The video critic samples stills at beat mid/end. After adding motion FX (spark bursts, bounce landings,
+highlighter swipes, eraser wipes, ink boil), scores for hook/visual/retention stayed at 3/3/3, and the critic's
+evidence never mentioned any of the motion. Transient effects (~0.5 s) fall between sampled frames.
+**Change (evidence only, rubric unchanged):** from run 3 attempt 2, packs include `frames/motion_*.png`:
+6 frames across each visual's first 1.6 s. Scores before/after this change are not strictly comparable.

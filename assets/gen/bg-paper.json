@@ -1,0 +1,13 @@
+{
+ "name": "bg-paper",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "1088x1920",
+ "seed": 7,
+ "subject": "Vertical empty background plate in the same informal whiteboard illustration style as the reference image: a single sheet of warm cream paper filling the whole frame, very faint pale grey rolling hills along the lower part with a thin soft charcoal ground line, two small faint soft clouds near the top corners, the bottom-left corner of the paper gently curled up with a soft shadow, a large calm empty area in the middle and top. Nothing else: no characters, no objects, no boxes, no frame, no text, no letters, no numbers.",
+ "prompt": "Vertical empty background plate in the same informal whiteboard illustration style as the reference image: a single sheet of warm cream paper filling the whole frame, very faint pale grey rolling hills along the lower part with a thin soft charcoal ground line, two small faint soft clouds near the top corners, the bottom-left corner of the paper gently curled up with a soft shadow, a large calm empty area in the middle and top. Nothing else: no characters, no objects, no boxes, no frame, no text, no letters, no numbers.",
+ "refs": [
+  "assets/refs/clean/mind-psychology-emot-p1-1.png"
+ ],
+ "seconds": 11.9,
+ "created": "2026-10-10 21:38:05"
+}

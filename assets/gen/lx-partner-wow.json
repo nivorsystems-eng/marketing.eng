@@ -1,0 +1,13 @@
+{
+ "name": "lx-partner-wow",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "768x1024",
+ "seed": 3,
+ "subject": "Edit this image. Keep the EXACT same woman: same face, same long dark wavy hair, same red dress, same gold earrings, same smooth charcoal line style, same plain cream background, same size and same position. Only change: delighted and amazed: both hands clasped together under her chin, eyes sparkling, a huge open smile.",
+ "prompt": "Edit this image. Keep the EXACT same woman: same face, same long dark wavy hair, same red dress, same gold earrings, same smooth charcoal line style, same plain cream background, same size and same position. Only change: delighted and amazed: both hands clasped together under her chin, eyes sparkling, a huge open smile.",
+ "refs": [
+  "assets/gen/lx-partner.png"
+ ],
+ "seconds": 20.0,
+ "created": "2026-10-11 15:51:05"
+}

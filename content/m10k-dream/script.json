@@ -1,0 +1,559 @@
+{
+ "title": "Your Life on $10K a Month",
+ "voice": "kurk",
+ "speed": 1.2,
+ "music": "lofi-01",
+ "headline": {
+  "kicker": "",
+  "title": "$10K A MONTH",
+  "hookOnly": true,
+  "thumb": {
+   "lines": [
+    "Your life on",
+    "*$10K* a month"
+   ],
+   "accent": "#2e9455",
+   "outro": true
+  }
+ },
+ "source": {
+  "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2025",
+  "author": "$10K take-home \u2248 $160K salary (2025 federal + FICA, own calc); prices are illustrative; $2,000/mo at ~8%/yr \u2248 $365.9K in 10 y"
+ },
+ "beats": [
+  {
+   "text": "If you took home ten K a month, this would be your life.",
+   "presenter": [
+    {
+     "expr": "shades"
+    },
+    {
+     "expr": "point",
+     "cue": "your life"
+    }
+   ],
+   "shot": [
+    "wide"
+   ],
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "lx-bg-penthouse",
+     "y": 0,
+     "static": true
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "First of the month, your phone buzzes. Plus ten thousand.",
+   "presenter": [
+    {
+     "expr": "phonelook"
+    },
+    {
+     "expr": "jawphone",
+     "cue": "plus"
+    }
+   ],
+   "shot": [
+    "medium",
+    "ots"
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "mp-phone-white",
+     "cue": "plus",
+     "x": 700,
+     "y": 640,
+     "w": 420,
+     "rot": -4,
+     "sfx": "chaching",
+     "overlay": {
+      "text": "",
+      "dx": 0,
+      "dy": -40,
+      "size": 92,
+      "color": "#2e9455",
+      "count": [
+       0,
+       10000
+      ],
+      "prefix": "+$"
+     }
+    },
+    {
+     "kind": "balance",
+     "value": 10000,
+     "cue": "ten thousand",
+     "sfx": "none"
+    },
+    {
+     "kind": "music",
+     "cue": "plus",
+     "gain": 1.8,
+     "hold": 2.4,
+     "y": 0
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "So you finally move out. Forty floors up. The whole city is your view.",
+   "presenter": [
+    {
+     "expr": "robe"
+    },
+    {
+     "expr": "armswide",
+     "cue": "whole city"
+    }
+   ],
+   "shot": [
+    "thirds",
+    "wide"
+   ],
+   "pops": [
+    {
+     "kind": "tag",
+     "text": "$3,200",
+     "cue": "move out",
+     "stamp": "PAID",
+     "x": 700,
+     "y": 430
+    },
+    {
+     "kind": "balance",
+     "value": 6800,
+     "cue": "move out"
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "And since rent's handled, the car you've been eyeing? It's yours.",
+   "presenter": [
+    {
+     "expr": "explain"
+    },
+    {
+     "expr": "carkeys",
+     "cue": "yours"
+    }
+   ],
+   "shot": [
+    "thirds",
+    "wide"
+   ],
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "lx-bg-driveway",
+     "y": 0,
+     "cue": "the car"
+    },
+    {
+     "kind": "img",
+     "src": "lx-sportscar",
+     "cue": "yours",
+     "x": 700,
+     "y": 1200,
+     "w": 500,
+     "sfx": "chaching"
+    },
+    {
+     "kind": "tag",
+     "text": "$900/MO",
+     "cue": "yours",
+     "stamp": "PAID",
+     "x": 700,
+     "y": 420
+    },
+    {
+     "kind": "balance",
+     "value": 5900,
+     "cue": "yours"
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "That car gets you to Friday night. Rooftop dinner with your girl.",
+   "presenter": [
+    {
+     "expr": "suit"
+    },
+    {
+     "expr": "cheers",
+     "cue": "rooftop"
+    }
+   ],
+   "shot": [
+    "thirds"
+   ],
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "lx-bg-rooftop",
+     "y": 0,
+     "cue": "friday"
+    },
+    {
+     "kind": "img",
+     "src": "lx-partner-cheers",
+     "cue": "girl",
+     "x": 770,
+     "y": 1220,
+     "w": 380,
+     "rot": 0
+    },
+    {
+     "kind": "tag",
+     "text": "$250",
+     "cue": "rooftop",
+     "stamp": "PAID",
+     "x": 700,
+     "y": 400
+    },
+    {
+     "kind": "balance",
+     "value": 5650,
+     "cue": "rooftop"
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "She mentions the bag she's been eyeing. So Saturday, you both go shopping.",
+   "presenter": [
+    {
+     "expr": "grin"
+    },
+    {
+     "expr": "bagsrich",
+     "cue": "shopping"
+    }
+   ],
+   "shot": [
+    "thirds"
+   ],
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "lx-bg-closet",
+     "y": 0,
+     "cue": "saturday"
+    },
+    {
+     "kind": "img",
+     "src": "lx-partner-bags",
+     "cue": "shopping",
+     "x": 770,
+     "y": 1220,
+     "w": 380,
+     "rot": 0
+    },
+    {
+     "kind": "tag",
+     "text": "$700",
+     "cue": "shopping",
+     "stamp": "PAID",
+     "x": 700,
+     "y": 400
+    },
+    {
+     "kind": "balance",
+     "value": 4950,
+     "cue": "shopping"
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "And because the bills already paid themselves, you book the weekend away.",
+   "presenter": [
+    {
+     "expr": "lounge"
+    },
+    {
+     "expr": "tapbuy",
+     "cue": "book"
+    }
+   ],
+   "shot": [
+    "mcu",
+    "thirds"
+   ],
+   "pops": [
+    {
+     "kind": "tag",
+     "text": "$800",
+     "cue": "bills",
+     "stamp": "AUTO",
+     "x": 700,
+     "y": 420
+    },
+    {
+     "kind": "balance",
+     "value": 4150,
+     "cue": "bills"
+    },
+    {
+     "kind": "img",
+     "src": "lx-tickets",
+     "cue": "book",
+     "x": 740,
+     "y": 650,
+     "w": 360,
+     "sfx": "notify"
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "First class. Then the beach. Then champagne.",
+   "presenter": [
+    {
+     "expr": "shades"
+    },
+    {
+     "expr": "cheers",
+     "cue": "champagne"
+    }
+   ],
+   "shot": [
+    "wide",
+    "thirds"
+   ],
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "lx-bg-beach",
+     "y": 0,
+     "cue": "beach"
+    },
+    {
+     "kind": "img",
+     "src": "lx-partner-wow",
+     "cue": "beach",
+     "x": 770,
+     "y": 1220,
+     "w": 380,
+     "rot": 0
+    },
+    {
+     "kind": "img",
+     "src": "lx-champagne",
+     "cue": "champagne",
+     "x": 740,
+     "y": 560,
+     "w": 300,
+     "sfx": "pop"
+    },
+    {
+     "kind": "tag",
+     "text": "$1,000",
+     "cue": "first class",
+     "stamp": "BOOKED",
+     "x": 700,
+     "y": 400
+    },
+    {
+     "kind": "balance",
+     "value": 3150,
+     "cue": "first class"
+    },
+    {
+     "kind": "music",
+     "cue": "beach",
+     "gain": 1.6,
+     "hold": 2.5,
+     "y": 0
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "But here's what changes everything. Twenty percent goes into investments first.",
+   "presenter": [
+    {
+     "expr": "leanin",
+     "cue": "here's"
+    },
+    {
+     "expr": "chartride",
+     "cue": "twenty percent"
+    }
+   ],
+   "shot": [
+    "mcu",
+    "thirds"
+   ],
+   "pops": [
+    {
+     "kind": "balance",
+     "value": 1150,
+     "cue": "twenty percent"
+    },
+    {
+     "kind": "img",
+     "src": "mp-green-bars",
+     "cue": "investments",
+     "x": 740,
+     "y": 680,
+     "w": 420,
+     "sfx": "swoosh_up"
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "So ten years later? Now we're talking three hundred sixty-five K.",
+   "presenter": [
+    {
+     "expr": "watchflex"
+    },
+    {
+     "expr": "armswide",
+     "cue": "three hundred"
+    }
+   ],
+   "shot": [
+    "wide",
+    "mcu"
+   ],
+   "pops": [
+    {
+     "kind": "text",
+     "text": "$2,000/mo \u00b7 ~8%/yr average \u00b7 not guaranteed",
+     "cue": "ten years",
+     "y": 700,
+     "size": 50
+    },
+    {
+     "kind": "slam",
+     "text": "$365K",
+     "cue": "three hundred",
+     "y": 470,
+     "color": "#2e9455",
+     "sfx": "chaching",
+     "hold": 2.4
+    },
+    {
+     "kind": "rain",
+     "cue": "three hundred",
+     "y": 0,
+     "hold": 2.6
+    },
+    {
+     "kind": "music",
+     "cue": "three hundred",
+     "gain": 2.0,
+     "hold": 2.6,
+     "y": 0
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "None of that was luck. It happened because you built a skill people pay for.",
+   "presenter": [
+    {
+     "expr": "suit",
+     "cue": "none"
+    },
+    {
+     "expr": "count1",
+     "cue": "skill"
+    },
+    {
+     "expr": "thumbsup",
+     "cue": "pay for"
+    }
+   ],
+   "shot": [
+    "mcu",
+    "thirds"
+   ],
+   "pops": [
+    {
+     "kind": "img",
+     "src": "mp-grad-cap",
+     "cue": "skill",
+     "x": 740,
+     "y": 700,
+     "w": 340
+    }
+   ],
+   "pause": 0.12
+  },
+  {
+   "text": "Today it's just a picture. But every picture starts with step one: learn that skill.",
+   "presenter": [
+    {
+     "expr": "sad"
+    },
+    {
+     "expr": "presentup",
+     "cue": "step one"
+    }
+   ],
+   "shot": [
+    "medium",
+    "thirds"
+   ],
+   "sfx": "tapestop",
+   "pause": 0.25,
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "mp-room-broke",
+     "y": 0,
+     "cue": "today"
+    },
+    {
+     "kind": "music",
+     "cue": "today",
+     "gain": 0.15,
+     "hold": 1.6,
+     "y": 0
+    }
+   ]
+  },
+  {
+   "text": "Comment what you'd buy first. Send this to the one you'd take to dinner.",
+   "presenter": [
+    {
+     "expr": "point",
+     "cue": "comment"
+    },
+    {
+     "expr": "grin",
+     "cue": "send"
+    }
+   ],
+   "shot": [
+    "wide"
+   ],
+   "pops": [
+    {
+     "kind": "bg",
+     "src": "lx-bg-penthouse",
+     "y": 0,
+     "cue": "send"
+    },
+    {
+     "kind": "img",
+     "src": "lx-partner-wave",
+     "cue": "dinner",
+     "x": 770,
+     "y": 1220,
+     "w": 380,
+     "rot": 0
+    }
+   ],
+   "pause": 0.12
+  }
+ ]
+}

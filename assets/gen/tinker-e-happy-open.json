@@ -1,0 +1,13 @@
+{
+ "name": "tinker-e-happy-open",
+ "model": "black-forest-labs/flux.2-klein-4b",
+ "size": "768x1024",
+ "seed": 3,
+ "subject": "Edit this image. Keep EVERYTHING exactly the same, pixel for pixel: same character, same pose, same line style, same position. Only change the mouth: open mid-word as if talking, a medium open mouth.",
+ "prompt": "Edit this image. Keep EVERYTHING exactly the same, pixel for pixel: same character, same pose, same line style, same position. Only change the mouth: open mid-word as if talking, a medium open mouth.",
+ "refs": [
+  "assets/gen/tinker-e-happy.png"
+ ],
+ "seconds": 9.3,
+ "created": "2026-10-10 23:23:29"
+}
