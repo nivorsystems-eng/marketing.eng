@@ -334,8 +334,15 @@ def run(dry: bool) -> None:
                 g.label(uid, LABELS["call"], LABELS["done"])
 
         elif addr.lower() == g.user.lower() or is_automated(msg, addr):
-            action = "skipped-automated"
-            if not dry:
+            # keep the inbox clean: file automated mail like the one-time cleanup did, mark it read, archive it
+            from cleanup_inbox import RULES
+            folder = next(l for l, pat in RULES if re.search(pat, f"{addr} {subject}".lower()))
+            action = f"filed:{folder}"
+            if not dry and addr.lower() != g.user.lower():
+                g.imap.uid("STORE", uid, "+X-GM-LABELS", f'("{folder}" "{LABELS["done"]}")')
+                g.imap.uid("STORE", uid, "+FLAGS", "(\\Seen)")
+                g.imap.uid("MOVE", uid, '"[Gmail]/All Mail"')
+            elif not dry:
                 g.label(uid, LABELS["done"])
 
         elif con.execute("SELECT 1 FROM suppress WHERE addr=?", (addr.lower(),)).fetchone():
