@@ -1,0 +1,193 @@
+{
+ "id": "reve-2",
+ "credit": "Reve 2.0 launch, @reve on X, Jun 3 2026",
+ "source": "https://x.com/reve/status/2062260665121919101",
+ "hook": {
+  "visual_0_2s": "0.00–0.27 s: a black frame with no sound. Then one tall image tile with a thin light outline pops in just right of centre, on black. By 1.0 s about seven tiles of different sizes are scattered across the black. Each is a fragment of one themed scene and has the same thin stroke. Tiles appear and vanish out of sync, so by 1.5 s it is a different set. At about 2.0 s the images empty out and only their outlines remain: two hollow rectangles at centre. These hollow boxes are the product's selection-box motif, which comes back all through the film.",
+  "caption_0_2s": null,
+  "sound_guess": "GUESS: the 0.27 s of measured silence suggests a music or tonal hit starts with the first tile. The tiles that pop in and out of sync probably sit on soft plucks or chimes, with nothing louder until the hard cut to white at 2.2 s. There is no evidence of a voiceover.",
+  "tactic": "Curiosity",
+  "mechanic": null
+ },
+ "product_first_seen_s": 0.5,
+ "category_stated_s": 4.0,
+ "founder_on_camera": false,
+ "beats": [
+  {
+   "t": "0.0–0.27",
+   "shot": "Pure black",
+   "text": "none",
+   "caption_style": "none",
+   "motion": "Hold",
+   "audio": "Silence (measured)"
+  },
+  {
+   "t": "0.27–2.2",
+   "shot": "Black canvas with scattered image tiles that have thin light outlines, each a fragment of one scene. Near 2.0 s they reduce to two hollow rectangles at centre.",
+   "text": "none",
+   "caption_style": "none",
+   "motion": "Tiles pop in with a stagger, swap out of sync, then the image fill fades out and leaves only the strokes, which gather at centre",
+   "audio": "GUESS: music starts; small hits on each tile pop"
+  },
+  {
+   "t": "2.2–4.84",
+   "shot": "Full white card, centred wordmark with a superscript version number. It is replaced by a one-line tagline by about 4.0 s.",
+   "text": "[wordmark] 2.0 → \"images you can touch\"",
+   "caption_style": "Black sans on white, dead centre, small and with lots of space around it, lowercase. The first word is bold and the rest is regular weight. No other elements.",
+   "motion": "Hard cut from black to white (the biggest jump in brightness). The type swaps in place; it does not seem to fly in.",
+   "audio": "GUESS: a downbeat or swell on the cut to white"
+  },
+  {
+   "t": "4.84–5.57",
+   "shot": "Black with one hollow outline rectangle at centre",
+   "text": "none",
+   "caption_style": "none",
+   "motion": "A bridge frame; the box looks ready to grow into the next shot",
+   "audio": "GUESS: a soft transitional tone"
+  },
+  {
+   "t": "5.57–6.57",
+   "shot": "Full-bleed photo: hands make a finger-frame around a subject. Two or three nested outline rectangles inside lead in to the subject.",
+   "text": "none",
+   "caption_style": "none",
+   "motion": "A push through the nested frames toward the subject (zoom-through-frames)",
+   "audio": "GUESS: music builds"
+  },
+  {
+   "t": "6.57–8.58",
+   "shot": "Fast montage of full-bleed images on a touch theme (a frame-and-zoom on a landscape, two hands reaching, a hand against the sun)",
+   "text": "none",
+   "caption_style": "none",
+   "motion": "A burst of about 10 hard cuts in 2 s (shots of 0.13–0.4 s). The nested-box overlay carries over onto the first shots.",
+   "audio": "GUESS: cuts land on fast rhythmic hits or a short rising build"
+  },
+  {
+   "t": "8.58–9.74",
+   "shot": "Black with two hollow outline rectangles, one large and one inner, overlapping",
+   "text": "none",
+   "caption_style": "none",
+   "motion": "A bridge frame after the burst, a breather of about 1.2 s",
+   "audio": "GUESS: the music thins out or holds"
+  },
+  {
+   "t": "9.74–11.24",
+   "shot": "A plain studio portrait (the 'before') with selection rectangles laid over specific regions: head, a small detail box, body",
+   "text": "none",
+   "caption_style": "none",
+   "motion": "The boxes seem to sit or draw on top of the image and mark what will be edited. The shot holds for about 1.5 s so you can read it.",
+   "audio": "GUESS: an ambient hold"
+  },
+  {
+   "t": "11.24–12.08",
+   "shot": "The same portrait and framing, edited (the 'after'): the subject is now heavily restyled while composition and identity stay the same",
+   "text": "none",
+   "caption_style": "none",
+   "motion": "A hard cut is the whole before/after transition. There is no slider, wipe or label.",
+   "audio": "GUESS: an accent hit on the reveal"
+  },
+  {
+   "t": "12.08–12.58",
+   "shot": "Black with two hollow rectangles side by side",
+   "text": "none",
+   "caption_style": "none",
+   "motion": "A bridge frame",
+   "audio": "GUESS: a transitional tone"
+  },
+  {
+   "t": "12.58–13.38",
+   "shot": "Full white card",
+   "text": "\"refine every detail\"",
+   "caption_style": "Same treatment as the earlier tagline: centred, lowercase, first word bold and the rest regular, black on white",
+   "motion": "Hard cut to white; static type",
+   "audio": "GUESS: a downbeat"
+  },
+  {
+   "t": "13.38–20.02",
+   "shot": "NOT SAMPLED. Cut data only: a quick triple (13.38, 13.51, 13.65), shots of 0.66 s and 0.81 s, a hold of about 3 s (15.12–18.15), a rapid triple (18.15, 18.32, 18.49), then a last shot of about 1.3 s",
+   "text": "unknown (an end card with the wordmark is likely)",
+   "caption_style": "unknown; probably the same white-card system",
+   "motion": "Second burst, a long demo hold, a flicker, then the end card (inferred from the cut timing)",
+   "audio": "GUESS: a final hit on the end card"
+  }
+ ],
+ "pacing": "A slow assembled tease (2 cuts in the first 5 s) leads to a hard white wordmark card. Then a frantic burst (~5 cuts/s from 6.6 to 8.6 s), a calm before/after hold, a type card, a second smaller burst, a ~3 s hold, and a flicker into the end. Fast and slow alternate, with black wireframe frames as breathers between them.",
+ "signature_moves": [
+  {
+   "move": "Turn the product's core interaction (here, a selection box) into the film's transition grammar: hollow outline frames on black link every section and morph into the next shot.",
+   "code_buildable": true,
+   "code_translation": "Make an SVG <rect> component with a 1px stroke. Interpolate x/y/width/height with spring() between keyframes so a box on black grows into the bounds of the next screenshot or UI panel. For SaaS, use the client's real primitive: a cursor selection, a table-cell highlight, a card border or a focus ring."
+  },
+  {
+   "move": "Open on fragments of the product's output scattered on black. Then remove the content and keep only the frames, so the viewer sees the structure before the name.",
+   "code_buildable": true,
+   "code_translation": "Lay out 6–8 <Img> tiles of the client's real UI crops or outputs on black. Stagger them in with spring scale from 0.9 to 1 and opacity, swapping some at different times. At about 1.8 s, interpolate image opacity to 0 while the stroke stays, then move the rects to centre. Hard-cut to the wordmark at about 2.2 s."
+  },
+  {
+   "move": "Use three surfaces in rotation: black for wireframe and suspense, white for type cards, full-bleed for product output. Change surface on every section so the brightness jump does the work of a transition.",
+   "code_buildable": true,
+   "code_translation": "Build a sequence of <Sequence> blocks where each scene declares surface: 'black' | 'white' | 'bleed'. Use hard cuts with no crossfades. Enforce in the scene schema that two scenes in a row never share a surface."
+  },
+  {
+   "move": "Type cards are short, lowercase, three-to-four-word benefit phrases, centred and alone on white. The key word is bold and the rest regular.",
+   "code_buildable": true,
+   "code_translation": "Make a <TypeCard> that takes props {bold, rest} and renders one line in the client's brand sans: fontWeight 700 for the bold word, 400 for the rest, small size, lots of space around it. Static, with no entrance animation, held for 0.8–2.5 s."
+  },
+  {
+   "move": "Show before/after with a hard cut and no comment. Mark the 'before' with selection boxes on the exact regions that will change, hold long enough to read it, then cut to the same framing transformed.",
+   "code_buildable": true,
+   "code_translation": "Recreate the client's UI state A with overlay rects drawn by stroke-dashoffset on the regions that change. Hold about 1.5 s, then hard-cut to UI state B in an identical layout. No slider and no 'before/after' labels."
+  },
+  {
+   "move": "Put a micro-burst of cuts (0.13–0.3 s each) right before a calm hold, so the hold feels like a landing.",
+   "code_buildable": true,
+   "code_translation": "Map an array of 6–10 assets (feature screens, outputs, integrations) to <Sequence durationInFrames={4–9}> at 30 fps, then a 45-frame hold on the hero shot. Sync it to a licensed track's beat grid if one is used."
+  },
+  {
+   "move": "Zoom through nested frames: concentric outline rectangles lead the eye, and the camera pushes through them into the detail.",
+   "code_buildable": true,
+   "code_translation": "Stack 3 rects inset around a target point on a UI screenshot. Animate a parent transform scale from 1 to 3–4 with the transform origin at the target, so the screen dives from overview into one feature."
+  }
+ ],
+ "best_for": "Products whose core action is visual and region-based: select something, then change it. That covers image, design, video and photo editors, AI creative tools, whiteboards, spreadsheets and BI dashboards, and form or site builders. It works best for a version-number launch where the brand is already known and the job is to show a capability jump, not to explain a problem. In 10 s hooks, use the scatter-to-frames opener plus one before/after. In 45–60 s films, repeat the bridge → burst → before/after → type card loop 3–4 times, one feature per loop.",
+ "avoid": "Don't copy their creative: the jazz-scene tile collage, the hand/finger-frame and 'touch' imagery, the restyled-portrait gag, their tagline wording or their wordmark layout. All of that is their expression, and Nivor can't use stock or AI footage anyway, so use the client's real UI and outputs. The pattern fails for products with no visible output (APIs, infra, backend tools), because empty boxes without a payoff look like a broken render. It also assumes brand awareness: no problem is stated and the first words appear at about 4 s, so cold-audience SaaS ads need a type card that names the pain earlier. The 0.13 s cuts are unreadable for dense dashboards; only flash simple, high-contrast frames. The last ~6.6 s were not sampled, so treat the end structure as inferred.",
+ "one_line": "Make the product's core UI primitive (the selection box) the editing language: frames assemble on black, hard-cut to a stark white type card, burst through outputs, and prove the claim with a box-marked before that cuts straight to the after.",
+ "measured": {
+  "duration_s": 20.02,
+  "size": "720,406",
+  "cuts_s": [
+   2.2,
+   4.84,
+   5.57,
+   6.57,
+   6.74,
+   6.91,
+   7.21,
+   7.34,
+   7.51,
+   7.84,
+   8.01,
+   8.17,
+   8.58,
+   9.74,
+   11.24,
+   12.08,
+   12.58,
+   13.38,
+   13.51,
+   13.65,
+   14.31,
+   15.12,
+   18.15,
+   18.32,
+   18.49,
+   19.82
+  ],
+  "cuts_per_s": 1.3,
+  "silences_s": [
+   [
+    0.0,
+    0.27
+   ]
+  ]
+ }
+}

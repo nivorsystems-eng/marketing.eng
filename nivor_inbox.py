@@ -30,6 +30,7 @@ import sqlite3
 import sys
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 from email.message import EmailMessage
 from pathlib import Path
@@ -59,6 +60,10 @@ def load_env() -> dict:
 ENV = load_env()
 SET = json.loads((ROOT / "settings.json").read_text())
 KNOWLEDGE = (ROOT / "knowledge.md").read_text().replace("{BOOKING_URL}", SET.get("booking_url") or "(booking link coming soon — reply with a few times that work)")
+_LINK_NAMES = {"founding": "Launch Film, founding price $997 (first three clients only)", "film": "Launch Film $1,500",
+               "launch": "Launch plan $2,000/month", "growth": "Growth plan $3,500/month", "scale": "Scale plan $5,500/month"}
+KNOWLEDGE = KNOWLEDGE.replace("{PAYMENT_LINKS}", "\n".join(f"- {_LINK_NAMES.get(k, k)}: {u}" for k, u in SET.get("payment_links", {}).items())
+                              or "(no payment links yet — offer the intro call)")
 
 
 # ---------------------------------------------------------------- state
@@ -191,7 +196,10 @@ def think_pollinations(user: str) -> dict | None:
             log({"warn": "pollinations returned non-JSON (often: out of pollen credits)"})
             return None
         except Exception as e:  # noqa: BLE001 - network/upstream; retry then fall back to alert mode
-            log({"warn": f"pollinations {type(e).__name__}"})
+            detail = ""
+            if isinstance(e, urllib.error.HTTPError):
+                detail = f" {e.code} {e.read()[:200].decode('utf-8', 'replace')}"
+            log({"warn": f"pollinations {type(e).__name__}{detail}"})
             time.sleep(2 * (attempt + 1))
     return None
 
@@ -251,7 +259,7 @@ class Gmail:
         if not pw:
             sys.exit("Missing NIVOR_APP_PASSWORD in ~/nivor-ops/.env (see .env.example)")
         self.pw = pw
-        self.imap = imaplib.IMAP4_SSL("imap.gmail.com")
+        self.imap = imaplib.IMAP4_SSL("imap.gmail.com", timeout=60)  # no timeout = a dropped connection hangs the run forever
         self.imap.login(self.user, pw)
         self.imap.select("INBOX")
 

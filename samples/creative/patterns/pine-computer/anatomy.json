@@ -1,0 +1,123 @@
+{
+ "id": "pine-computer",
+ "credit": "Pine Computer launch, @StanleyWei4748 on X, Oct 9 2026",
+ "source": "https://x.com/StanleyWei4748/status/2108588887790784897",
+ "hook": {
+  "visual_0_2s": "Frame 0.00 (shown for 0.08 s, so it works as the poster/thumbnail) is a dark forest-green card. Small logo and wordmark sit top-left and the URL top-right. Two huge white numbers ('5×', '20×') with green multiplier signs and small caps labels run down the left. On the right, a founder clip sits inside green corner brackets, over a dotted pixel grid, with a tiny monospace tagline bottom-right. At 0.08 it hard-cuts to a wide, centered talking head of the founder in a lounge chair, in a warm, lived-in interior. The opening sentence then builds phrase by phrase in different parts of the frame (left of the subject, then right). A thin white line traces between the phrase groups and wraps around the subject's head. Small green pixel squares and a green bar float behind the head.",
+  "caption_0_2s": "Poster frame: '5× FASTER / 20× CHEAPER' + 'a computer built for ai'. Then: 'The way' → 'everyone' → 'is building' → 'with' → 'AI' (AI in a filled green box)",
+  "sound_guess": "Guess: the founder's voice starts at once with no cold silence (the silence detector found no gaps anywhere in the 20 s), probably over a low ambient or electronic music bed. Captions seem timed to the spoken words. There may be soft UI ticks as each word block pops, but that is unverified.",
+  "tactic": "Contrarian",
+  "mechanic": "The Reframe"
+ },
+ "product_first_seen_s": null,
+ "category_stated_s": 0.0,
+ "founder_on_camera": true,
+ "beats": [
+  {
+   "t": "0.00–0.08",
+   "shot": "Brand poster card: dark green field, pixel-dot grid, founder clip inside corner-bracket frame on right",
+   "text": "'5× FASTER' / '20× CHEAPER', logo top-left, URL top-right, 'a computer built for ai' bottom-right",
+   "caption_style": "Giant bold white numerals with green '×'; small caps green labels; tiny monospace tagline and URL",
+   "motion": "Static, functioning as the thumbnail; hard cut out",
+   "audio": "Probably nothing yet (it's 2 frames)"
+  },
+  {
+   "t": "0.08–3.0",
+   "shot": "Wide, dead-center talking head in a lounge chair, symmetric interior",
+   "text": "'The way' / 'everyone' (left of subject) → 'is building' / 'with' (right) → 'AI'",
+   "caption_style": "White bold sans, mixed weights, sentence-case, stacked 1–2 words per line. Each phrase anchored to a white tab or bracket shape. The final keyword is reversed out in a filled brand-green box",
+   "motion": "Phrases pop in on the word. A 1px white connector line draws between phrase groups and loops over the subject's head. Green pixel squares and a green bar flicker behind the head. Slight slow push-in (framing tightens from 0.5 to 2.5 s)",
+   "audio": "VO on the words (guess); music bed"
+  },
+  {
+   "t": "3.0–3.71",
+   "shot": "Same shot collapses into a horizontal letterbox strip on black",
+   "text": "Caption system carries over inside the strip; a new word ('is') appears at the strip's left edge",
+   "caption_style": "Same as above, fading in grey",
+   "motion": "Top and bottom mattes close in (frame-squeeze transition). Small green dots appear above the strip like a loading indicator",
+   "audio": "Probably a whoosh or tonal hit on the squeeze (guess)"
+  },
+  {
+   "t": "3.71–7.38",
+   "shot": "Close-up, subject off-center right, shallow depth of field",
+   "text": "'I'm' → '[Name]' then role line 'CO-FOUNDER & …'",
+   "caption_style": "Lower-left lower-third. Small white 'I'm' sits above the name, which is in a thin outlined rectangle with three pixel squares as a loading or cursor motif. A small caps role line goes below",
+   "motion": "The name box types or slides in, then 'I'm' drops off and the role line reveals. Slow drift",
+   "audio": "VO self-intro (guess)"
+  },
+  {
+   "t": "7.38–10.79",
+   "shot": "Back to the wide, centered chair shot",
+   "text": "'We' at lower-left; small boxed line-icon (waveform) floating left of head",
+   "caption_style": "Same white sans, starting a new word-by-word build",
+   "motion": "A thin-line HUD icon pops in, and a connector line starts to draw from it",
+   "audio": "VO continuous (guess)"
+  },
+  {
+   "t": "10.79–14.5",
+   "shot": "Close-up again, a different angle from the 3.71 shot",
+   "text": "'we' plus a row of outlined line icons (chat, graph, gear, brain-ish glyphs) across chest height",
+   "caption_style": "Thin white outline icons in rounded boxes, semi-transparent and holographic, on the same visual line as the caption",
+   "motion": "Icons appear in sequence left→right (word-to-icon substitution)",
+   "audio": "VO (guess)"
+  },
+  {
+   "t": "14.5–20.0",
+   "shot": "Full-frame flat motion graphic: glowing mint-green chip in the center of grey/black circuit traces on an off-white field",
+   "text": "Bottom-center subtitle: 'Today's AI has a digital brain,'",
+   "caption_style": "Small sentence-case dark sans subtitle, bottom-center, standard captioning, no box",
+   "motion": "Chip glows and pulses; traces likely animate or draw in. The film leaves the interview for an explainer metaphor",
+   "audio": "VO now as narration over graphics (guess); music continues"
+  }
+ ],
+ "pacing": "Steady, calm cuts about every 3.6 s (0.3 cuts/s) with no silences. The energy comes from dense, word-synced overlay animation, not cut speed. There is a stat-poster flash, a fast kinetic-caption hook, a squeeze transition, then measured intro beats, and finally a reset into full-frame motion-graphic explanation at 14.5 s.",
+ "signature_moves": [
+  {
+   "move": "Make frame 0 a stat poster: two oversized multiplier claims (N× better, M× cheaper), logo, URL and a one-line category tag on a brand-color card. It's the thumbnail and the first impression before the film starts.",
+   "code_buildable": true,
+   "code_translation": "A 1–3 frame <Sequence> at t=0 holding a brand-colored card. Use the client's real benchmark numbers in a heavy display font, their logo SVG, URL and category line. Swap the founder inset for a crop of the recreated UI inside corner brackets. Export the same composition as a still for the post thumbnail."
+  },
+  {
+   "move": "Build the opening sentence phrase by phrase in different parts of the frame around a central subject. Join the phrases with a thin connector line that draws itself in, and land the payoff keyword last in a filled brand-color box.",
+   "code_buildable": true,
+   "code_translation": "Center the subject as the client's recreated UI screen (or a big logo mark) instead of a person. Spring-pop each phrase as a <div> on word timestamps. Draw an SVG <path> connector with an animated strokeDashoffset that routes between phrase anchors and around the UI. The final keyword gets a brand-color filled rect that scales in. No founder needed."
+  },
+  {
+   "move": "Close the hook with a frame-squeeze: the whole shot collapses into a letterbox strip on black, carrying the captions, before cutting to the next scene.",
+   "code_buildable": true,
+   "code_translation": "Animate top and bottom black mattes (or clipPath inset) from 0% to about 35% over 10–15 frames with an ease-in, keeping the caption layer inside the strip. Add a few brand-color pixel dots above it as a 'loading' accent, then hard-cut."
+  },
+  {
+   "move": "Introduce the speaker or product with a boxed lower-third that types in: a small lead-in word above, the name in a thin outlined rectangle with pixel-square 'cursor' dots, then a small caps role line.",
+   "code_buildable": true,
+   "code_translation": "The founder is on camera in the original. In code, reuse the component to introduce the product: 'Meet' + [Product] in the outlined box + a small caps category line. Place it over a slow Ken-Burns pan of the recreated dashboard. Typewriter the name with interpolate on substring length, and blink the three squares."
+  },
+  {
+   "move": "Swap spoken nouns for floating thin-line icons in a row at caption height, keeping one consistent HUD/pixel-grid language (outline icons, pixel squares, green accent bars) across every shot.",
+   "code_buildable": true,
+   "code_translation": "Build a small icon-row component (Lucide/Tabler outline SVGs in rounded outline boxes, about 70% opacity) that staggers in left→right on word timestamps over the UI recreation. Add a shared pixel-grid background layer and accent bars from the client's palette so all scenes feel like one system."
+  },
+  {
+   "move": "After the human intro, hard-cut to a full-frame flat metaphor graphic (one glowing hero object in a line-art field) with plain bottom-center subtitles to explain the problem.",
+   "code_buildable": true,
+   "code_translation": "Make an SVG scene: one hero object glowing in the brand color (CSS drop-shadow pulse) with procedurally drawn trace lines (strokeDashoffset) on a light field. VO or caption subtitles sit bottom-center in a small sans. This is native Remotion, and it's where we pivot into the recreated product UI."
+  }
+ ],
+ "best_for": "Infrastructure, dev-tool, AI-platform or hardware-adjacent SaaS with one or two hard benchmark claims (speed or cost multipliers) and a 'the way everyone does X is wrong' thesis. It suits founder-led manifesto launches. In our code-only version, the recreated UI or logo replaces the founder as the central subject the captions orbit.",
+ "avoid": "Don't copy their green/black pixel-grid palette, wording, chip metaphor or multiplier figures; use the client's own brand colors and real, sourceable numbers only. The orbiting-caption trick needs a strong central subject. With a busy UI it gets cluttered, so dim or blur the UI behind the captions. At 0.3 cuts/s the energy depends on the overlay animation, so a plain version will feel slow. Don't fake a 'founder' with stock or AI footage. The stat poster only works if the claims hold up to scrutiny.",
+ "one_line": "Open on a stat-poster frame, then build a contrarian thesis sentence word-by-word around a centered subject with self-drawing connector lines and a brand-boxed payoff word. Squeeze-transition out, introduce with a boxed type-on lower-third, then pivot to a full-frame glowing-metaphor explainer.",
+ "measured": {
+  "duration_s": 20.0,
+  "size": "720,406",
+  "cuts_s": [
+   0.08,
+   3.71,
+   7.38,
+   10.79,
+   14.5,
+   19.96
+  ],
+  "cuts_per_s": 0.3,
+  "silences_s": []
+ }
+}

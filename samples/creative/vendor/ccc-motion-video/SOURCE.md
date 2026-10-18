@@ -1,0 +1,1 @@
+Vendored from https://github.com/ooiyeefei/ccc (4e6e08a, 2026-10-15). License: see LICENSE in this folder. Unmodified copies; Nivor's own rules live in ../../HOOK_PROMPT.md and ../../../AGENT_BRIEF.md and win on any conflict.

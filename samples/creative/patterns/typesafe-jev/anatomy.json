@@ -1,0 +1,104 @@
+{
+ "id": "typesafe-jev",
+ "credit": "TypeSafe AI 'Jev' launch, @CompleteSkeptic on X, Sep 15 2026",
+ "source": "https://x.com/CompleteSkeptic/status/2099925682726002904",
+ "hook": {
+  "visual_0_2s": "Medium shot of the founder, centred, talking straight to the lens and already mid-word on frame 0, in front of a warm slatted-wood backdrop. There is no title card and no logo. The only text in the frame is a self-referential joke printed on his T-shirt, which acts as a prop. At 1.04s there is a hard cut to a second camera that frames him in a three-quarter profile close-up, looking off-lens, and a bracketed HUD-style name card starts typing in on the left.",
+  "caption_0_2s": null,
+  "sound_guess": "Guess: he is speaking from frame 0, probably with a light music bed. The silence detector found no silences, so the audio runs continuously with no dramatic pause.",
+  "tactic": "Direct Address",
+  "mechanic": null
+ },
+ "product_first_seen_s": null,
+ "category_stated_s": null,
+ "founder_on_camera": true,
+ "beats": [
+  {
+   "t": "0.0–1.04",
+   "shot": "A-cam: medium shot, frontal and centred, subject speaking to the lens, warm wood-slat set with soft depth",
+   "text": "No overlay. The T-shirt carries a printed in-joke and a partly obscured wordmark",
+   "caption_style": "None. The wardrobe is the only text",
+   "motion": "Locked-off, opens hard with no fade, subject already mid-sentence",
+   "audio": "Guess: speech starts at once, continuous (no silences detected)"
+  },
+  {
+   "t": "1.04–5.0+",
+   "shot": "B-cam: three-quarter profile close-up, subject looking off-lens in an interview eyeline, shallow depth of field, subject on the right third and negative space on the left",
+   "text": "Lower-left identity card builds in stages: name at about 1.5s, then a role line typed character by character (about 2.0–4.0s, ending with the company name), then a second line starts typing at about 5s",
+   "caption_style": "Small monospace, white on a translucent dark panel, thin outline with bracket corner ticks, a logo glyph before the name, an '×' close icon top-right, and a thin leader line angled from the card toward the subject's shoulder (a UI/HUD 'annotation' look)",
+   "motion": "Typewriter character reveal, about 8–10 chars/s. The card's position drifts slightly between frames, so it may be tracked to the shot or floating. Otherwise a locked shot",
+   "audio": "Guess: founder voice-over/interview continues, maybe a soft type-on tick"
+  },
+  {
+   "t": "5.0–17.58",
+   "shot": "Probably the same B-cam take continues, since ffmpeg found no cut. Not sampled, so the content is unknown",
+   "text": "Unknown (not sampled)",
+   "caption_style": "Unknown",
+   "motion": "No cuts for about 12.5s. Any energy here comes from overlays, not edits",
+   "audio": "Continuous (no silences)"
+  },
+  {
+   "t": "17.58–18.83",
+   "shot": "Back to A-cam: frontal medium shot, direct to lens",
+   "text": "Large kinetic caption on the left, built word by word, about two words visible ('We asked…' style opener)",
+   "caption_style": "Big sans-serif, about 15% of frame height, left-aligned in the negative space beside the subject, not bottom-third. Settled words are white and the active word is in a coral/pink accent",
+   "motion": "Hard cut. Words pop in one at a time, karaoke-style colour on the current word",
+   "audio": "Guess: the spoken line is synced word by word to the caption"
+  },
+  {
+   "t": "18.83–20.0",
+   "shot": "B-cam profile close-up again",
+   "text": "A new kinetic line begins, one word visible ('Are…'), which reads as the start of a question",
+   "caption_style": "Same large left-aligned sans-serif, white, first word only",
+   "motion": "Hard cut on the sentence boundary, then word-by-word build",
+   "audio": "Guess: the question starts. It continues past the 20s clip"
+  }
+ ],
+ "pacing": "Almost cut-free (0.15 cuts/s): one fast cut at 1s moves from direct address to an interview angle, a single long held take where typed overlays carry the energy, then quicker A/B cuts on sentence boundaries with big word-by-word captions to build momentum toward the pitch question.",
+ "signature_moves": [
+  {
+   "move": "Open mid-sentence with no title card, logo or fade. Frame 0 already shows something happening and speaking to the viewer.",
+   "code_buildable": false,
+   "code_translation": "This needs a founder on camera. In code, frame 0 opens on the client's recreated UI already mid-action (cursor moving, a field half-filled), and a first-person line types in at the centre within 0.3s. No logo intro: the logo waits for the end card."
+  },
+  {
+   "move": "Use two 'camera angles' of one scene as the whole edit: frontal = talking to you, profile = reflecting. Cut between them only on sentence boundaries.",
+   "code_buildable": true,
+   "code_translation": "Build one Remotion UI scene and render it through two framings: (A) flat, full-frame, centred; (B) a tight crop with a CSS 3D tilt (rotateY of about -18°, scale 1.4, blurred background panels for depth), with the subject element on the right third. Hard-cut A↔B with a <Sequence> at each script sentence break."
+  },
+  {
+   "move": "Introduce the speaker or subject with a HUD annotation card that builds in stages (name → role → company → claim), typewriter-revealed, with a leader line pointing at what it describes.",
+   "code_buildable": true,
+   "code_translation": "Make an <AnnotationCard> component: a translucent dark panel, 1px outline, corner bracket ticks, a logo glyph, an '×' icon, monospace text revealed by slicing the string with interpolate(frame) at about 9 chars/s, and an SVG leader line drawn with strokeDashoffset to the target UI element. Use it to label the product's key feature or the client's logo, not a face."
+  },
+  {
+   "move": "Hold one shot for a long time and let overlays carry the motion instead of cuts. Cut density is low, but the frame keeps changing.",
+   "code_buildable": true,
+   "code_translation": "Hold a single UI scene for 8–12s. Sequence 3–4 annotation and caption layers on staggered <Sequence from>, add a slow 2–3% camera push (scale spring), and add no cuts. This suits the 45–60s film body. For 10s hooks, shorten the hold to about 4s."
+  },
+  {
+   "move": "Big word-by-word kinetic captions placed in the negative space beside the subject (not bottom-third), with the current word in the brand accent colour and the rest white.",
+   "code_buildable": true,
+   "code_translation": "Make a <KineticLine> that maps word timings from the VO/TTS script, places words left-aligned in the empty side of the composition at about 15% of frame height, colours the active word in the client's accent and earlier words in white, and gives each word a 4-frame opacity/translateY pop. Cut A↔B on the first word of each new line."
+  },
+  {
+   "move": "Put a self-aware joke line on an object in the scene instead of a caption, so it reads as a discovered detail rather than an ad.",
+   "code_buildable": true,
+   "code_translation": "This relies on on-camera wardrobe. In code, plant the client's own wry line inside the recreated UI, for example as an input placeholder, a browser tab title, a toast, or a commit message, and never call attention to it with an overlay."
+  }
+ ],
+ "best_for": "Founder-led launches of developer tools, AI and infra products where the founder's credibility is the hook, and calm 'premium' brands that want an interview or documentary feel rather than hype. It suits the 45–60s launch-film body, especially in code using UI-as-subject with the two-angle trick and annotation cards.",
+ "avoid": "Don't copy their T-shirt joke, their wordmark treatment, the 'We asked… / Are…' script structure, or the wood-slat set. Use the client's own lines and palette. The pattern fails for a 10s hook if you keep its slow first second without a strong line: with no face, the opening needs an immediate on-screen claim or visible action. Also, the long untouched hold only works if the overlays keep moving. A static UI held for 12s will lose viewers.",
+ "one_line": "Open mid-sentence with no intro, then carry a near-cutless interview with two alternating angles, a typewriter HUD card that builds the subject's identity, and big accent-coloured word-by-word captions in the empty side of the frame.",
+ "measured": {
+  "duration_s": 20.0,
+  "size": "720,406",
+  "cuts_s": [
+   1.04,
+   17.58,
+   18.83
+  ],
+  "cuts_per_s": 0.15,
+  "silences_s": []
+ }
+}

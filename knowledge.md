@@ -29,5 +29,11 @@ and the goal after watching.
 ## Calls
 To talk, prospects book an intro call with the booking link: {BOOKING_URL}
 
+## Payment
+Payment is by secure Stripe link. Only send a link when the prospect says they want to buy or asks how to pay;
+otherwise offer the intro call first. Send exactly the link for the plan they chose:
+{PAYMENT_LINKS}
+The founding link closes by itself after three purchases; if it shows as closed, offer the $1,500 Launch Film.
+
 ## Contact
 nivor.systems@gmail.com
