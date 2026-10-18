@@ -45,14 +45,7 @@
      "static": true
     }
    ],
-   "pause": 0.12,
-   "act": [
-    {
-     "move": "walk",
-     "to": 520,
-     "cue": "hundred"
-    }
-   ]
+   "pause": 0.12
   },
   {
    "text": "First, the bad news. Shorts pay about five cents per thousand views.",
@@ -483,14 +476,7 @@
      "cue": "comment"
     }
    ],
-   "pause": 0.12,
-   "act": [
-    {
-     "move": "walk",
-     "to": 540,
-     "cue": "comment"
-    }
-   ]
+   "pause": 0.12
   }
  ]
 }

@@ -7,14 +7,19 @@
     "still": "remotion still BananaSkit out/still.png"
   },
   "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.1",
     "@remotion/cli": "4.0.522",
     "@remotion/google-fonts": "^4.0.522",
+    "@remotion/three": "^4.0.522",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "remotion": "4.0.522"
+    "remotion": "4.0.522",
+    "three": "^0.170.0"
   },
   "devDependencies": {
     "@types/react": "19.1.0",
+    "@types/three": "^0.170.0",
     "typescript": "5.8.3"
   }
 }

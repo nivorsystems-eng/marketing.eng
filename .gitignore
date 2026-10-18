@@ -24,3 +24,8 @@ tools/
 # raw image-model outputs (finals live in public/assets; raws are regenerable)
 assets/vance/*-raw.*
 assets/tinker/*-raw.*
+public/motion/
+assets/motion/
+
+# owner notes / key PDFs never go to GitHub
+/Set up Vercel for me*.pdf

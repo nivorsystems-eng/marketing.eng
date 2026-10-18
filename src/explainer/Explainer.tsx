@@ -117,7 +117,11 @@ const BED_UNDER_VOICE = 0.045;
 
 /** Soft looping music: fades in, dips under every spoken word (with a smooth release), fades out at the end. */
 /** lift(f) multiplies the bed (money-fantasy lifts at payday / reveal / peak; 0 = the drop before the snap-back). */
-export const MusicBed: React.FC<{timeline: Timeline; fps: number; lift?: (f: number) => number}> = ({timeline, fps, lift}) => {
+/** level: 'soft' (whiteboard explainers, owner's very-soft bed) or 'motion' (launch films / Nivora: audible bed, 0.17 under
+ *  voice / 0.35 in gaps, video critic 2026-10-12). stops: absolute frames where the music cuts to silence for ~0.35 s
+ *  before a pattern interrupt (Hormozi music-drop), then snaps back. */
+export const MusicBed: React.FC<{timeline: Timeline; fps: number; lift?: (f: number) => number; level?: 'soft' | 'motion'; stops?: number[]}> = ({timeline, fps, lift, level = 'soft', stops = []}) => {
+  const [GAP, UNDER] = level === 'motion' ? [0.35, 0.17] : [BED_GAP, BED_UNDER_VOICE];
   const total = Math.ceil(timeline.duration * fps);
   const gain = React.useMemo(() => {
     const speaking = new Float32Array(total);
@@ -132,10 +136,10 @@ export const MusicBed: React.FC<{timeline: Timeline; fps: number; lift?: (f: num
     let cur = 1;
     for (let f = 0; f < total; f++) {
       cur += (speaking[f] - cur) * 0.08;
-      g[f] = BED_GAP + (BED_UNDER_VOICE - BED_GAP) * cur;
+      g[f] = GAP + (UNDER - GAP) * cur;
     }
     return g;
-  }, [timeline, fps, total]);
+  }, [timeline, fps, total, GAP, UNDER]);
   return (
     <Audio
       src={staticFile(`music/${timeline.music}.wav`)}
@@ -143,7 +147,8 @@ export const MusicBed: React.FC<{timeline: Timeline; fps: number; lift?: (f: num
       volume={(f) => {
         const fadeIn = Math.min(1, f / (fps * 1.2));
         const fadeOut = Math.min(1, (total - f) / (fps * 1.5));
-        return (gain[Math.min(total - 1, Math.max(0, f))] ?? BED_GAP) * Math.max(0, Math.min(fadeIn, fadeOut)) * (lift ? lift(f) : 1);
+        const stop = stops.some((t) => f >= t - Math.round(fps * 0.35) && f < t) ? 0 : 1;
+        return (gain[Math.min(total - 1, Math.max(0, f))] ?? GAP) * Math.max(0, Math.min(fadeIn, fadeOut)) * (lift ? lift(f) : 1) * stop;
       }}
     />
   );

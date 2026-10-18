@@ -160,3 +160,84 @@ export const Strike: React.FC<{f: number; at: number; x: number; y: number; w: n
   const p = tw(f, at, at + 8);
   return <div style={{position: 'absolute', left: x - w / 2, top: y, width: w * p, height: 12, borderRadius: 6, background: color, transform: 'rotate(-6deg)', transformOrigin: '0 50%', boxShadow: `0 0 24px ${color}`}} />;
 };
+
+/** Owner rule (2026-10-12): a number on screen is never still.
+ *  LiveNumber rolls in per digit like an odometer (from → to over at..at+dur, thin-peak ease) and then stays alive until
+ *  it exits: a visible breath (±2.5%), a kick on every frame in `hits` (cue words; else a soft kick every `beat` frames,
+ *  ≤1.5 s), a light sweep, velocity blur on fast-spinning digits (no 30 fps strobe), and an exit (scale-down + blur).
+ *  mode 'fact' (default): the value never changes after it lands (fixed facts: $30–$150, 37.8×, $25/mo).
+ *  mode 'accrue': keeps ticking up by `drift` per second (balances, counters). Honest-numbers rule: only for live totals.
+ *  format: 'int' 1,234,567 · 'short' 10M / 2.5K · 'range' needs `to2` ($30–$150). Width is padded to the final value,
+ *  so the number never slides sideways while it counts. */
+export const LiveNumber: React.FC<{f: number; at: number; to: number; from?: number; dur?: number; size: number; color?: string;
+  prefix?: string; suffix?: string; decimals?: number; mode?: 'fact' | 'accrue'; drift?: number; hits?: number[]; beat?: number; out?: number;
+  format?: 'int' | 'short' | 'range'; to2?: number; glow?: string; x?: number; y: number; mono?: boolean; font?: React.CSSProperties; sweep?: boolean}> = ({
+  f, at, to, from = 0, dur = 24, size, color = C.hi, prefix = '', suffix = '', decimals = 0, mode = 'fact', drift = 0, hits, beat = 40, out,
+  format = 'int', to2, glow, x = W / 2, y, mono = true, font, sweep: showSweep = true,
+}) => {
+  if (f < at - 1) return null;
+  const k = tw(f, at, at + dur, Easing.bezier(0.83, 0, 0.17, 1));
+  const kPrev = tw(f - 1, at, at + dur, Easing.bezier(0.83, 0, 0.17, 1));
+  const settled = Math.max(0, f - at - dur);
+  const live = mode === 'accrue' ? drift * (settled / FPS) : 0;
+  const lineH = size * 1.05;
+  // a number string → odometer cells; non-digits render as plain glyphs
+  const roll = (value: number, final: number, dec: number, short: boolean, key: string, speed: number) => {
+    let div = 1;
+    let suf = '';
+    if (short) {
+      const ref = Math.abs(final);
+      [div, suf] = ref >= 1e9 ? [1e9, 'B'] : ref >= 1e6 ? [1e6, 'M'] : ref >= 1e3 ? [1e3, 'K'] : [1, ''];
+      dec = Number.isInteger(final / div) ? 0 : 1;
+    }
+    const sc = 10 ** dec;
+    const n = Math.max(0, (value / div) * sc);
+    const finalDigits = Math.max(dec + 1, Math.floor(Math.abs(final / div) * sc).toString().length);
+    const str = Math.floor(n).toString().padStart(finalDigits, '0');
+    const cells: React.ReactNode[] = [];
+    for (let i = 0; i < str.length; i++) {
+      const p = str.length - 1 - i;
+      const leading = p >= dec + 1 && Math.floor(n / 10 ** p) === 0; // leading zero: reserve width, stay invisible
+      const unit = 10 ** p;
+      const low = (n % unit) / unit;
+      const pos = (Math.floor(n / unit) % 10) + (p === 0 ? n % 1 : Math.max(0, (low - 0.9) / 0.1));
+      const spin = Math.min(1, (speed * sc) / div / unit / 3); // digits per frame at this place
+      cells.push(
+        <span key={`${key}${i}`} style={{display: 'inline-block', height: lineH, overflow: 'hidden', verticalAlign: 'top', opacity: leading ? 0 : 1}}>
+          <span style={{display: 'block', transform: `translateY(${-pos * lineH}px)`, filter: spin > 0.5 ? `blur(${Math.min(3, (spin * size) / 120)}px)` : undefined}}>
+            {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d, j) => <span key={j} style={{display: 'block', height: lineH, lineHeight: `${lineH}px`}}>{d}</span>)}
+          </span>
+        </span>,
+      );
+      if (dec && p === dec) cells.push(<span key={`${key}d${i}`}>.</span>);
+      if (!short && p > dec && (p - dec) % 3 === 0 && !leading) cells.push(<span key={`${key}c${i}`}>,</span>);
+    }
+    return <>{cells}{suf}</>;
+  };
+  const speed = Math.abs((to - from) * (k - kPrev));
+  const v = from + (to - from) * k + live;
+  const body = format === 'range' && to2 !== undefined
+    ? <>{prefix}{roll(v, to, decimals, false, 'a', speed)}–{prefix}{roll(from + (to2 - from) * k, to2, decimals, false, 'b', speed)}{suffix}</>
+    : <>{prefix}{roll(v, to, decimals, format === 'short', 'a', speed)}{suffix}</>;
+  // kicks: on cue-word hits if given, else a metronome under the 1.5 s limit; soft 3-frame attack, 10-frame release
+  const kickAt = (d: number) => (d < 0 ? 0 : d < 3 ? d / 3 : Math.max(0, 1 - (d - 3) / 10));
+  const kick = settled <= 0 ? 0 : hits && hits.length
+    ? Math.max(0, ...hits.map((h) => kickAt(f - h)))
+    : kickAt(settled % beat);
+  const t = f / FPS;
+  const exit = out !== undefined ? tw(f, out, out + 8, E.in) : 0;
+  const breathe = 1 + 0.025 * Math.sin(t * 2.2) * Math.min(1, settled / 10) + 0.07 * kick + (1 - k) * 0.06 * Math.sin(k * Math.PI) - 0.15 * exit;
+  const sweep = ((f - at) % 54) / 54;
+  return (
+    <div style={{position: 'absolute', left: x - 540, width: W, top: y - lineH / 2, textAlign: 'center', fontFamily: mono ? MONO : SANS, fontWeight: mono ? 700 : 800,
+      fontSize: size, color, lineHeight: `${lineH}px`, letterSpacing: '-0.03em', transform: `scale(${breathe}) rotate(${0.6 * Math.sin(t * 1.3)}deg)`,
+      opacity: Math.min(1, (f - at + 2) / 3) * (1 - exit), filter: exit > 0 ? `blur(${exit * 12}px)` : undefined,
+      textShadow: glow ? `0 0 ${40 + 40 * kick}px ${glow}88` : undefined, fontVariantNumeric: 'tabular-nums', ...font}}>
+      <span style={{position: 'relative', display: 'inline-block'}}>
+        {body}
+        {showSweep && <span style={{position: 'absolute', inset: 0, background: `linear-gradient(105deg, transparent ${sweep * 140 - 30}%, rgba(255,255,255,0.4) ${sweep * 140 - 20}%, transparent ${sweep * 140 - 10}%)`,
+          mixBlendMode: 'overlay', pointerEvents: 'none'}} />}
+      </span>
+    </div>
+  );
+};
