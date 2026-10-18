@@ -1,0 +1,138 @@
+[
+ {
+  "id": "w1d0",
+  "day": 1,
+  "time": "08:00",
+  "kind": "task",
+  "title": "Launch-week headers",
+  "media": [
+   "assets/BannerXCampaign.png",
+   "assets/BannerLinkedInCampaign.png"
+  ],
+  "note": "Not a post: swap the X and LinkedIn headers before the reveal goes out.",
+  "captions": {
+   "x": "Set BannerXCampaign.png as the X header (Profile > Edit profile > header).",
+   "linkedin": "Set BannerLinkedInCampaign.png as the Nivor Development LinkedIn banner (Profile > edit background).",
+   "facebook": "Set BannerLinkedInCampaign.png as the Facebook Page cover for now (a Facebook-sized banner comes later)."
+  }
+ },
+ {
+  "id": "w1d1",
+  "day": 1,
+  "title": "The reveal (launch ad)",
+  "media": [
+   "assets/launch-ad.mp4"
+  ],
+  "note": "Pin this post on every platform after it goes out.",
+  "captions": {
+   "x": "Most SaaS launch videos look the same. A screen recording, stock music, \"the all-in-one platform.\"\n\nWe make yours impossible to scroll past.\n\nNivor. Launch films for SaaS. nivor.technology",
+   "linkedin": "Most SaaS launch videos look the same.\n\nA screen recording. Stock music. \"The all-in-one platform for modern teams.\" The product is great, and nobody understands it in the first five seconds.\n\nToday we're launching Nivor: launch films for SaaS.\n\nWe make 45 to 60 second films built from your product, never a template. Script, voice, motion and sound. You approve every fact.\n\nAnd we stay after launch day: a film for every release, every raise, every channel. From launch to full-scale marketing.\n\nOur first three clients get founding pricing, $997 for a launch film.\n\nWant to see your product's hook first? We'll make the opening seconds for free. nivor.technology",
+   "instagram": "Launch films for SaaS.\nYour product, understood in seconds.\n\n#saas #startup #motiondesign",
+   "tiktok": "Most SaaS launch videos look the same. Ours don't. #saas #startup #motiondesign",
+   "youtube": "Launch films for SaaS. Your product, understood in seconds. #saas #startup #shorts",
+   "facebook": "Most SaaS launch videos look the same: a screen recording, stock music, \"the all-in-one platform.\" The product is great, and nobody understands it in five seconds.\n\nToday we're launching Nivor: launch films for SaaS. 45 to 60 second films built from your product, never a template. Script, voice, motion and sound, and you approve every fact.\n\nWe stay after launch day too, from launch to full-scale marketing. Our first three clients get founding pricing, $997.\n\nWant to see your product's hook first, for free? nivor.technology"
+  }
+ },
+ {
+  "id": "w1d2",
+  "day": 2,
+  "title": "The problem (a sea of clones)",
+  "media": [
+   "assets/clones.jpg"
+  ],
+  "captions": {
+   "x": "Screen recording. Stock music. \"The all-in-one platform for modern teams.\"\n\nIf your launch video could belong to any other SaaS, it gets scrolled like any other SaaS.",
+   "linkedin": "A sea of clones.\n\nScroll any feed on a launch day and the videos blur together: the same screen recording, the same stock music, the same promise to be the all-in-one platform for modern teams.\n\nThe problem isn't the product. It's that nobody can tell what it does in the first five seconds, so they never find out.\n\nA launch film has one job: make your product understood in seconds.\n\nWe'll make the opening seconds of yours for free. nivor.technology",
+   "instagram": "A sea of clones.\nThen, something refreshing.\n\n#saas #startup #marketing",
+   "tiktok": "If your launch video could belong to any SaaS, it gets scrolled like any SaaS. #saas #startup",
+   "youtube": "A sea of clones. Then, something refreshing. #saas #startup #shorts",
+   "facebook": "A sea of clones. On any launch day the videos blur together: the same screen recording, the same stock music, the same all-in-one promise.\n\nThe problem isn't the product. It's that nobody can tell what it does in the first five seconds, so they never find out.\n\nA launch film has one job: make your product understood in seconds. We'll make the opening seconds of yours for free. nivor.technology"
+  }
+ },
+ {
+  "id": "w1d3",
+  "day": 3,
+  "title": "Range (three launches, three feelings)",
+  "media": [
+   "assets/three-films.mp4",
+   "assets/orbit.jpg",
+   "assets/nightjar.jpg",
+   "assets/fieldnote.jpg"
+  ],
+  "note": "LinkedIn and Instagram: post the three stills as a carousel. X, TikTok, YouTube: the video.",
+  "captions": {
+   "x": "Three concept launch films. Three feelings.\n\nBright and punchy for a dev tool. Dark and cinematic for an on-call product. Warm and human for a classroom app.\n\nOne team. Which one is your product?",
+   "linkedin": "Three launches. Three feelings. One team.\n\nThese are concept films we made to show range:\n\nOrbit, a dev tool: bright and punchy.\nNightjar, an on-call product: dark and cinematic.\nFieldnote, a classroom app: warm and human.\n\nYour launch film should feel like your product, not like our template. That's why there isn't one.\n\nWhich one is closest to what you're shipping? nivor.technology",
+   "instagram": "Three launches. Three feelings. One team.\nConcept films by Nivor.\n\n#saas #motiondesign #startup",
+   "tiktok": "Which one fits your product? Concept launch films by Nivor. #saas #motiondesign",
+   "youtube": "Three launches. Three feelings. One team. Concept films by Nivor. #saas #shorts",
+   "facebook": "Three launches. Three feelings. One team.\n\nOrbit, a dev tool: bright and punchy. Nightjar, an on-call product: dark and cinematic. Fieldnote, a classroom app: warm and human.\n\nYour launch film should feel like your product, not like a template. Which one is closest to what you're shipping? nivor.technology"
+  }
+ },
+ {
+  "id": "w1d4",
+  "day": 4,
+  "title": "After launch (full-scale marketing)",
+  "media": [
+   "assets/outro.mp4"
+  ],
+  "captions": {
+   "x": "Your launch film is day one. Then what?\n\nHook variants for ads. A film for every release. Landing page and sales films. Onboarding. Your raise.\n\nFrom launch to full-scale marketing. Every release gets a film.",
+   "linkedin": "Your launch film is day one. Then what?\n\nGet seen: fresh hook variants for every ad, because ads wear out in weeks.\nGet understood: a film for every feature release.\nGet chosen: a landing page film and short clips your sales team can send.\nGet kept: onboarding and what's-new films.\nGet funded: the same story, told to investors.\n\nThat's what our monthly plans are. From launch to full-scale marketing.\n\nStart with a free sample hook. nivor.technology",
+   "instagram": "Every release gets a film.\nFrom launch to full-scale marketing.\n\n#saas #startup #marketing",
+   "tiktok": "Your launch is day one. Every release after it gets a film. #saas #startup",
+   "youtube": "From launch to full-scale marketing. Every release gets a film. #saas #shorts",
+   "facebook": "Your launch film is day one. Then what?\n\nGet seen: fresh hook variants for every ad. Get understood: a film for every release. Get chosen: landing page and sales films. Get kept: onboarding films. Get funded: your raise.\n\nThat's what our monthly plans are. From launch to full-scale marketing. Start with a free sample hook. nivor.technology"
+  }
+ },
+ {
+  "id": "w1d5",
+  "day": 5,
+  "title": "Free sample day",
+  "media": [
+   "assets/endcard.jpg"
+  ],
+  "captions": {
+   "x": "This weekend we're making the opening seconds of 5 SaaS launch films, free.\n\nReply with your product and what you're shipping next. No call needed.",
+   "linkedin": "This weekend we're making 5 free sample hooks.\n\nIf you're shipping something soon, send us your product and what's launching. We'll send back the opening seconds of your launch film and a full outline. No call, no commitment.\n\nWe can only make five, so it's first come.\n\nComment or message us, or use the form at nivor.technology",
+   "instagram": "5 free sample hooks this weekend.\nSend us what you're shipping.\n\n#saas #startup #founders",
+   "tiktok": "5 free launch film hooks this weekend. Send us what you're shipping. #saas #founders",
+   "youtube": "5 free launch film hooks this weekend. Link in profile. #saas #founders #shorts",
+   "facebook": "This weekend we're making 5 free sample hooks.\n\nIf you're shipping something soon, send your product and what's launching. We'll send back the opening seconds of your launch film and a full outline. No call, no commitment. We can only make five.\n\nMessage us, or use the form at nivor.technology"
+  }
+ },
+ {
+  "id": "w1d6",
+  "day": 6,
+  "title": "Behind the scenes (making hooks)",
+  "media": [
+   "assets/craft.jpg"
+  ],
+  "note": "If a founder agreed to be shown, swap in their sample still before approving. Never tag anyone without permission.",
+  "captions": {
+   "x": "Making sample hooks today.\n\nEvery one starts the same way: what does this product do, said so clearly a stranger gets it in five seconds. Then the glass, the water, the sound.",
+   "linkedin": "Making sample hooks today.\n\nEvery film starts with one sentence: what does this product do, said so clearly that a stranger gets it in five seconds. Only then the motion, the glass, the sound.\n\nIf the sentence isn't clear, no amount of craft saves the film.\n\nnivor.technology",
+   "instagram": "Clarity first. Then the craft.\n\n#motiondesign #3d #saas",
+   "tiktok": "Clarity first, then the craft. #motiondesign #3d",
+   "youtube": "Clarity first, then the craft. #motiondesign #shorts",
+   "facebook": "Making sample hooks today.\n\nEvery film starts with one sentence: what does this product do, said so clearly that a stranger gets it in five seconds. Only then the motion, the glass, the sound. If the sentence isn't clear, no amount of craft saves the film.\n\nnivor.technology"
+  }
+ },
+ {
+  "id": "w1d7",
+  "day": 7,
+  "title": "Week one recap",
+  "media": [
+   "assets/launch-ad.mp4"
+  ],
+  "note": "Edit in real numbers (founders who asked for a hook) before approving, or skip.",
+  "captions": {
+   "x": "Week one of Nivor.\n\nThank you to every founder who sent us their product. Sample hooks are going out this week.\n\nFounding pricing is still open for our first three clients. nivor.technology",
+   "linkedin": "Week one of Nivor.\n\nThank you to every founder who sent us their product this week. The sample hooks are going out over the next few days.\n\nThe lesson so far: almost every founder can explain their product in a sentence when you ask them directly, and almost none of their launch videos do.\n\nFounding pricing ($997) is still open for our first three clients. nivor.technology",
+   "instagram": "Week one.\nThank you to every founder who sent us their product.\n\n#saas #startup",
+   "tiktok": "Week one of Nivor. Thank you founders. #saas #startup",
+   "youtube": "Week one of Nivor. Launch films for SaaS. #saas #shorts",
+   "facebook": "Week one of Nivor.\n\nThank you to every founder who sent us their product this week. The sample hooks are going out over the next few days.\n\nThe lesson: almost every founder can explain their product in a sentence when asked, and almost none of their launch videos do.\n\nFounding pricing ($997) is still open for our first three clients. nivor.technology"
+  }
+ }
+]

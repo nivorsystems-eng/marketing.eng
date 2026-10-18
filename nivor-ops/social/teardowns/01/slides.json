@@ -1,0 +1,108 @@
+{
+ "name": "Nivor-Launch-Teardown-01",
+ "slides": [
+  {
+   "label": "Launch Teardown 01",
+   "title": "Three AI launches, 76M views. What they did before second six.",
+   "title_size": 88,
+   "bg": "frames/typesafe-6.5.jpg",
+   "bg_x": 0.62,
+   "plain": true,
+   "body": "Two came from accounts under 2,000 followers. Neither went alone.",
+   "chips": [
+    "Frame by frame"
+   ]
+  },
+  {
+   "label": "The numbers",
+   "title": "Small accounts, huge launches. Here's the catch.",
+   "table": [
+    [
+     "LAUNCH",
+     "FOLLOWERS*",
+     "VIEWS"
+    ],
+    [
+     "TypeSafe AI",
+     "~1,500",
+     "40.0M"
+    ],
+    [
+     "Pine Computer",
+     "~1,200",
+     "24.2M"
+    ],
+    [
+     "Reve 2.0",
+     "29K",
+     "12.0M"
+    ]
+   ],
+   "body": "Neither went alone. TypeSafe was seeded to 80–100 accounts by a launch agency; Pine spread through its network. Distribution got them seen. The opening is the part you control.",
+   "foot": "* FOLLOWERS AT POSTING · REVE: OCT 2026",
+   "title_size": 70
+  },
+  {
+   "label": "TypeSafe AI · 0–6 s",
+   "title": "A credential that types itself onto the screen.",
+   "image": [
+    "frames/typesafe-6.5.jpg"
+   ],
+   "credit": "Source: @CompleteSkeptic on X, Sep 15 2026",
+   "title_size": 72
+  },
+  {
+   "label": "Why it works",
+   "title": "Authority, shown as motion. Never said as a boast.",
+   "body": "A name tag builds line by line: founder of TypeSafe AI, co-created ChatGPT, RLHF. By second six you know why to listen.\n\nNobody said \"trust us.\" The screen just told you.",
+   "plain": true,
+   "title_size": 70
+  },
+  {
+   "label": "Pine Computer · 0–3 s",
+   "title": "One sentence that disagrees with the room.",
+   "image": [
+    "frames/pine-2.6-crop.jpg"
+   ],
+   "credit": "Source: @StanleyWei4748 on X, Oct 9 2026",
+   "title_size": 72
+  },
+  {
+   "label": "Why it works",
+   "title": "Disagree in the first breath. Prove it in the next one.",
+   "body": "\"The way everyone is building with AI is fundamentally flawed.\" Written on screen, word by word.\n\nSix seconds later: \"We have handled millions of real world tasks.\" Claim, then proof.",
+   "plain": true,
+   "title_size": 70
+  },
+  {
+   "label": "Reve 2.0 · 0–3 s",
+   "title": "The idea, shown before it's ever named.",
+   "image": [
+    "frames/reve-1.5-tiles.jpg",
+    "frames/reve-6.5-frame.jpg"
+   ],
+   "credit": "Source: @reve on X, Jun 3 2026"
+  },
+  {
+   "label": "Why it works",
+   "title": "Four words: images you can touch. Then only proof.",
+   "plain": true,
+   "body": "Images snap into layout boxes on black. At three seconds the promise appears.\n\nNo founder on screen. Everything after that is hands moving images around. You understand the product without being told.",
+   "title_size": 70
+  },
+  {
+   "label": "The rule",
+   "title": "Earn second one. Be understood by second six.",
+   "title_size": 70,
+   "plain": true,
+   "body": "Credential: show why to listen.\n\nContrarian claim: disagree, then prove it.\n\nThe mechanic: show the idea before you name it."
+  },
+  {
+   "title": "Which one would your launch open with?",
+   "title_size": 96,
+   "plain": true,
+   "body": "Nivor makes launch films for SaaS. Your product, understood in seconds.",
+   "foot": "NIVOR · NIVOR.TECHNOLOGY"
+  }
+ ]
+}

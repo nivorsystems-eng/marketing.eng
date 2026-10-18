@@ -1,0 +1,216 @@
+{
+ "client": "christmas-unlocked",
+ "start": "2026-10-16",
+ "timezone": "America/Chicago (18:30 CT = 7:30 PM ET, parents' evening scroll)",
+ "bio_links": {
+  "tiktok": "https://www.christmasunlocked.com/Home?utm_source=tiktok&utm_medium=social&utm_campaign=bio",
+  "instagram": "https://www.christmasunlocked.com/Home?utm_source=instagram&utm_medium=social&utm_campaign=bio"
+ },
+ "bios": {
+  "tiktok": "Santa texts back 🎅 14-day Christmas scavenger hunt for kids ⬇️",
+  "instagram": "This year, Christmas is a puzzle 🎄🔓\nPersonalized clues · Santa texts back · Christmas-morning finale\nMade by a dad of 5 ⬇️",
+  "facebook_about": "A personalized 14-day Christmas scavenger hunt for kids: daily clues from Santa, a live Santa chat, and a Christmas-morning puzzle that leads each child to their own gifts.",
+  "youtube_about": "Christmas Unlocked turns the two weeks before Christmas into a personalized scavenger hunt for your kids. Clues every morning and night, Santa texting back, and a final Christmas-morning puzzle. Made by a dad of 5."
+ },
+ "items": [
+  {
+   "id": "cu1",
+   "day": 1,
+   "time": "18:30",
+   "title": "Launch film",
+   "campaign": "launch_film",
+   "media": [
+    "/home/rj2985728/stickman-skits/out/ChristmasUnlocked-v2-master.mp4"
+   ],
+   "media_by": {
+    "facebook": [
+     "/home/rj2985728/stickman-skits/out/ChristmasUnlocked-v2-4x5.mp4"
+    ]
+   },
+   "captions": {
+    "tiktok": "Santa texts back now. 🎅📱 14 days of clues written for your kid by name, a snow-globe countdown, and one final puzzle on Christmas morning that leads each child to THEIR gifts. Price doubles after Nov 1. Link in bio.\n#christmas #christmaswithkids #elfontheshelfalternative #christmastraditions #momtok #scavengerhunt",
+    "instagram": "This year, Christmas is a puzzle. 🎄🔓 Every morning for two weeks, Santa sends your kids a new clue. Stuck? They can message Santa himself. On Christmas morning, one last puzzle reveals which gifts are theirs. Made by a dad of 5. Price doubles after Nov 1. Link in bio.\n#christmas #christmastraditions #elfontheshelfalternative #christmaswithkids #familytraditions",
+    "facebook": "This year, Christmas is a puzzle. 🎄\n\nMost kids just wait for Christmas morning. Ours were too busy chasing it.\n\n🔑 Each child gets a secret Christmas Key\n❄️ Two clues a day, written just for them\n🎅 Stuck? Santa actually answers\n🎁 Christmas morning: one final puzzle leads each child to their own gifts\n\nPrice doubles after Nov 1 →\nhttps://www.christmasunlocked.com/Home?utm_source=facebook&utm_medium=social&utm_campaign=launch_film",
+    "youtube": "Personalized clues every day for two weeks, a live chat with Santa, and a Christmas-morning finale that leads each kid to their own gifts. Price doubles after Nov 1:\nhttps://www.christmasunlocked.com/Home?utm_source=youtube&utm_medium=shorts&utm_campaign=launch_film"
+   },
+   "yt_title": "Santa Texts Back 🎅 A 14-Day Christmas Scavenger Hunt for Kids",
+   "note": "Pin this one on every profile.",
+   "platforms": [
+    "tiktok",
+    "instagram",
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "id": "cu2",
+   "day": 2,
+   "time": "18:30",
+   "title": "Hook: Santa texts back",
+   "campaign": "hook_santa",
+   "media": [
+    "/home/rj2985728/stickman-skits/out/CUHook-santa-master.mp4"
+   ],
+   "media_by": {
+    "facebook": [
+     "/home/rj2985728/stickman-skits/out/CUHook-santa-master.mp4"
+    ]
+   },
+   "captions": {
+    "tiktok": "POV: Santa texts your kid back. 🎅 (and yes, he answers when they're stuck) Link in bio.\n#christmas #christmaswithkids #elfontheshelfalternative #christmastraditions #momtok #scavengerhunt",
+    "instagram": "POV: Santa texts your kid back. 🎅📱 Two clues a day for 14 days, and when they're stuck, Santa answers. Price doubles after Nov 1. Link in bio.\n#christmas #christmastraditions #elfontheshelfalternative #christmaswithkids #familytraditions",
+    "facebook": "POV: Santa texts your kid back. 🎅\n\nTwo clues a day for 14 days, written for your child by name, and when they're stuck, they can message Santa himself. Christmas morning ends with one final puzzle.\n\nPrice doubles after Nov 1 →\nhttps://www.christmasunlocked.com/Home?utm_source=facebook&utm_medium=social&utm_campaign=hook_santa",
+    "youtube": "A 14-day Christmas scavenger hunt where Santa sends the clues and answers when your kids get stuck:\nhttps://www.christmasunlocked.com/Home?utm_source=youtube&utm_medium=shorts&utm_campaign=hook_santa"
+   },
+   "yt_title": "POV: Santa Texts Your Kid Back 🎅",
+   "note": "",
+   "platforms": [
+    "tiktok",
+    "instagram",
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "id": "cu3",
+   "day": 3,
+   "time": "18:30",
+   "title": "Hook: We retired the Elf",
+   "campaign": "hook_elf",
+   "media": [
+    "/home/rj2985728/stickman-skits/out/CUHook-elf-master.mp4"
+   ],
+   "media_by": {
+    "facebook": [
+     "/home/rj2985728/stickman-skits/out/CUHook-elf-master.mp4"
+    ]
+   },
+   "captions": {
+    "tiktok": "We retired the Elf. 🧝‍♂️➡️🎅 Here's what Santa does instead: 14 days of clues, a secret Christmas Key, and Santa texting back. Link in bio.\n#christmas #christmaswithkids #elfontheshelfalternative #christmastraditions #momtok #scavengerhunt",
+    "instagram": "We retired the Elf. Here's what Santa does instead. 🎄 Two weeks of personalized clues, a secret Christmas Key for every kid, and a Christmas-morning puzzle that leads them to their own gifts. Link in bio.\n#christmas #christmastraditions #elfontheshelfalternative #christmaswithkids #familytraditions",
+    "facebook": "We retired the Elf this year. 🎄\n\nInstead, Santa sends each of our kids two clues a day for 14 days, written for them by name. They unlock them with their own secret Christmas Key, and on Christmas morning one final puzzle leads each child to their own gifts.\n\nPrice doubles after Nov 1 →\nhttps://www.christmasunlocked.com/Home?utm_source=facebook&utm_medium=social&utm_campaign=hook_elf",
+    "youtube": "An Elf on the Shelf alternative: a 14-day personalized Christmas scavenger hunt for kids. Price doubles after Nov 1:\nhttps://www.christmasunlocked.com/Home?utm_source=youtube&utm_medium=shorts&utm_campaign=hook_elf"
+   },
+   "yt_title": "We Retired the Elf. Here's What Santa Does Instead 🎅",
+   "note": "",
+   "platforms": [
+    "tiktok",
+    "instagram",
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "id": "cu4",
+   "day": 4,
+   "time": "18:30",
+   "title": "Hook: Christmas morning puzzle",
+   "campaign": "hook_reveal",
+   "media": [
+    "/home/rj2985728/stickman-skits/out/CUHook-reveal-master.mp4"
+   ],
+   "media_by": {
+    "facebook": [
+     "/home/rj2985728/stickman-skits/out/CUHook-reveal-master.mp4"
+    ]
+   },
+   "captions": {
+    "tiktok": "Christmas morning, but it's a puzzle. 🎁🔓 One hidden QR code, three puzzles, one final riddle, and every kid finds THEIR gifts. Link in bio.\n#christmas #christmaswithkids #elfontheshelfalternative #christmastraditions #momtok #scavengerhunt",
+    "instagram": "Christmas morning, but it's a puzzle. 🎁 A hidden QR code unlocks three puzzles and one final riddle, and the answer leads each child to their own gifts. Price doubles after Nov 1. Link in bio.\n#christmas #christmastraditions #elfontheshelfalternative #christmaswithkids #familytraditions",
+    "facebook": "Christmas morning, but it's a puzzle. 🎁\n\nSanta hides one QR code. Your kids find it, solve three puzzles and one final riddle, and the answer leads each child to the gifts wrapped just for them.\n\nPrice doubles after Nov 1 →\nhttps://www.christmasunlocked.com/Home?utm_source=facebook&utm_medium=social&utm_campaign=hook_reveal",
+    "youtube": "A hidden QR code, three puzzles and a final riddle that leads each kid to their own gifts. Price doubles after Nov 1:\nhttps://www.christmasunlocked.com/Home?utm_source=youtube&utm_medium=shorts&utm_campaign=hook_reveal"
+   },
+   "yt_title": "Christmas Morning, But It's a Puzzle 🎁",
+   "note": "",
+   "platforms": [
+    "tiktok",
+    "instagram",
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "id": "cu5",
+   "day": 5,
+   "time": "18:30",
+   "title": "YouTube long-form + Facebook founder note",
+   "campaign": "launch_film",
+   "media": [
+    "/home/rj2985728/stickman-skits/out/ChristmasUnlocked-v2-16x9.mp4"
+   ],
+   "media_by": {
+    "facebook": [
+     "/home/rj2985728/stickman-skits/out/ChristmasUnlocked-v2-4x5.mp4"
+    ]
+   },
+   "platforms": [
+    "youtube",
+    "facebook"
+   ],
+   "captions": {
+    "youtube": "A personalized 14-day Christmas scavenger hunt for kids ages 7+. Each child gets a secret Christmas Key, two Santa clues a day, and a live chat with Santa when they're stuck. On Christmas morning, a hidden QR code unlocks one final puzzle that reveals which gifts are theirs. No app download.\nRegister before Nov 1 (price doubles after): https://www.christmasunlocked.com/Home?utm_source=youtube&utm_medium=video&utm_campaign=launch_film",
+    "facebook": "Why I built this. 🎄\n\nWhen I was a kid, Santa did something like this for our family's final gift. When I told my wife, she wanted to do it for our kids, and we played the first version in 2025. Even the simple version was pure Christmas magic.\n\nNow it's ready for your family. Price doubles after Nov 1 →\nhttps://www.christmasunlocked.com/Home?utm_source=facebook&utm_medium=social&utm_campaign=founder_note"
+   },
+   "yt_title": "Christmas Unlocked: This Year, Christmas Is a Puzzle",
+   "note": "FB founder note paraphrases Josh's own story from his homepage. JOSH MUST OK the wording (his name, his voice). YouTube = the regular channel (16:9), not Shorts."
+  },
+  {
+   "id": "cu6",
+   "day": 6,
+   "time": "18:30",
+   "title": "Deadline: 10 days left (best hook)",
+   "campaign": "deadline_10",
+   "media": [
+    "/home/rj2985728/stickman-skits/out/CUHook-santa-master.mp4"
+   ],
+   "media_by": {
+    "facebook": [
+     "/home/rj2985728/stickman-skits/out/CUHook-santa-master.mp4"
+    ]
+   },
+   "captions": {
+    "tiktok": "10 days until the price doubles. ⏳🎅 Santa's workshop is open. Link in bio.\n#christmas #christmaswithkids #elfontheshelfalternative #christmastraditions #momtok #scavengerhunt",
+    "instagram": "10 days until the price doubles. ⏳ Santa's workshop is open, and every kid gets their own secret Christmas Key. Link in bio.\n#christmas #christmastraditions #elfontheshelfalternative #christmaswithkids #familytraditions",
+    "facebook": "10 days left before the price doubles on Nov 1. ⏳🎅\n\nTwo clues a day, Santa texting back, and a Christmas-morning puzzle that leads each child to their own gifts.\n\nRegister →\nhttps://www.christmasunlocked.com/Home?utm_source=facebook&utm_medium=social&utm_campaign=deadline_10",
+    "youtube": "Christmas Unlocked: the 14-day Christmas scavenger hunt for kids. Price doubles after Nov 1:\nhttps://www.christmasunlocked.com/Home?utm_source=youtube&utm_medium=shorts&utm_campaign=deadline_10"
+   },
+   "yt_title": "10 Days Until the Price Doubles 🎅",
+   "note": "SWAP the video to whichever hook performed best on days 2-4 (default: Santa).",
+   "platforms": [
+    "tiktok",
+    "instagram",
+    "facebook",
+    "youtube"
+   ]
+  },
+  {
+   "id": "cu7",
+   "day": 7,
+   "time": "18:30",
+   "title": "Deadline: 9 days left (2nd-best hook)",
+   "campaign": "deadline_9",
+   "media": [
+    "/home/rj2985728/stickman-skits/out/CUHook-elf-master.mp4"
+   ],
+   "media_by": {
+    "facebook": [
+     "/home/rj2985728/stickman-skits/out/CUHook-elf-master.mp4"
+    ]
+   },
+   "captions": {
+    "tiktok": "Still doing the Elf this year? 🧝‍♂️ Here's what Santa does instead. Price doubles Nov 1. Link in bio.\n#christmas #christmaswithkids #elfontheshelfalternative #christmastraditions #momtok #scavengerhunt",
+    "instagram": "Still doing the Elf this year? Here's what Santa does instead. 🎄 Price doubles Nov 1. Link in bio.\n#christmas #christmastraditions #elfontheshelfalternative #christmaswithkids #familytraditions",
+    "facebook": "Still doing the Elf this year? 🧝‍♂️\n\nHere's what Santa does instead: 14 days of clues written for your kids by name, Santa answering when they're stuck, and one final Christmas-morning puzzle.\n\nPrice doubles Nov 1 →\nhttps://www.christmasunlocked.com/Home?utm_source=facebook&utm_medium=social&utm_campaign=deadline_9",
+    "youtube": "A 14-day Christmas scavenger hunt for kids, the Elf on the Shelf alternative. Price doubles after Nov 1:\nhttps://www.christmasunlocked.com/Home?utm_source=youtube&utm_medium=shorts&utm_campaign=deadline_9"
+   },
+   "yt_title": "Still Doing the Elf This Year? 🎅",
+   "note": "SWAP to the 2nd-best hook from days 2-4 (default: Elf).",
+   "platforms": [
+    "tiktok",
+    "instagram",
+    "facebook",
+    "youtube"
+   ]
+  }
+ ]
+}

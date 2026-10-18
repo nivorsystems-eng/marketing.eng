@@ -1,0 +1,5 @@
+*/5 * * * * cd /home/rj2985728/nivor-ops && flock -n state/inbox.lock timeout 240 .venv/bin/python nivor_inbox.py >> state/cron.log 2>&1
+*/5 * * * * cd ~/nivor-ops && flock -n state/lead_watch.lock timeout 120 python3 lead_watch.py >> state/lead_watch.log 2>&1
+*/2 * * * * cd ~/nivor-ops && flock -n social/state/tick.lock timeout 600 .venv/bin/python social/social.py tick >> social/state/cron.log 2>&1
+30 7 * * 1-5 cd ~/nivor-ops && flock -n social/state/scout.lock timeout 900 .venv/bin/python social/scout.py run >> social/state/scout.log 2>&1
+* * * * * cd ~/nivor-ops/samples && flock -n state/tick.lock timeout 55 python3 pipeline.py tick >> state/tick.log 2>&1

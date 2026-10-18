@@ -1,0 +1,87 @@
+[
+ {
+  "id": "l1d0",
+  "day": 1,
+  "time": "09:30",
+  "kind": "task",
+  "title": "Launch banners",
+  "media": [
+   "assets/BannerX.png",
+   "assets/BannerLinkedInProfile.png",
+   "assets/BannerYouTube.png"
+  ],
+  "note": "Not a post: swap banners an hour before the reveal. Company page: BannerLinkedInPage.png.",
+  "captions": {
+   "x": "Set BannerX.png as the X header (Profile > Edit profile > header).",
+   "linkedin": "Set BannerLinkedInProfile.png as your LinkedIn profile background, and BannerLinkedInPage.png as the Nivor company page cover.",
+   "youtube": "Set BannerYouTube.png as the YouTube channel banner (YouTube Studio > Customization > Branding)."
+  }
+ },
+ {
+  "id": "l1d1",
+  "day": 1,
+  "time": "10:30",
+  "title": "The reveal (launch film)",
+  "media": [
+   "films/nivor-launch-film-4x5.mp4"
+  ],
+  "media_by": {
+   "youtube": [
+    "films/nivor-launch-film-9x16.mp4"
+   ]
+  },
+  "yt_title": "Nivor: launch films for SaaS",
+  "note": "Pin on X and LinkedIn after it goes out. Line up 15-30 people to reply in the first hour.",
+  "first_comment": "nivor.technology",
+  "captions": {
+   "x": "A screen recording isn't a launch.\n\nNivor makes launch films for SaaS. Your product, understood in seconds.",
+   "linkedin": "A screen recording isn't a launch.\n\nMost SaaS products deserve better than the video they launch with. The product took a year. The launch video took an afternoon, and nobody can tell what it does in the first five seconds.\n\nNivor makes launch films for SaaS. Built from your product, never a template. Script, motion and sound. You approve every fact.\n\nThe three products in this film are Nivor Studies: products we imagined, made to the standard of a paid launch.\n\nEvery release deserves to be understood. That's the work.",
+   "youtube": "A screen recording isn't a launch.\nLaunch films for SaaS. nivor.technology\n#saas #startup #productlaunch"
+  }
+ },
+ {
+  "id": "l1d2",
+  "day": 2,
+  "time": "10:30",
+  "title": "Launch Teardown 01 (three launches, first five seconds)",
+  "media": [
+   "teardowns/01/slide-01.jpg",
+   "teardowns/01/slide-03.jpg",
+   "teardowns/01/slide-05.jpg",
+   "teardowns/01/slide-09.jpg"
+  ],
+  "document": {
+   "file": "teardowns/01/Nivor-Launch-Teardown-01.pdf",
+   "title": "Launch Teardown 01: three launches, their first five seconds",
+   "thumb": "teardowns/01/slide-01.jpg"
+  },
+  "alt": "Launch Teardown 01: frames from the TypeSafe AI, Pine Computer and Reve 2.0 launch videos",
+  "note": "Re-check the view counts on the three original posts the morning of. Originals linked in the first comment.",
+  "first_comment": "The originals: TypeSafe AI x.com/CompleteSkeptic/status/2099925682726002904 · Pine x.com/StanleyWei4748/status/2108588887790784897 · Reve x.com/reve/status/2062260665121919101",
+  "captions": {
+   "x": "Two launches from accounts under 2,000 followers reached 40M and 24M views. Neither went alone.\n\nThe part they controlled was the first five seconds. Frame by frame:",
+   "linkedin": "Two of these launches came from accounts under 2,000 followers and reached 40M and 24M views. Neither went alone, and the follower count isn't the lesson. The first five seconds are.\n\nWe pulled the first twelve seconds of each, one frame per second.\n\nTypeSafe opens with a credential that types itself onto the screen.\nPine opens with a sentence that disagrees with everyone.\nReve shows its product's idea before it says its name.\n\nThree openings. One working rule: earn the first second, be understood by the sixth.\n\nWhich one would your launch open with?"
+  }
+ },
+ {
+  "id": "l1d3",
+  "day": 3,
+  "time": "10:30",
+  "title": "Nivor Studies 01-03",
+  "media": [
+   "films/nivor-studies-4x5.mp4"
+  ],
+  "media_by": {
+   "youtube": [
+    "films/nivor-studies-9x16.mp4"
+   ]
+  },
+  "yt_title": "Nivor Studies 01-03: three imagined products, three launch films",
+  "first_comment": "nivor.technology",
+  "captions": {
+   "x": "Three products that don't exist. Three launch films made as if they did.\n\nMonth-end, closed by the third.\nSleep through the page.\nKnow who's leaving before they do.\n\nNivor Studies 01-03.",
+   "linkedin": "Three products that don't exist. Three launch films made as if they did.\n\nLedgerwell closes the books by the third.\nQuietpage lets on-call engineers sleep through the page.\nHoldfast sees who's leaving before they do.\n\nDirectors make spec work to show what they'd do with a real brief. These are ours, made to the standard of a paid launch.\n\nEach one starts the same way: one sentence a stranger understands in five seconds. Then everything else.\n\nWhat's the sentence for yours?",
+   "youtube": "Three imagined products. Three launch films.\nNivor Studies 01-03. nivor.technology\n#saas #startup #motiondesign"
+  }
+ }
+]

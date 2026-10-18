@@ -1,0 +1,1 @@
+Vendored from https://github.com/motion-team/creative-strategy-skills (8e467a3, 2026-10-15). License: see LICENSE in this folder. Unmodified copies; Nivor's own rules live in ../../HOOK_PROMPT.md and ../../../AGENT_BRIEF.md and win on any conflict.
